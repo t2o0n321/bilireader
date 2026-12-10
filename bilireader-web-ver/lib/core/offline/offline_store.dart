@@ -281,7 +281,7 @@ class OfflineStore extends ChangeNotifier {
       // 命中即就地作廢（標回未完成 + 刪內容檔），下次「繼續下載」就會重抓這一章。
       //
       // 回 null 而非拋例外：讓倉儲照常往下走 drift/線上路徑——閱讀權不受影響
-      // （線上若同樣拿到截斷版，仍會由倉儲帶出 partial 供使用者選擇「仍要閱讀」）。
+      //（線上若同樣拿到截斷版，仍會由倉儲帶出 partial 供使用者選擇「仍要閱讀」）。
       if (looksTruncated(content)) {
         await _invalidateChapter(m.novelId, meta.index);
         return null;
@@ -570,7 +570,7 @@ class OfflineStore extends ChangeNotifier {
     // 有任何一章沒抓成功 → **不標 done**。標 done 等於宣告「這本已完整可離線閱讀」，
     // 但缺章的書離線讀到那一章就是死路，而且使用者完全不會知道。
     // 標為 error + 保留可續傳狀態：UI 顯示失敗並提供重試，「繼續下載」只重抓失敗的章。
-    // （原本只在 done==0 時才標 error，缺一章與缺全部的差別只是程度，症狀是同一個。）
+    //（原本只在 done==0 時才標 error，缺一章與缺全部的差別只是程度，症狀是同一個。）
     if (task.failed > 0 || (task.done == 0 && task.total > 0)) {
       task.status = DlStatus.error;
       await persist(OfflineStatus.paused); // 保留可續傳狀態（非 done）

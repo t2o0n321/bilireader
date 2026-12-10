@@ -6,7 +6,7 @@ import 'package:bilireader/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// F-29：載入骨架。設計稿無 skeleton 稿 → 形狀對齊實際卡片、灰階以 surf token（回報假設）。
+/// 載入骨架。設計稿無 skeleton 稿 → 形狀對齊實際卡片、灰階以 surf token（回報假設）。
 /// 靜態、無 shimmer → golden 可測、reduce-motion 安全。
 Future<void> _pump(WidgetTester tester) async {
   tester.view.physicalSize = const Size(390, 720);

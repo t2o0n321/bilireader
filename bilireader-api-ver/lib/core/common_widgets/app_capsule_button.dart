@@ -56,7 +56,7 @@ class AppCapsuleButton extends StatelessWidget {
         borderRadius: radius,
         child: InkWell(
           borderRadius: radius,
-          // F-20：主要動作按鈕 tap 給輕觸覺回饋（僅 enabled）。
+          // 主要動作按鈕 tap 給輕觸覺回饋（僅 enabled）。
           onTap: enabled
               ? () {
                   HapticFeedback.selectionClick();

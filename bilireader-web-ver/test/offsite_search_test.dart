@@ -99,7 +99,7 @@ void main() {
       expect(r[1].title, '無職轉生～蛇足篇～');
     });
 
-    test('分類頁（/tagarticle）不被當書', () {
+    test('分類頁（tagarticle）不被當書', () {
       final r = OffsiteSearch.parseResults(ddg);
       expect(r.any((b) => b.title.contains('轉生輕小說')), isFalse);
     });

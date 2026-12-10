@@ -76,7 +76,7 @@ class _LoggedInView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final AsyncValue<UserInfo?> user = ref.watch(currentUserProvider);
-    // F-14：下拉刷新個人資訊；skipLoadingOnReload + skipError 保留已載內容於重抓/失敗，
+    // 下拉刷新個人資訊；skipLoadingOnReload + skipError 保留已載內容於重抓/失敗，
     // 不閃 loading/錯誤頁（不變量#1）。
     return user.when(
       skipLoadingOnReload: true,

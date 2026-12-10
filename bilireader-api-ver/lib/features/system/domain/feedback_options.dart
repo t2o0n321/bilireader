@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 /// 意見回饋大分類（`reportSort`，1-based）。值取自反編譯 `FeedbackActivity`
-/// （`selectedSortIndex + 1`）；標籤以 zh-TW 呈現（原站為簡體）。
+///（`selectedSortIndex + 1`）；標籤以 zh-TW 呈現（原站為簡體）。
 enum FeedbackSort {
   suggestion(1, '建議'),
   error(2, '錯誤'),

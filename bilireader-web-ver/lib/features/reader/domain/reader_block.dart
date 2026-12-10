@@ -5,7 +5,7 @@ import 'package:flutter/foundation.dart';
 /// [sourceOffset] = 該段在整章可見文字中的字元偏移，用於書籤/進度定位。
 /// web-ver 註記：內容來自 WebView 逐 `<p>` innerHTML，sourceOffset 以「章內可見文字累加」計；
 /// `ChapterCommentBlock`（章末章評）與 `AdBlock`（章間廣告）為 readpai 專屬，**web 端不產生**
-/// （型別保留以維持 switch 窮盡；渲染層對 ChapterCommentBlock 退化為書評連結或略過）。
+///（型別保留以維持 switch 窮盡；渲染層對 ChapterCommentBlock 退化為書評連結或略過）。
 @immutable
 sealed class ReaderBlock {
   const ReaderBlock({

@@ -2,7 +2,7 @@ import 'package:flutter/widgets.dart';
 
 /// 動效 token（規範 §5.1.2「一致的進場、退場、切換與層級過渡」）。動畫時長不得
 /// 散落為畫面檔的字面 `Duration`；一律引用此處。透過 [durationOf] 讓 reduce-motion
-/// （`MediaQuery.disableAnimations`，F-22）自動折為 [Duration.zero]。
+///（`MediaQuery.disableAnimations`）自動折為 [Duration.zero]。
 abstract final class AppMotion {
   /// 小型狀態切換（膠囊選中、圖示淡入、頁碼點、工具列淡入淡出）。
   static const Duration fast = Duration(milliseconds: 150);
@@ -19,7 +19,7 @@ abstract final class AppMotion {
   /// Material 3 emphasized easing（強調型、較長的過渡；Flutter 內建對應曲線）。
   static const Curve emphasized = Curves.easeInOutCubicEmphasized;
 
-  /// reduce-motion 查詢：使用者於系統無障礙設定要求「移除動畫」時回 true（F-22）。
+  /// reduce-motion 查詢：使用者於系統無障礙設定要求「移除動畫」時回 true。
   static bool reduceMotion(BuildContext context) =>
       MediaQuery.maybeOf(context)?.disableAnimations ?? false;
 

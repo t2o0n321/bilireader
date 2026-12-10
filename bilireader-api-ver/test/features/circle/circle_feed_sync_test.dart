@@ -74,7 +74,7 @@ class _FakeCircleRepo implements CircleRepository {
   }) async => throw UnimplementedError();
 }
 
-/// 依 page 回傳預設結果的圈子 repo（驗 F-14/F-15 分頁四態）。
+/// 依 page 回傳預設結果的圈子 repo（驗分頁四態）。
 class _ProgCircleRepo implements CircleRepository {
   _ProgCircleRepo(this.byPage);
   final Map<int, ApiResult<CircleFeed>> byPage;
@@ -234,7 +234,7 @@ Future<ProviderContainer> _seed(CircleFeed feed) async {
 }
 
 void main() {
-  group('F-05 CirclePost.copyWithReaction（欄位保留）', () {
+  group('CirclePost.copyWithReaction（欄位保留）', () {
     test('只更新讚/倒讚/心情，其餘欄位原封不動', () {
       final CirclePost base = _post(7, likeNum: 10);
       final CirclePost next = base.copyWithReaction(
@@ -262,7 +262,7 @@ void main() {
     });
   });
 
-  group('F-05 CircleFeedController.applyReaction（單筆 upsert，不重抓）', () {
+  group('CircleFeedController.applyReaction（單筆 upsert，不重抓）', () {
     const CircleFeed feedMeta = CircleFeed(
       posts: <CirclePost>[],
       pageNum: 1,
@@ -329,7 +329,7 @@ void main() {
     });
   });
 
-  group('F-14/F-15 圈子 feed 分頁四態（下拉刷新 / 載入更多重試）', () {
+  group('圈子 feed 分頁四態（下拉刷新 / 載入更多重試）', () {
     Future<ProviderContainer> boot(
       Map<int, ApiResult<CircleFeed>> byPage,
     ) async {
@@ -346,7 +346,7 @@ void main() {
     }
 
     test(
-      'F-15：loadMore 失敗 → loadMoreError（非 hasMore=false）；retry 成功清旗標',
+      'loadMore 失敗 → loadMoreError（非 hasMore=false）；retry 成功清旗標',
       () async {
         final ProviderContainer c = await boot(<int, ApiResult<CircleFeed>>{
           1: ApiSuccess<CircleFeed>(_feedPage(1, 20, hasMore: true)),
@@ -374,7 +374,7 @@ void main() {
       },
     );
 
-    test('F-14：refresh 保留列表、不進 AsyncLoading', () async {
+    test('refresh 保留列表、不進 AsyncLoading', () async {
       final ProviderContainer c = await boot(<int, ApiResult<CircleFeed>>{
         1: ApiSuccess<CircleFeed>(_feedPage(1, 5, hasMore: true)),
       });
@@ -396,7 +396,7 @@ void main() {
       expect(c.read(circleFeedControllerProvider).requireValue.posts.length, 8);
     });
 
-    test('F-15：refresh 失敗 → 保留現有列表（不變量#1）', () async {
+    test('refresh 失敗 → 保留現有列表（不變量#1）', () async {
       final ProviderContainer c = await boot(<int, ApiResult<CircleFeed>>{
         1: ApiSuccess<CircleFeed>(_feedPage(1, 6, hasMore: true)),
       });

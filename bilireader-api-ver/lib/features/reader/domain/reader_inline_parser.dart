@@ -1,11 +1,11 @@
 import 'reader_inline_node.dart';
 
 /// 行內富文本解析器（遞迴下降），移植自反編譯 `ReaderRichTextFormatterKt.appendFormattedText`
-/// （見 `apk/docs/flutter/05-閱讀器渲染管線.md` §5）。把一段（已 OpenCC + 已切段）HTML
+///（見 `apk/docs/flutter/05-閱讀器渲染管線.md` §5）。把一段（已 OpenCC + 已切段）HTML
 /// 解析成 [InlineNode] 串，供 ⑨e 渲染成 `TextSpan`/`WidgetSpan`/`CustomPaint`。
 ///
 /// 樣式採「向下傳遞、就近生效」：外層 span/sup/small 的樣式沿遞迴傳入，內層可覆寫顏色/傍点
-/// （巢狀 color/emphasis 以最內層為準——與 Android 疊 span 的罕見巢狀情形略有取捨，已註記）。
+///（巢狀 color/emphasis 以最內層為準——與 Android 疊 span 的罕見巢狀情形略有取捨，已註記）。
 class ReaderInlineParser {
   const ReaderInlineParser();
 

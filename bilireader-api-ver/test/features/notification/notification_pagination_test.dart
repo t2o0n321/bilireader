@@ -18,7 +18,7 @@ class _LoggedInAuth extends AuthController {
   AuthSnapshot build() => const AuthSnapshot(isLoggedIn: true, groupId: 2);
 }
 
-/// 依 page 回傳預設結果的通知 repo（驗 F-14/F-15 分頁四態）。
+/// 依 page 回傳預設結果的通知 repo（驗分頁四態）。
 class _PagedNotifRepo implements NotificationRepository {
   _PagedNotifRepo(this.byPage);
   final Map<int, ApiResult<NotificationPage>> byPage;
@@ -117,7 +117,7 @@ void main() {
   }
 
   test(
-    'F-15：loadMore 失敗 → loadMoreError（非 hasMore=false）；retry 成功清旗標',
+    'loadMore 失敗 → loadMoreError（非 hasMore=false）；retry 成功清旗標',
     () async {
       final ProviderContainer c = await boot(<int, ApiResult<NotificationPage>>{
         1: ApiSuccess<NotificationPage>(_pg(1, 20, hasMore: true)),
@@ -143,7 +143,7 @@ void main() {
     },
   );
 
-  test('F-14：refresh 保留列表、不進 AsyncLoading', () async {
+  test('refresh 保留列表、不進 AsyncLoading', () async {
     final ProviderContainer c = await boot(<int, ApiResult<NotificationPage>>{
       1: ApiSuccess<NotificationPage>(_pg(1, 5, hasMore: true)),
     });

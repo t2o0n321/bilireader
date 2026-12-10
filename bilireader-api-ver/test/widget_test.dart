@@ -9,7 +9,7 @@ import 'support/app_harness.dart';
 
 void main() {
   testWidgets('App 啟動並顯示書城分頁（smoke test）', (WidgetTester tester) async {
-    // F-26：dictReady 傳已完成 Future → splash gate 立即進入路由 App。
+    // dictReady 傳已完成 Future → splash gate 立即進入路由 App。
     await tester.pumpWidget(
       wrapAppForTest(BiliReaderApp(dictReady: Future<void>.value())),
     );
@@ -20,7 +20,7 @@ void main() {
     expect(find.text('書城'), findsWidgets);
   });
 
-  testWidgets('F-26：字典未就緒時顯示 splash，就緒後進入書城', (WidgetTester tester) async {
+  testWidgets('字典未就緒時顯示 splash，就緒後進入書城', (WidgetTester tester) async {
     final Completer<void> gate = Completer<void>();
     await tester.pumpWidget(
       wrapAppForTest(BiliReaderApp(dictReady: gate.future)),

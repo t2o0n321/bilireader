@@ -35,7 +35,7 @@ class _AccountPageState extends ConsumerState<AccountPage> {
     ShelfEvents.instance.addListener(_reloadBookcase);
     AuthController.instance.addListener(_reloadBookcase);
     // 已登入但尚無使用者資訊 → 背景補抓 /user.php
-    // （讓在此修復前就已登入的使用者，不必重登也能取回真實暱稱/頭像）。
+    //（讓在此修復前就已登入的使用者，不必重登也能取回真實暱稱/頭像）。
     final s = AuthController.instance.session;
     if (s != null && s.profile == null) {
       LinovelibApi.instance

@@ -1,7 +1,7 @@
 /// 榜單型別 / 週期 / 新書排序選項（規範 §5.0、doc 11 §5.2，值皆已驗證）。
 ///
 /// wire 值（int/String）對齊原生常數；[label] 為 App 自有 UI 文案，直接以繁體撰寫
-/// （不經 OpenCC，因非後端資料）。
+///（不經 OpenCC，因非後端資料）。
 library;
 
 /// 榜單型別（`getRanking` 的 `type`，RankingActivity.java:46-53）。

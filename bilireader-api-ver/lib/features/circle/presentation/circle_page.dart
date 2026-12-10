@@ -114,13 +114,13 @@ class _CircleFeedViewState extends ConsumerState<_CircleFeedView> {
     return RefreshIndicator(
       color: AppColors.acc,
       backgroundColor: AppColors.surf,
-      // F-14 下拉刷新：走非閃爍的 refresh()（重抓第 1 頁但保留現有列表、保捲動），
+      // 下拉刷新：走非閃爍的 refresh()（重抓第 1 頁但保留現有列表、保捲動），
       // 不 invalidate（會進 AsyncLoading → 整頁閃 loading；不變量#1）。
       onRefresh: () =>
           ref.read(circleFeedControllerProvider.notifier).refresh(),
       child: CustomScrollView(
         controller: _scroll,
-        // F-14：即使空列表/內容不滿一屏也能下拉刷新（否則 maxScrollExtent==0，RefreshIndicator 無法觸發）。
+        // 即使空列表/內容不滿一屏也能下拉刷新（否則 maxScrollExtent==0，RefreshIndicator 無法觸發）。
         physics: const AlwaysScrollableScrollPhysics(),
         slivers: <Widget>[
           const SliverToBoxAdapter(child: _CircleHeader()),
@@ -134,7 +134,7 @@ class _CircleFeedViewState extends ConsumerState<_CircleFeedView> {
   List<Widget> _body(AsyncValue<CircleFeedState> feed) {
     return <Widget>[
       feed.when(
-        // F-14：刷新時保留現有列表（含刷新失敗），不回到整頁 loading/error（不變量#1）。
+        // 刷新時保留現有列表（含刷新失敗），不回到整頁 loading/error（不變量#1）。
         skipLoadingOnReload: true,
         skipError: true,
         loading: () => const SliverToBoxAdapter(

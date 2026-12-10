@@ -6,8 +6,8 @@ import 'author_entities.dart';
 /// 作者專區 repository（API.md §8.3）。需登入且 groupid ∈ {1,5,6}（入口閘門於 UI）。
 ///
 /// 讀取（myNovels/chapterTree/chapterText/drafts）可安全查詢；其餘皆為狀態變更端點
-/// （§7.0），僅供實際使用者操作、不做破壞性自動測試。封面/插圖上傳為 Multipart🔒
-/// （BNUP2 簽章）。顯示文字於實作層轉繁（§5.0）。App 無 `novel/create`，故不提供建立作品。
+///（§7.0），僅供實際使用者操作、不做破壞性自動測試。封面/插圖上傳為 Multipart🔒
+///（BNUP2 簽章）。顯示文字於實作層轉繁（§5.0）。App 無 `novel/create`，故不提供建立作品。
 abstract interface class AuthorRepository {
   /// 我的作品清單（`author/novel/list`）。
   Future<ApiResult<List<AuthorNovel>>> myNovels({int page});

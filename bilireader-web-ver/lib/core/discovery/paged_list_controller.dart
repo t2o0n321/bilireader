@@ -17,12 +17,12 @@ enum PageStatus { loading, ready, empty, error }
 /// 通用分頁清單控制器（`ChangeNotifier`，不引入 riverpod）。
 ///
 /// 對齊 api-ver 清單互動規範：
-/// - F-14 下拉刷新**保留舊列表**直到新第一頁到齊（[refresh]）。
-/// - F-15/F-30 載入更多三態：進行中 / 失敗可重試 / 已無更多（[loadingMore]/[loadMoreError]/[hasMore]）。
-/// - F-16 競態防護：切篩選 / 換 query 前取消在途請求，取消結果**靜默**不進錯誤態。
+/// - 下拉刷新**保留舊列表**直到新第一頁到齊（[refresh]）。
+/// - 載入更多三態：進行中 / 失敗可重試 / 已無更多（[loadingMore]/[loadMoreError]/[hasMore]）。
+/// - 競態防護：切篩選 / 換 query 前取消在途請求，取消結果**靜默**不進錯誤態。
 ///
 /// [hasMore] 判定不靠「每頁固定筆數」魔法常數，改用**去重**：某頁沒帶來任何新 id
-/// （空頁或重複的最後一頁）即視為到底。
+///（空頁或重複的最後一頁）即視為到底。
 class PagedListController<T> extends ChangeNotifier {
   PagedListController({
     required PageFetcher<T> fetcher,
@@ -64,7 +64,7 @@ class PagedListController<T> extends ChangeNotifier {
   /// 首次載入 / 篩選變更後重載：**清空**列表、回到第一頁。取消任何在途請求。
   Future<void> load() => _loadFirst(keepWhileLoading: false);
 
-  /// 下拉刷新：**保留**舊列表直到新第一頁到齊（F-14）。
+  /// 下拉刷新：**保留**舊列表直到新第一頁到齊。
   Future<void> refresh() => _loadFirst(keepWhileLoading: true);
 
   Future<void> _loadFirst({required bool keepWhileLoading}) async {

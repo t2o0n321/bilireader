@@ -6,7 +6,7 @@ import '../theme/app_spacing.dart';
 import '../theme/app_typography.dart';
 
 /// 分頁品牌標頭（設計稿 `.htop` / `.brand`）：大標題（serif 23/700）+ 單位副標
-/// （mono 大寫、字距）+ 可選右側 `.ico` 圓鈕。書城 / 圈子 主分頁共用，確保四分頁
+///（mono 大寫、字距）+ 可選右側 `.ico` 圓鈕。書城 / 圈子 主分頁共用，確保四分頁
 /// 標題樣式一致（規範 §5.1）。
 class BrandHeader extends StatelessWidget {
   const BrandHeader({
@@ -64,9 +64,9 @@ class BrandHeader extends StatelessWidget {
 
 /// `.ico`：34 圓形圖示鈕（surf 底）。[onTap] 為 null 時為純裝飾（無點擊回饋）。
 ///
-/// [semanticLabel]（F-12，**必填**）：icon-only 鈕的無障礙名稱——可點時同時作為長按
+/// [semanticLabel]（**必填**）：icon-only 鈕的無障礙名稱——可點時同時作為長按
 /// Tooltip 與 TalkBack 播報名；純裝飾時僅作語意名。[onTap] 觸發前發
-/// [HapticFeedback.selectionClick]（F-20）。
+/// [HapticFeedback.selectionClick]。
 class BrandIconButton extends StatelessWidget {
   const BrandIconButton({
     required this.icon,
@@ -100,7 +100,7 @@ class BrandIconButton extends StatelessWidget {
     final VoidCallback tap = onTap!;
     // 可點：Tooltip 提供長按提示；Semantics(label) 才是無障礙**名稱**（Tooltip 只給 hint）。
     // MergeSemantics 併入點擊語意 → TalkBack 讀「<名>，按鈕」且保留雙擊觸發。
-    // F-13：視覺維持 34 圓，外層 44×44 透明命中區（§5.3 觸控目標下限）。
+    // 視覺維持 34 圓，外層 44×44 透明命中區（§5.3 觸控目標下限）。
     return MergeSemantics(
       child: Tooltip(
         message: semanticLabel,

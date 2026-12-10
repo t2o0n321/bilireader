@@ -39,7 +39,7 @@ class _CountingMsgRepo implements MessageRepository {
 Future<void> _tick() => Future<void>.delayed(Duration.zero);
 
 void main() {
-  group('F-02/F-11 UnreadCenter：socket → 合併未讀 + 樂觀增減', () {
+  group('UnreadCenter：socket → 合併未讀 + 樂觀增減', () {
     test('未登入 → total 0，socket 不連', () {
       final FakeAppWebSocket notice = FakeAppWebSocket();
       final FakeAppWebSocket chat = FakeAppWebSocket();
@@ -126,7 +126,7 @@ void main() {
     });
 
     test(
-      'F-11：decrementChat / incrementChat / clearNotice 樂觀增減（下限 0）',
+      'decrementChat / incrementChat / clearNotice 樂觀增減（下限 0）',
       () async {
         final FakeAppWebSocket notice = FakeAppWebSocket();
         final FakeAppWebSocket chat = FakeAppWebSocket();
@@ -169,7 +169,7 @@ void main() {
     );
   });
 
-  group('F-04 UnreadCenter：chat_message → invalidate 會話列表', () {
+  group('UnreadCenter：chat_message → invalidate 會話列表', () {
     test('收到 chat_message → conversationsProvider 重抓（refetch）', () async {
       final FakeAppWebSocket notice = FakeAppWebSocket();
       final FakeAppWebSocket chat = FakeAppWebSocket();

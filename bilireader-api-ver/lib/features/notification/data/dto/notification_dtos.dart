@@ -4,7 +4,7 @@ part 'notification_dtos.freezed.dart';
 part 'notification_dtos.g.dart';
 
 /// 系統通知 DTO（doc 10 §10.1 `AppNotification`）。wire key 為縮寫，直接以縮寫作欄位名
-/// （免 @JsonKey）。`ncontent` 是 JSON 字串，於 repo 再解析成 [AppNotificationContentDto]。
+///（免 @JsonKey）。`ncontent` 是 JSON 字串，於 repo 再解析成 [AppNotificationContentDto]。
 @freezed
 abstract class AppNotificationDto with _$AppNotificationDto {
   const factory AppNotificationDto({

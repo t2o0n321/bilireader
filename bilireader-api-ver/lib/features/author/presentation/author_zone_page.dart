@@ -17,7 +17,7 @@ import '../domain/author_entities.dart';
 import 'author_controllers.dart';
 
 /// 作者專區頁（設計稿「作者專區 Author」）。入口閘門：登入 + groupid ∈ {1,5,6}
-/// （於 [myNovelsProvider] 內短路）。清單為 `author/novel/list`；建立作品 App 無 API。
+///（於 [myNovelsProvider] 內短路）。清單為 `author/novel/list`；建立作品 App 無 API。
 class AuthorZonePage extends ConsumerWidget {
   const AuthorZonePage({super.key});
 

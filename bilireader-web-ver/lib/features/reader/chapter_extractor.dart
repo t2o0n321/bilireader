@@ -203,7 +203,7 @@ return JSON.stringify({n: live.length, servedN: served ? served.length : -1, ide
   /// 實測（2026-07-25，Chrome 對 novel 2013 章節頁）：`#acontent` 在
   /// `domContentLoadedEventEnd ≈ 720ms` 就已有全部 130 段、站方資源 662ms 全部完成，
   /// 但 `loadEventEnd` **遲遲不觸發**（廣告 iframe 掛著）。先前等 `onLoadStop`
-  /// （對應 `load` 事件）等於每個分頁都空等到 25s timeout —— 這是「開章／下一章
+  ///（對應 `load` 事件）等於每個分頁都空等到 25s timeout —— 這是「開章／下一章
   /// 轉很久」的主因，且與伺服器速度無關。
   ///
   /// 正確性不受影響：真正的把關仍是其後的 [_awaitRestored]（段落順序）與倉儲層的

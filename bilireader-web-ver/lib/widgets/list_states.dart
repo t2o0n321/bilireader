@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text.dart';
 
-/// 清單首屏骨架（取代單一 spinner，對齊 api-ver F-24）。數列微光矩形。
+/// 清單首屏骨架（取代單一 spinner，對齊 api-ver）。數列微光矩形。
 class ListSkeleton extends StatelessWidget {
   const ListSkeleton({super.key, this.rows = 7});
   final int rows;
@@ -118,7 +118,7 @@ class ListErrorView extends StatelessWidget {
   }
 }
 
-/// 清單尾端三態：載入中 / 失敗可重試 / 已無更多（對齊 F-30）。
+/// 清單尾端三態：載入中 / 失敗可重試 / 已無更多（對齊 api-ver）。
 class ListFooter extends StatelessWidget {
   const ListFooter({
     super.key,

@@ -17,16 +17,6 @@ class SignInResult {
   final bool alreadySigned;
 }
 
-/// 版本檢查結果（`version/check`）。強更以 HTTP 501 或 body.code==501 表示；
-/// 動態 Map 中唯一被讀取的欄位為 [appUrl]（APK 下載連結）。
-@immutable
-class VersionCheck {
-  const VersionCheck({required this.needUpdate, this.appUrl});
-
-  final bool needUpdate;
-  final String? appUrl;
-}
-
 /// 更新日誌項（`version/changelog` → `List<VersionLogItem>`）。顯示文字已轉繁（§5.0）。
 @immutable
 class VersionLog {

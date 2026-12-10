@@ -5,7 +5,7 @@ import 'search_result.dart';
 
 /// 小說搜尋 repository 介面（規範 §5.0 fallback）。
 ///
-/// 所有查詢皆可帶 [CancelToken]（UX F-16）：使用者快速換 query/翻頁時，呼叫端取消
+/// 所有查詢皆可帶 [CancelToken]：使用者快速換 query/翻頁時，呼叫端取消
 /// 舊請求；被取消的結果映為 `AppErrorKind.cancelled`（空訊息，§7.0 靜默），呼叫端
 /// 不得將其視為列表錯誤。
 abstract interface class SearchRepository {

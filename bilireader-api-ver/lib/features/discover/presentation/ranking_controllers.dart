@@ -31,7 +31,7 @@ class RankingViewState {
   final bool hasMore;
   final bool loadingMore;
 
-  /// F-15：載入更多失敗（尾端顯示重試而非靜默停止）。
+  /// 載入更多失敗（尾端顯示重試而非靜默停止）。
   final bool loadMoreError;
 
   RankingViewState copyWith({
@@ -106,7 +106,7 @@ class RankingController extends _$RankingController {
   /// 重試：以目前型別 / 週期 / 排序重載第一頁（錯誤態用）。
   void reload() => _loadFirst();
 
-  /// F-14 下拉刷新：重抓第一頁但**保留現有列表**（不進 AsyncLoading，避免整頁閃 loading /
+  /// 下拉刷新：重抓第一頁但**保留現有列表**（不進 AsyncLoading，避免整頁閃 loading /
   /// 掉捲動；RefreshIndicator 自身顯示轉圈）。僅在已有結果時有效；刷新失敗保留舊資料。
   Future<void> refresh() async {
     final AsyncValue<RankingViewState> current = state;
@@ -132,7 +132,7 @@ class RankingController extends _$RankingController {
     }
   }
 
-  /// F-15：載入更多失敗後由尾端「點擊重試」呼叫。
+  /// 載入更多失敗後由尾端「點擊重試」呼叫。
   Future<void> retryLoadMore() async {
     final AsyncValue<RankingViewState> current = state;
     if (current is! AsyncData<RankingViewState>) {
@@ -184,7 +184,7 @@ class RankingController extends _$RankingController {
     );
     final ApiResult<List<NovelSummary>> result = await _fetch(view.page + 1);
     final AsyncValue<RankingViewState> now = state;
-    // 載入期間被 refresh/換條件換掉（items 參照改變）→ 丟棄本次分頁結果（審查發現的競態）。
+    // 載入期間被 refresh/換條件換掉（items 參照改變）→ 丟棄本次分頁結果（避免競態）。
     // 但須清掉 loadingMore，否則卡在假 loading、分頁死掉（不變量#1）。
     if (now is! AsyncData<RankingViewState> ||
         !identical(now.value.items, view.items)) {
@@ -206,7 +206,7 @@ class RankingController extends _$RankingController {
           ),
         );
       case ApiFailure<List<NovelSummary>>():
-        // F-15：失敗 → 標記 loadMoreError（尾端顯示重試），不靜默 hasMore=false。
+        // 失敗 → 標記 loadMoreError（尾端顯示重試），不靜默 hasMore=false。
         state = AsyncValue<RankingViewState>.data(
           now.value.copyWith(loadingMore: false, loadMoreError: true),
         );

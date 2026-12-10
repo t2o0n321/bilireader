@@ -48,7 +48,7 @@ class AppNotification {
   final int? articleId;
 
   /// 更新已讀狀態（其餘欄位不變）。供「全部已讀」就地標記，避免整列重抓而閃 loading /
-  /// 掉捲動位置（UX F-08，體驗不變量#1）。
+  /// 掉捲動位置（體驗不變量#1）。
   AppNotification copyWith({bool? isRead}) => AppNotification(
     notifyId: notifyId,
     kind: kind,

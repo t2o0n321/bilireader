@@ -4,14 +4,14 @@ import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_typography.dart';
 
-/// 分頁列表尾端的三態（§5.2 / UX F-24、F-15、F-30）。
+/// 分頁列表尾端的三態（§5.2）。
 enum BiliListFooterState { loading, error, end }
 
 /// 分頁列表尾端狀態列（規範 §5.2）。統一「載入更多中 / 載入失敗+重試 / 已無更多」
-/// 三態，取代各頁手刻的 `CircularProgressIndicator` 與靜默停止（F-15/F-24/F-30）。
+/// 三態，取代各頁手刻的 `CircularProgressIndicator` 與靜默停止。
 ///
 /// 設計稿無此元件 → 視覺預設＝組合既有 [Divider]/token 與 `BiliLoadingView` 樣式
-/// （§9.7(a)：既有 token 組合，回報假設）。
+///（§9.7(a)：既有 token 組合，回報假設）。
 class BiliListFooter extends StatelessWidget {
   const BiliListFooter({required this.state, this.onRetry, super.key});
 

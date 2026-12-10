@@ -138,7 +138,7 @@ void main() {
     });
   });
 
-  group('F-33 亮度遮罩 dimLevel', () {
+  group('亮度遮罩 dimLevel', () {
     test('預設 0（不降亮）', () async {
       final ReaderSettingsStore s = await storeWith(<String, Object>{});
       expect(s.loadSettings().dimLevel, 0);

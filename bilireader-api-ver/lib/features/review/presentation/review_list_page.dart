@@ -86,7 +86,7 @@ class _BookReviewListPageState extends ConsumerState<BookReviewListPage> {
           ),
         ),
       ),
-      // F-14：下拉刷新（保留列表，不閃 loading）。
+      // 下拉刷新（保留列表，不閃 loading）。
       body: RefreshIndicator(
         color: AppColors.acc,
         backgroundColor: AppColors.surf,
@@ -140,7 +140,7 @@ class _BookReviewListPageState extends ConsumerState<BookReviewListPage> {
               ),
             );
           }
-          // F-24/F-15/F-30：尾端三態。
+          // 尾端三態。
           final BiliListFooterState? footer = BiliListFooter.stateOf(
             loadingMore: s.loadingMore,
             loadMoreError: s.loadMoreError,
@@ -272,7 +272,7 @@ class _ReviewCard extends StatelessWidget {
       onTap: () => context.pushNamed(
         AppRoutes.bookReviewName,
         pathParameters: <String, String>{'topicId': '${review.topicId}'},
-        // F-07：帶上來源書 articleId，返回列表時可單筆同步讚/回覆數。
+        // 帶上來源書 articleId，返回列表時可單筆同步讚/回覆數。
         queryParameters: <String, String>{'articleId': '$articleId'},
       ),
       child: Container(

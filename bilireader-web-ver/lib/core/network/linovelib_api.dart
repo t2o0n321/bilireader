@@ -223,7 +223,7 @@ class LinovelibApi {
       RegExp(r'/(\d+)(?:_\d+)?\.html').firstMatch(url)?.group(1);
 
   /// 從某章節 URL 順著 `ReadParams.url_next` 跨過該章所有分頁，回傳「下一章」的絕對 URL。
-  /// （`url_next` 在頁面原始 HTML 的內嵌 script，dio 直抓即可，不需 WebView。）失敗回 null。
+  ///（`url_next` 在頁面原始 HTML 的內嵌 script，dio 直抓即可，不需 WebView。）失敗回 null。
   Future<String?> resolveNextChapterUrl(String fromUrl) async {
     var url = fromUrl;
     final baseCid = _chapterCid(url);
@@ -315,7 +315,7 @@ class LinovelibApi {
   /// 回 null = 未登入（被導回 login.php）/ 空回應 / 解析不到任何關鍵欄位。
   /// 頭像路徑 `/files/system/avatar/{seg}/{id}s.jpg` 是實測已知且高度特異的規則，
   /// 以正則抓最穩、並由檔名反推 userId；暱稱 / 等級的 CSS 選擇器尚未逐一實測
-  /// （🔶 需以真實 /user.php DOM 校準），故用多重 fallback + 防呆，抓不到退回 null。
+  ///（🔶 需以真實 /user.php DOM 校準），故用多重 fallback + 防呆，抓不到退回 null。
   Future<UserProfile?> userProfile() async {
     final Response<String> res;
     try {
@@ -340,7 +340,7 @@ class LinovelibApi {
   ///
   /// 頭像路徑 `/files/system/avatar/{seg}/{id}s.jpg` 是實測已知且高度特異的規則，
   /// 以正則抓最穩、並由檔名反推 userId；暱稱 / 等級的 CSS 選擇器尚未逐一實測
-  /// （🔶 需以真實 /user.php DOM 校準），故用多重 fallback，抓不到退回 null 欄位。
+  ///（🔶 需以真實 /user.php DOM 校準），故用多重 fallback，抓不到退回 null 欄位。
   static UserProfile? parseUserProfileHtml(String body) {
     if (body.isEmpty) return null;
 

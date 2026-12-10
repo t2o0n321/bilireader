@@ -34,7 +34,7 @@ class CirclePostDetailPage extends ConsumerWidget {
     return Scaffold(
       backgroundColor: AppColors.bg,
       appBar: AppBar(title: const Text('貼文')),
-      // F-14：下拉刷新期間/失敗保留已載貼文（skipLoadingOnReload + skipError → 不閃）。
+      // 下拉刷新期間/失敗保留已載貼文（skipLoadingOnReload + skipError → 不閃）。
       body: post.when(
         skipLoadingOnReload: true,
         skipError: true,
@@ -64,7 +64,7 @@ class _Body extends ConsumerWidget {
     final AsyncValue<CircleRepliesState> replies = ref.watch(
       circleRepliesControllerProvider(post.topicId),
     );
-    // F-14：下拉刷新貼文詳情 + 回覆列表（保留現有內容，不閃 loading）。
+    // 下拉刷新貼文詳情 + 回覆列表（保留現有內容，不閃 loading）。
     return RefreshIndicator(
       color: AppColors.acc,
       backgroundColor: AppColors.surf,
@@ -129,7 +129,7 @@ class _Body extends ConsumerWidget {
                   )
                 else
                   for (final CircleReply r in s.replies) _ReplyRow(reply: r),
-                // F-15/F-24/F-30：載入更多四態——載入中 spinner / 失敗+重試 /
+                // 載入更多四態——載入中 spinner / 失敗+重試 /
                 // 尚有更多則「查看更多」按鈕 / 已載完且有回覆則「已無更多」。
                 if (s.loadingMore)
                   const BiliListFooter(state: BiliListFooterState.loading)
@@ -274,7 +274,7 @@ class _PostContent extends ConsumerWidget {
         .like(topicId: post.topicId, type: type);
     if (result is ApiSuccess<ReactionCounts>) {
       ref.invalidate(circlePostDetailProvider(post.topicId));
-      // F-05：動態列表同步（單筆 upsert，不整列重抓 → 返回 feed 保捲動/分頁，不變量#1）。
+      // 動態列表同步（單筆 upsert，不整列重抓 → 返回 feed 保捲動/分頁，不變量#1）。
       ref
           .read(circleFeedControllerProvider.notifier)
           .applyReaction(post.topicId, result.data);

@@ -4,7 +4,7 @@ part 'register_captcha_response.freezed.dart';
 part 'register_captcha_response.g.dart';
 
 /// `user/register/captcha` 回應 data（API.md）。`img` 為 base64 圖片
-/// （`Image.memory(base64Decode(img))`）；`expiresIn` 秒、單次有效。
+///（`Image.memory(base64Decode(img))`）；`expiresIn` 秒、單次有效。
 @freezed
 abstract class RegisterCaptchaResponse with _$RegisterCaptchaResponse {
   const factory RegisterCaptchaResponse({

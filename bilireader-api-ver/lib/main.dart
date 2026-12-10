@@ -10,13 +10,12 @@ import 'core/text/chinese_converter.dart';
 import 'core/text/text_providers.dart';
 import 'core/theme/app_theme.dart';
 import 'features/system/presentation/splash_screen.dart';
-import 'features/system/presentation/startup_dialogs.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final SharedPreferences prefs = await SharedPreferences.getInstance();
   final ChineseConverter chineseConverter = ChineseConverter();
-  // F-26：不在 runApp **之前** await 字典（同步 parse ~58K 行會硬阻塞首幀）；改先 runApp
+  // 不在 runApp **之前** await 字典（同步 parse ~58K 行會硬阻塞首幀）；改先 runApp
   // 顯示品牌 splash，字典於背景（runApp 後）載入。§5.0 由 splash gate 保障——內容畫面
   // 只在 ensureLoaded() 完成後才進入（首個內容畫面前字典必就緒，UI 可同步轉繁）。
   final Future<void> dictReady = chineseConverter.ensureLoaded();
@@ -31,7 +30,7 @@ Future<void> main() async {
   );
 }
 
-/// BiliReader 根 App。字典就緒前顯示品牌 splash（F-26 gate），就緒後進入路由 App。
+/// BiliReader 根 App。字典就緒前顯示品牌 splash（gate），就緒後進入路由 App。
 class BiliReaderApp extends StatelessWidget {
   const BiliReaderApp({required this.dictReady, super.key});
 
@@ -83,9 +82,6 @@ class _RootRouterApp extends ConsumerWidget {
       supportedLocales: const <Locale>[Locale('zh', 'TW')],
       locale: const Locale('zh', 'TW'),
       routerConfig: router,
-      // 強制更新覆蓋層（規範 §7.0 501）：套在所有路由之上，強更時阻斷全 App。
-      builder: (BuildContext context, Widget? child) =>
-          ForceUpdateOverlay(child: child ?? const SizedBox.shrink()),
     );
   }
 }

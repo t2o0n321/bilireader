@@ -224,7 +224,7 @@ class _SimulationPageCurlState extends State<SimulationPageCurl>
     _animStart = startTouch;
     _animEnd = endTouch;
     _commitOnEnd = commit;
-    // F-22：reduce-motion 時跳過捲曲補間、直接提交（不把 Duration.zero 塞給 controller，
+    // reduce-motion 時跳過捲曲補間、直接提交（不把 Duration.zero 塞給 controller，
     // 以免 _onTick 不觸發而卡在 _active=true）。
     if (AppMotion.reduceMotion(context)) {
       _finishAnim();

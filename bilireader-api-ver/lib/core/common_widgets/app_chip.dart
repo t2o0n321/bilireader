@@ -28,7 +28,7 @@ class AppChip extends StatelessWidget {
     final Color background = selected ? AppColors.acc : AppColors.surf;
     final Color foreground = selected ? AppColors.btxt : AppColors.mut;
 
-    // F-12：篩選膠囊補 button 角色 + 選中/停用語意（名稱取自可見標籤）。MergeSemantics
+    // 篩選膠囊補 button 角色 + 選中/停用語意（名稱取自可見標籤）。MergeSemantics
     // 把 InkWell 的點擊語意與此節點併為一個焦點（TalkBack 讀「<標籤>，已選取，按鈕」）。
     return MergeSemantics(
       child: Semantics(

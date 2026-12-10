@@ -64,7 +64,7 @@ class _CatalogPageState extends ConsumerState<CatalogPage> {
                   backgroundColor: AppColors.surf,
                   onRefresh: _refresh,
                   // 監聽本機進度：從閱讀器讀到後面章節返回時，「閱讀中」標記即時跳到正確章
-                  // （修正舊版需下拉/切排序才更新的 stale）。
+                  //（修正舊版需下拉/切排序才更新的 stale）。
                   child: ListenableBuilder(
                     listenable: LocalStore.instance,
                     builder: (context, _) => catalog.when(

@@ -13,7 +13,7 @@ sealed class InlineNode {
 enum ReaderEmphasis { underDot, overSesame, overDot }
 
 /// 一段文字 + 其累積樣式。[color]=ARGB（null 用主題文字色）；[superscript]=`<sup>`
-/// （渲染時額外 ×[kSupTextScale]）；[smallLevel]=巢狀 `<small>` 層數（每層 ×smallScale）；
+///（渲染時額外 ×[kSupTextScale]）；[smallLevel]=巢狀 `<small>` 層數（每層 ×smallScale）；
 /// [emphasis]=傍点。
 class TextRun extends InlineNode {
   const TextRun(

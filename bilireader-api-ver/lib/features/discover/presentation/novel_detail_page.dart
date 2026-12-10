@@ -45,7 +45,7 @@ class NovelDetailPage extends ConsumerWidget {
     );
     return Scaffold(
       appBar: AppBar(title: const Text('書籍詳情')),
-      // F-14：下拉刷新詳情；skipLoadingOnReload + skipError 保留已載內容於重抓期間/失敗，
+      // 下拉刷新詳情；skipLoadingOnReload + skipError 保留已載內容於重抓期間/失敗，
       // 不閃 loading/錯誤頁（不變量#1）。
       body: detail.when(
         skipLoadingOnReload: true,
@@ -136,9 +136,9 @@ class NovelDetailPage extends ConsumerWidget {
   }
 }
 
-/// 「＋ 書架」按鈕（F-01 + F-17）：`bookcase/check` → 未收藏才 `bookcase/add`；
-/// 送出中 spinner + 停用不可連點（F-17）；成功後 `invalidate(bookshelfListProvider)`
-/// 令書架列表自動同步（F-01，§6.2）。狀態變更端點（§7.0）僅由使用者主動觸發。
+/// 「＋ 書架」按鈕：`bookcase/check` → 未收藏才 `bookcase/add`；
+/// 送出中 spinner + 停用不可連點；成功後 `invalidate(bookshelfListProvider)`
+/// 令書架列表自動同步（§6.2）。狀態變更端點（§7.0）僅由使用者主動觸發。
 class _AddToShelfButton extends ConsumerStatefulWidget {
   const _AddToShelfButton({required this.articleId});
 
@@ -186,7 +186,7 @@ class _AddToShelfButtonState extends ConsumerState<_AddToShelfButton> {
       }
       switch (added) {
         case ApiSuccess<String>():
-          // F-01：書架列表自動同步（比照移除/搬移已示範）。
+          // 書架列表自動同步（比照移除/搬移已示範）。
           ref.invalidate(bookshelfListProvider);
           _toast('已加入書架');
         case ApiFailure<String>(:final error):
@@ -309,7 +309,7 @@ class _SecondaryAction extends StatelessWidget {
   /// null → 停用（送出中或不可點）。
   final VoidCallback? onTap;
 
-  /// 送出中：顯示 spinner、停用點擊（F-17）。
+  /// 送出中：顯示 spinner、停用點擊。
   final bool busy;
 
   @override
@@ -564,7 +564,7 @@ class _AlsoReadingSection extends ConsumerWidget {
     final AsyncValue<List<NovelSummary>> state = ref.watch(
       alsoReadingProvider(articleId),
     );
-    // F-28：次要區塊三態分明——資料空→不佔位；載入中→不佔位（skeleton 屬批 5 F-29）；
+    // 次要區塊三態分明——資料空→不佔位；載入中→不佔位（skeleton 屬後續批次）；
     // **失敗→顯示「載入失敗，點擊重試」而非靜默塌成空白**（使用者才能分辨「沒有 / 出錯」）。
     return state.when(
       loading: () => const SizedBox.shrink(),
@@ -611,8 +611,8 @@ class _AlsoReadingSection extends ConsumerWidget {
   }
 }
 
-/// F-28：次要區塊失敗的淡色可重試列（比照 BiliErrorView 精簡版，設計稿無 `.reco`
-/// 失敗態 → 採既有 token 預設）。44 命中區 + button 語意（F-12/F-13 一致）。
+/// 次要區塊失敗的淡色可重試列（比照 BiliErrorView 精簡版，設計稿無 `.reco`
+/// 失敗態 → 採既有 token 預設）。44 命中區 + button 語意（比照既有元件）。
 class _AlsoReadingRetry extends StatelessWidget {
   const _AlsoReadingRetry({required this.onRetry});
 

@@ -69,7 +69,7 @@ Stream<List<ChatMessage>> chatMessages(Ref ref, int peerId) async* {
   // REST 歷史 → 快取（不阻塞串流；失敗不致命，仍顯示既有快取）。
   await repo.syncHistory(ownerUid: uid, peerId: peerId);
 
-  // F-11：進對話即「樂觀」把該會話未讀從全域未讀中心遞減（章評模式：先本地套用，
+  // 進對話即「樂觀」把該會話未讀從全域未讀中心遞減（章評模式：先本地套用，
   // socket 稍後以權威值校正）；未讀數取自已載會話列表，標記失敗則回滾。
   int peerUnread = 0;
   final List<Conversation>? convos = ref.read(conversationsProvider).value;
@@ -85,7 +85,7 @@ Stream<List<ChatMessage>> chatMessages(Ref ref, int peerId) async* {
     ref.read(unreadCenterProvider.notifier).decrementChat(peerUnread);
   }
 
-  // F-03：標記已讀成功後同步會話列表未讀數（§6.2）；不阻塞訊息串流。
+  // 標記已讀成功後同步會話列表未讀數（§6.2）；不阻塞訊息串流。
   // 已離開對話（provider 已 dispose）則不 invalidate，避免對失效 ref 操作。
   unawaited(
     repo.markRead(peerId).then((ApiResult<void> r) {
@@ -95,7 +95,7 @@ Stream<List<ChatMessage>> chatMessages(Ref ref, int peerId) async* {
       if (r is ApiSuccess<void>) {
         ref.invalidate(conversationsProvider);
       } else if (peerUnread > 0) {
-        // F-11 回滾：標記失敗 → 把樂觀遞減的未讀補回。
+        // 回滾：標記失敗 → 把樂觀遞減的未讀補回。
         ref.read(unreadCenterProvider.notifier).incrementChat(peerUnread);
       }
     }),

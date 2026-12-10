@@ -19,7 +19,7 @@ Future<ProviderContainer> boot(Map<String, Object> seed) async {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('F-34：add 後帶 updatedAt（約當下），state 只暴露查詢字串', () async {
+  test('add 後帶 updatedAt（約當下），state 只暴露查詢字串', () async {
     final ProviderContainer c = await boot(<String, Object>{});
     final int before = DateTime.now().millisecondsSinceEpoch;
     await c.read(searchHistoryProvider.notifier).add('無職轉生');
@@ -33,7 +33,7 @@ void main() {
     expect(entries.single.updatedAt, inInclusiveRange(before, after));
   });
 
-  test('F-34：同 query 二次 add → 去重且移到列首、updatedAt 更新', () async {
+  test('同 query 二次 add → 去重且移到列首、updatedAt 更新', () async {
     final ProviderContainer c = await boot(<String, Object>{});
     final SearchHistory h = c.read(searchHistoryProvider.notifier);
     await h.add('A');
@@ -45,7 +45,7 @@ void main() {
     expect(e.first.updatedAt, greaterThanOrEqualTo(e.last.updatedAt));
   });
 
-  test('F-34：超過 10 筆截斷', () async {
+  test('超過 10 筆截斷', () async {
     final ProviderContainer c = await boot(<String, Object>{});
     final SearchHistory h = c.read(searchHistoryProvider.notifier);
     for (int i = 0; i < 13; i++) {
@@ -55,7 +55,7 @@ void main() {
     expect(c.read(searchHistoryProvider).first, 'q12'); // 最新在前
   });
 
-  test('F-34：舊版 List<String> 自動遷移（updatedAt=0），且清舊鍵', () async {
+  test('舊版 List<String> 自動遷移（updatedAt=0），且清舊鍵', () async {
     final ProviderContainer c = await boot(<String, Object>{
       'search_history': <String>['舊查詢1', '舊查詢2'],
     });
@@ -73,7 +73,7 @@ void main() {
     expect(decoded.first, containsPair('q', '新查詢'));
   });
 
-  test('F-34：remove 單筆 / clear 全部', () async {
+  test('remove 單筆 / clear 全部', () async {
     final ProviderContainer c = await boot(<String, Object>{});
     final SearchHistory h = c.read(searchHistoryProvider.notifier);
     await h.add('A');

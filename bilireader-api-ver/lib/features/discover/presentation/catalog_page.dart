@@ -41,7 +41,7 @@ class CatalogPage extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(title: const Text('目錄')),
-      // F-14：下拉刷新期間/失敗時保留已載目錄（skipLoadingOnReload + skipError →
+      // 下拉刷新期間/失敗時保留已載目錄（skipLoadingOnReload + skipError →
       // 不閃 loading/錯誤頁、不掉捲動；不變量#1）。
       body: state.when(
         skipLoadingOnReload: true,
@@ -53,7 +53,7 @@ class CatalogPage extends ConsumerWidget {
         ),
         data: (NovelCatalog catalog) {
           if (catalog.volumes.isEmpty) {
-            // F-24：統一空狀態；包在可捲動容器讓下拉刷新可用。
+            // 統一空狀態；包在可捲動容器讓下拉刷新可用。
             return RefreshIndicator(
               color: AppColors.acc,
               backgroundColor: AppColors.surf,

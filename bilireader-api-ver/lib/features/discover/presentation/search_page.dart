@@ -341,7 +341,7 @@ class _ResultsView extends ConsumerWidget {
       ),
       data: (SearchViewState view) {
         if (view.items.isEmpty) {
-          // F-24：統一空狀態元件（icon + 標題 + 動作）。
+          // 統一空狀態元件（icon + 標題 + 動作）。
           return BiliEmptyView(
             message: '找不到相關作品',
             icon: Icons.search_off,
@@ -350,13 +350,13 @@ class _ResultsView extends ConsumerWidget {
             onAction: onRetry,
           );
         }
-        // F-24/F-15/F-30：列表尾端三態（載入中 / 失敗+重試 / 已無更多）。
+        // 列表尾端三態（載入中 / 失敗+重試 / 已無更多）。
         final BiliListFooterState? footer = BiliListFooter.stateOf(
           loadingMore: view.loadingMore,
           loadMoreError: view.loadMoreError,
           hasMore: view.hasMore,
         );
-        // F-14：下拉刷新（重抓當前 query 第一頁）。
+        // 下拉刷新（重抓當前 query 第一頁）。
         return RefreshIndicator(
           color: AppColors.acc,
           backgroundColor: AppColors.surf,

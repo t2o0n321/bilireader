@@ -79,8 +79,8 @@ class ReaderSettings {
   static const int kMinSpacingDp = 4;
   static const int kMaxSpacingDp = 28;
 
-  // F-33 亮度（螢幕遮罩）：正文上疊黑色遮罩之不透明度。0＝不降亮（最亮）；上限取 0.7
-  // （再高則無法閱讀）。以 App 內遮罩實作、不動系統背光（零新依賴、離開閱讀器自然無殘留）。
+  // 亮度（螢幕遮罩）：正文上疊黑色遮罩之不透明度。0＝不降亮（最亮）；上限取 0.7
+  //（再高則無法閱讀）。以 App 內遮罩實作、不動系統背光（零新依賴、離開閱讀器自然無殘留）。
   static const double kDefaultDim = 0;
   static const double kMaxDim = 0.7;
 
@@ -97,7 +97,7 @@ class ReaderSettings {
   /// 使用者要求：沉浸式收合改為可選，避免誤觸收起。true 時恢復點擊中央切換行為（沉浸式）。
   final bool tapCenterTogglesBars;
 
-  /// F-33：螢幕遮罩降亮強度（0＝不降亮 ~ [kMaxDim]）。
+  /// 螢幕遮罩降亮強度（0＝不降亮 ~ [kMaxDim]）。
   final double dimLevel;
 
   ReaderSettings copyWith({

@@ -8,9 +8,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  // F-23：會話列設了 itemExtent（等高列，免逐項量測）。若 itemExtent 小於實際列高，
+  // 會話列設了 itemExtent（等高列，免逐項量測）。若 itemExtent 小於實際列高，
   // 內容會溢位（可捕捉的 overflow error）→ 此測試同時鎖定「itemExtent 已設 + 值不小於列高」。
-  testWidgets('F-23：會話列 itemExtent 已設且不裁切內容', (WidgetTester tester) async {
+  testWidgets('會話列 itemExtent 已設且不裁切內容', (WidgetTester tester) async {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [

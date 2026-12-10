@@ -14,8 +14,9 @@ import '../ws/ws_providers.dart';
 /// 底部四分頁外框（規範 §2.2）。以 [StatefulNavigationShell] 保留各分頁狀態，
 /// 對應原生非滑動 ViewPager2。分頁順序與文案：書城／書架／圈子／我的（繁中）。
 ///
-/// 首次掛載時（每次啟動一次）跑 Feature ⑧ 啟動流程：版本檢查（501 強更覆蓋層）→
-/// 啟動公告（去重彈窗）→ 每日自動簽到（登入且今日未簽）。
+/// 首次掛載時（每次啟動一次）跑 Feature ⑧ 啟動流程：啟動公告（去重彈窗）→
+/// 每日自動簽到（登入且今日未簽）。版本檢查閘門已隨強制升級擋路一併移除
+///（定案：不再因版本提示擋住 App）。
 class MainShell extends ConsumerStatefulWidget {
   const MainShell({required this.navigationShell, super.key});
 
@@ -40,7 +41,7 @@ class MainShell extends ConsumerStatefulWidget {
       icon: Icons.forum_outlined,
       activeIcon: Icons.forum,
     ),
-    // 我的分頁未讀紅點（F-02）：badge 由 [unreadCenterProvider] 驅動，見 build()。
+    // 我的分頁未讀紅點：badge 由 [unreadCenterProvider] 驅動，見 build()。
     _TabSpec(
       keyValue: 'tab_user',
       label: '我的',
@@ -70,7 +71,7 @@ class _MainShellState extends ConsumerState<MainShell>
     super.dispose();
   }
 
-  /// F-10：App 恢復前景時，兩條 socket「重置退避 + 立即重連」（睡眠斷線後退避可能正在
+  /// App 恢復前景時，兩條 socket「重置退避 + 立即重連」（睡眠斷線後退避可能正在
   /// 16–30s 等待，這幾秒收不到即時更新），並重同步全域未讀。`resetBackoffAndReconnect()`
   /// 已冪等（`_open()` 先拆舊 channel/sub，phase6 ②），重連不孤兒化 subscription。
   @override
@@ -82,7 +83,7 @@ class _MainShellState extends ConsumerState<MainShell>
         ref.invalidate(unreadCenterProvider);
       case AppLifecycleState.paused:
       case AppLifecycleState.inactive:
-        // F-21：閱讀進度的 pause/background flush 由 ReaderPage 自身的 WidgetsBindingObserver
+        // 閱讀進度的 pause/background flush 由 ReaderPage 自身的 WidgetsBindingObserver
         // 處理（reader 為 root-navigator 全屏 route、非 shell 子樹，shell observer 無把手）。
         break;
       case AppLifecycleState.detached:
@@ -100,12 +101,7 @@ class _MainShellState extends ConsumerState<MainShell>
     final SystemStartup startup = ref.read(systemStartupProvider.notifier);
     final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
 
-    // 1) 版本檢查：需更新則由 VersionCheckInterceptor 於 501 觸發強更覆蓋層，此處不再往下。
-    final VersionCheck version = await startup.versionCheck();
-    if (!mounted || version.needUpdate) {
-      return;
-    }
-    // 2) 啟動公告（以 dismissKey + 內容簽章去重）。
+    // 1) 啟動公告（以 dismissKey + 內容簽章去重）。
     final StartupAnnouncement? ann = await startup.announcementIfNew();
     if (!mounted) {
       return;
@@ -116,7 +112,7 @@ class _MainShellState extends ConsumerState<MainShell>
         return;
       }
     }
-    // 3) 每日自動簽到（登入且今日未簽；§7.0 一次/日）。
+    // 2) 每日自動簽到（登入且今日未簽；§7.0 一次/日）。
     final SignInResult? signIn = await startup.autoSignInIfNeeded();
     if (!mounted || signIn == null) {
       return;
@@ -137,7 +133,7 @@ class _MainShellState extends ConsumerState<MainShell>
 
   @override
   Widget build(BuildContext context) {
-    // F-02：「我的」分頁未讀紅點 = 私訊 + 通知合併未讀（未登入強制 0）。
+    // 「我的」分頁未讀紅點 = 私訊 + 通知合併未讀（未登入強制 0）。
     final int userUnread = ref.watch(
       unreadCenterProvider.select((UnreadState s) => s.total),
     );
@@ -165,7 +161,7 @@ class _BottomBar extends StatelessWidget {
   final int currentIndex;
   final ValueChanged<int> onTap;
 
-  /// 「我的」分頁未讀計數（F-02）；0 時不顯示紅點。
+  /// 「我的」分頁未讀計數；0 時不顯示紅點。
   final int userUnread;
 
   @override
@@ -213,7 +209,7 @@ class _TabItem extends StatelessWidget {
   final bool selected;
   final VoidCallback onTap;
 
-  /// 未讀計數（F-02）；>0 時於圖示右上疊紅色 [AppBadge]。
+  /// 未讀計數；>0 時於圖示右上疊紅色 [AppBadge]。
   final int badgeCount;
 
   @override
@@ -242,7 +238,7 @@ class _TabItem extends StatelessWidget {
                     label: badgeCount > 99 ? '99+' : '$badgeCount',
                     variant: AppBadgeVariant.danger,
                     pill: true,
-                    // F-12：徽章對 TalkBack 播報有意義文字，而非裸數字。
+                    // 徽章對 TalkBack 播報有意義文字，而非裸數字。
                     semanticLabel: badgeCount > 99
                         ? '99 則以上未讀'
                         : '$badgeCount 則未讀',

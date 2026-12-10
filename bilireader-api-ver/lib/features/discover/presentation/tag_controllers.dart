@@ -54,7 +54,7 @@ class FilterViewState {
   final bool hasMore;
   final bool loadingMore;
 
-  /// F-15：載入更多失敗（尾端顯示重試而非靜默停止）。
+  /// 載入更多失敗（尾端顯示重試而非靜默停止）。
   final bool loadMoreError;
 
   FilterViewState copyWith({
@@ -152,7 +152,7 @@ class FilterController extends _$FilterController {
 
   Future<void> _loadFirst() async {
     state = const AsyncValue<FilterViewState>.loading();
-    // F-16：條件變更即取消舊查詢，避免舊回應覆蓋新條件的結果。
+    // 條件變更即取消舊查詢，避免舊回應覆蓋新條件的結果。
     _token?.cancel('filter changed');
     final CancelToken token = CancelToken();
     _token = token;
@@ -179,13 +179,13 @@ class FilterController extends _$FilterController {
         );
       case ApiFailure<SearchResult>(:final error):
         if (error.kind == AppErrorKind.cancelled) {
-          return; // F-16：取消靜默（新條件的 loading 已接手）。
+          return; // 取消靜默（新條件的 loading 已接手）。
         }
         state = AsyncValue<FilterViewState>.error(error, StackTrace.current);
     }
   }
 
-  /// F-14 下拉刷新：重抓第一頁但**保留現有列表**（不進 AsyncLoading，避免整頁閃 loading /
+  /// 下拉刷新：重抓第一頁但**保留現有列表**（不進 AsyncLoading，避免整頁閃 loading /
   /// 掉捲動）。僅在已有結果時有效；刷新失敗保留舊資料。
   Future<void> refresh() async {
     final AsyncValue<FilterViewState> current = state;
@@ -235,7 +235,7 @@ class FilterController extends _$FilterController {
     await _fetchMore(view);
   }
 
-  /// F-15：載入更多失敗後由尾端「點擊重試」呼叫。
+  /// 載入更多失敗後由尾端「點擊重試」呼叫。
   Future<void> retryLoadMore() async {
     final AsyncValue<FilterViewState> current = state;
     if (current is! AsyncData<FilterViewState>) {
@@ -265,7 +265,7 @@ class FilterController extends _$FilterController {
           cancelToken: token,
         );
     final AsyncValue<FilterViewState> now = state;
-    // 載入期間被 refresh/換條件換掉（items 參照改變）→ 丟棄本次分頁結果（審查發現的競態）。
+    // 載入期間被 refresh/換條件換掉（items 參照改變）→ 丟棄本次分頁結果（避免競態）。
     // 但須清掉 loadingMore，否則卡在假 loading、分頁死掉（不變量#1）。
     if (now is! AsyncData<FilterViewState> ||
         !identical(now.value.items, view.items)) {
@@ -288,7 +288,7 @@ class FilterController extends _$FilterController {
         );
       case ApiFailure<SearchResult>(:final error):
         if (error.kind == AppErrorKind.cancelled) {
-          // 被取消：清掉 loadingMore（避免卡假 loading），不標錯誤（F-16）。
+          // 被取消：清掉 loadingMore（避免卡假 loading），不標錯誤。
           state = AsyncValue<FilterViewState>.data(
             now.value.copyWith(loadingMore: false),
           );

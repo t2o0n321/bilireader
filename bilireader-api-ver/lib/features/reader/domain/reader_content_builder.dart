@@ -24,7 +24,7 @@ class ReaderContentBuilder {
     final List<ReaderBlock> out = <ReaderBlock>[];
 
     // 沉浸式重設計「移除中央大標題」——章名只在頂列顯示，正文不再插入 ChapterTitleBlock
-    // （對原生 buildContent 的**設計取捨**：章名由 readerChapterContent 另行提供給頂列）。
+    //（對原生 buildContent 的**設計取捨**：章名由 readerChapterContent 另行提供給頂列）。
 
     // images[] → Map（key 為改寫後 URL；normalize 對已改寫者為 no-op）。
     final Map<String, ChapterImage> byUrl = <String, ChapterImage>{

@@ -91,7 +91,7 @@ class _Gallery extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.md),
             // 批 4 鎖現狀：BrandHeader + BrandIconButton（可點 / 純裝飾）+ ReactionPill
-            // （選中 / 未選 / 空 label）——F-12 語意 / F-13 命中區 / F-20 觸覺動改前先鎖。
+            //（選中 / 未選 / 空 label）——無障礙語意、命中區、觸覺動改前先鎖。
             BrandHeader(
               title: '書城',
               subtitle: 'BILI · 輕小說',

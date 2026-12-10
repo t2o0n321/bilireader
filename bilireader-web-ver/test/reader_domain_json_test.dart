@@ -4,7 +4,7 @@ import 'package:bilireader_app/features/reader/domain/reading_progress.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// 忠實移植 Step 2：freezed domain models 的 JSON round-trip
-/// （drift 以 anchorJson 持久化，序列化正確性是資料完整性關鍵）。
+///（drift 以 anchorJson 持久化，序列化正確性是資料完整性關鍵）。
 void main() {
   test('ReaderAnchor round-trip 保欄位', () {
     const a = ReaderAnchor(
@@ -25,7 +25,7 @@ void main() {
   });
 
   // ⚠️ 重要（移植筆記）：api-ver drift 將 ReadingProgress/Bookmark **拆成欄位 + anchorJson**
-  // （anchorJson 只存 leaf ReaderAnchor），**不整體 toJson**。故 repository 移植時序列化的是
+  //（anchorJson 只存 leaf ReaderAnchor），**不整體 toJson**。故 repository 移植時序列化的是
   // `anchor.toJson()`，不是整個 ReadingProgress/Bookmark（後者的 nested toJson 未啟用
   // explicit_to_json，會壞——但實際路徑不走它）。以下測真實持久化路徑：
   test('ReadingProgress/Bookmark 的 anchor 各自可 round-trip（真實 anchorJson 路徑）', () {

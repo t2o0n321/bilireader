@@ -59,7 +59,7 @@ class CircleFeedState {
   final bool hasMore;
   final bool loadingMore;
 
-  /// F-15：載入更多失敗（尾端顯示重試而非靜默停止）。
+  /// 載入更多失敗（尾端顯示重試而非靜默停止）。
   final bool loadMoreError;
 
   CircleFeedState copyWith({
@@ -99,7 +99,7 @@ class CircleFeedController extends _$CircleFeedController {
     );
   }
 
-  /// 單筆同步某貼文的讚/倒讚（UX F-05）：詳情按讚後 feed 即時反映，**不整列重抓** →
+  /// 單筆同步某貼文的讚/倒讚：詳情按讚後 feed 即時反映，**不整列重抓** →
   /// 保捲動位置與已載分頁（體驗不變量#1）。該 topicId 不在已載清單則不動作。
   void applyReaction(int topicId, ReactionCounts counts) {
     final AsyncValue<CircleFeedState> current = state;
@@ -122,7 +122,7 @@ class CircleFeedController extends _$CircleFeedController {
     state = AsyncData<CircleFeedState>(view.copyWith(posts: posts));
   }
 
-  /// F-14 下拉刷新：重抓第一頁但**保留現有列表**（不進 AsyncLoading，避免整頁閃 loading /
+  /// 下拉刷新：重抓第一頁但**保留現有列表**（不進 AsyncLoading，避免整頁閃 loading /
   /// 掉捲動）。僅在已有結果時有效；刷新失敗保留舊資料。刷新**成功**為權威覆蓋——
   /// 以伺服器第一頁重建（無 cancel-token 守門），期間發生的樂觀 applyReaction 會被覆蓋，
   /// 由下次伺服器資料校正（可接受權衡；feed 無 socket、非硬不變量）。
@@ -164,7 +164,7 @@ class CircleFeedController extends _$CircleFeedController {
     await _fetchMore(view);
   }
 
-  /// F-15：載入更多失敗後由尾端「點擊重試」呼叫。
+  /// 載入更多失敗後由尾端「點擊重試」呼叫。
   Future<void> retryLoadMore() async {
     final AsyncValue<CircleFeedState> current = state;
     if (current is! AsyncData<CircleFeedState>) {
@@ -190,7 +190,7 @@ class CircleFeedController extends _$CircleFeedController {
         );
     final AsyncValue<CircleFeedState> now = state;
     // 載入期間被 refresh/換分類/applyReaction 換掉（posts 參照改變）→ 丟棄本次分頁結果
-    // （審查發現的競態）。但須清掉 loadingMore，否則卡在假 loading、分頁死掉（不變量#1）。
+    //（避免競態）。但須清掉 loadingMore，否則卡在假 loading、分頁死掉（不變量#1）。
     if (now is! AsyncData<CircleFeedState> ||
         !identical(now.value.posts, view.posts)) {
       if (now is AsyncData<CircleFeedState> && now.value.loadingMore) {
@@ -212,7 +212,7 @@ class CircleFeedController extends _$CircleFeedController {
           ),
         );
       case ApiFailure<CircleFeed>():
-        // F-15：失敗 → 標記 loadMoreError（尾端顯示重試），不靜默 hasMore=false。
+        // 失敗 → 標記 loadMoreError（尾端顯示重試），不靜默 hasMore=false。
         state = AsyncData<CircleFeedState>(
           now.value.copyWith(loadingMore: false, loadMoreError: true),
         );
@@ -244,7 +244,7 @@ class CircleRepliesState {
   final bool hasMore;
   final bool loadingMore;
 
-  /// F-15：載入更多失敗（尾端顯示重試而非靜默停止）。
+  /// 載入更多失敗（尾端顯示重試而非靜默停止）。
   final bool loadMoreError;
 
   CircleRepliesState copyWith({
@@ -280,7 +280,7 @@ class CircleRepliesController extends _$CircleRepliesController {
     );
   }
 
-  /// F-14 下拉刷新：重抓第一頁但**保留現有列表**（不進 AsyncLoading）。刷新失敗保留舊資料。
+  /// 下拉刷新：重抓第一頁但**保留現有列表**（不進 AsyncLoading）。刷新失敗保留舊資料。
   Future<void> refresh() async {
     final AsyncValue<CircleRepliesState> current = state;
     if (current is! AsyncData<CircleRepliesState>) {
@@ -314,7 +314,7 @@ class CircleRepliesController extends _$CircleRepliesController {
     await _fetchMore(view);
   }
 
-  /// F-15：載入更多失敗後由尾端「點擊重試」呼叫。
+  /// 載入更多失敗後由尾端「點擊重試」呼叫。
   Future<void> retryLoadMore() async {
     final AsyncValue<CircleRepliesState> current = state;
     if (current is! AsyncData<CircleRepliesState>) {
@@ -334,7 +334,7 @@ class CircleRepliesController extends _$CircleRepliesController {
         .read(circleRepositoryProvider)
         .replies(topicId: topicId, page: view.page + 1);
     final AsyncValue<CircleRepliesState> now = state;
-    // 載入期間被 refresh 換掉（replies 參照改變）→ 丟棄本次分頁結果（審查發現的競態）。
+    // 載入期間被 refresh 換掉（replies 參照改變）→ 丟棄本次分頁結果（避免競態）。
     // 但須清掉 loadingMore，否則卡在假 loading、分頁死掉（不變量#1）。
     if (now is! AsyncData<CircleRepliesState> ||
         !identical(now.value.replies, view.replies)) {
@@ -356,7 +356,7 @@ class CircleRepliesController extends _$CircleRepliesController {
           ),
         );
       case ApiFailure<CircleReplyPage>():
-        // F-15：失敗 → 標記 loadMoreError（尾端顯示重試），不靜默 hasMore=false。
+        // 失敗 → 標記 loadMoreError（尾端顯示重試），不靜默 hasMore=false。
         state = AsyncData<CircleRepliesState>(
           now.value.copyWith(loadingMore: false, loadMoreError: true),
         );

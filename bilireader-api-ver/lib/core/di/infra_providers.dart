@@ -40,22 +40,10 @@ AuthSessionManager authSessionManager(Ref ref) => AuthSessionManager(
   },
   // 清除後中斷即時通訊 WS：invalidate 令已建立之 socket dispose()（→ disconnect 關閉以舊
   // token 認證的連線）；未曾建立則為 no-op。下次觀察（新帳號開通知/私訊頁）會以新 token 重連
-  // （doc 08「token 變空→closeSocket」、§7.7）。
+  //（doc 08「token 變空→closeSocket」、§7.7）。
   onCleared: () {
     ref.invalidate(noticeSocketProvider);
     ref.invalidate(chatSocketProvider);
   },
 );
 
-/// 強制更新旗標（規範 §7.0 501）。UI（Phase 8）觀察此狀態顯示不可取消更新對話框。
-@Riverpod(keepAlive: true)
-class ForceUpdateController extends _$ForceUpdateController {
-  @override
-  bool build() => false;
-
-  void require() {
-    if (!state) {
-      state = true;
-    }
-  }
-}

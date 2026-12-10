@@ -23,8 +23,9 @@ Future<List<VersionLog>> changelog(Ref ref) async {
   return (await ref.watch(systemRepositoryProvider).changelog()).dataOrThrow();
 }
 
-/// App 啟動流程協調（版本檢查 / 啟動公告去重 / 每日自動簽到）+ 開啟外部連結。
-/// 皆比照原 App `MainActivity` / `AutoSignInManager` 行為（§11 ⑧）。
+/// App 啟動流程協調（啟動公告去重 / 每日自動簽到）+ 開啟外部連結。
+/// 皆比照原 App `MainActivity` / `AutoSignInManager` 行為（§11 ⑧）；版本檢查閘門
+/// 已隨強制升級擋路移除（定案）。
 @Riverpod(keepAlive: true)
 class SystemStartup extends _$SystemStartup {
   @override
@@ -45,10 +46,6 @@ class SystemStartup extends _$SystemStartup {
     final String dd = n.day.toString().padLeft(2, '0');
     return '${n.year}$mm$dd';
   }
-
-  /// 版本檢查（fail-open）。needUpdate 時強更旗標亦會由攔截器於 501 設定。
-  Future<VersionCheck> versionCheck() =>
-      ref.read(systemRepositoryProvider).checkVersion();
 
   /// 取得「應顯示」的啟動公告（以 identityKey 為 key、內容簽章比對）；無或已看過回 null。
   Future<StartupAnnouncement?> announcementIfNew() async {
@@ -77,7 +74,7 @@ class SystemStartup extends _$SystemStartup {
 
   /// 每日自動簽到（登入且今日未簽）。§7.0：狀態變更，僅每日一次由 App 觸發。
   /// 比照 `AutoSignInManager`：以 `checked_day_<uid>` 去重；code==201/「已簽到」也記錄當日
-  /// （不再重打），僅「真正簽到成功（200）」回傳結果供彈 Toast，已簽回 null。
+  ///（不再重打），僅「真正簽到成功（200）」回傳結果供彈 Toast，已簽回 null。
   Future<SignInResult?> autoSignInIfNeeded() async {
     if (!ref.read(authControllerProvider).isLoggedIn) {
       return null;
@@ -107,7 +104,7 @@ class SystemStartup extends _$SystemStartup {
     return null;
   }
 
-  /// 以外部瀏覽器開啟連結（強更 appUrl / 公告 actionUrl）。
+  /// 以外部瀏覽器開啟連結（公告 actionUrl）。
   Future<bool> openUrl(String url) async {
     final Uri? uri = Uri.tryParse(url);
     if (uri == null) {

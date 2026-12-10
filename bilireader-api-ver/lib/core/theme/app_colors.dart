@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 /// 全域顏色 token。唯一視覺來源為 `design/bilireader_ui_design.html`
-/// （單一深色主題：暖黑棕底 + 金色強調）。規範 §5.1：色值必須集中於此，
+///（單一深色主題：暖黑棕底 + 金色強調）。規範 §5.1：色值必須集中於此，
 /// 不得在 Widget 內散落。原始 CSS 變數以註解對照。
 abstract final class AppColors {
   // 核心 CSS 變數 --------------------------------------------------------

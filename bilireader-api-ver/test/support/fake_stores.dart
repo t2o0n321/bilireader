@@ -52,18 +52,14 @@ class FakeSessionStore implements SessionStore {
   }
 }
 
-/// 無網路版 SystemRepository，供 shell / golden / smoke 測試：啟動流程（版本檢查 /
-/// 啟動公告 / 自動簽到）走安全預設，不觸網、不彈公告、不需更新。
+/// 無網路版 SystemRepository，供 shell / golden / smoke 測試：啟動流程（啟動公告 /
+/// 自動簽到）走安全預設，不觸網、不彈公告。
 class FakeSystemRepository implements SystemRepository {
   const FakeSystemRepository();
 
   @override
   Future<ApiResult<SignInResult>> signIn() async =>
       const ApiSuccess<SignInResult>(SignInResult(points: 0, totalScore: 0));
-
-  @override
-  Future<VersionCheck> checkVersion() async =>
-      const VersionCheck(needUpdate: false);
 
   @override
   Future<ApiResult<List<VersionLog>>> changelog() async =>

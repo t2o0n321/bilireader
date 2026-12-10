@@ -9,14 +9,12 @@ import 'package:bilireader/features/system/domain/feedback_options.dart';
 import 'package:bilireader/features/system/domain/system_entities.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// 以固定 DTO 驗證系統 repository 映射 + 顯示文字轉繁（§5.0）+ 版本檢查 fail-open。
+/// 以固定 DTO 驗證系統 repository 映射 + 顯示文字轉繁（§5.0）。
 /// 不觸網。未觸發真實 sign_in/feedback（§7.0）——remote 為 fake。
 class _FakeSystemRemote implements SystemRemoteDataSource {
   _FakeSystemRemote({
     this.signInDto = const SignInResponseDto(),
     this.signedAlready = false,
-    this.version = const VersionCheck(needUpdate: false),
-    this.versionThrows = false,
     this.changelogList = const <VersionLogItemDto>[],
     this.announcement,
     this.feedbackResponse = const FeedbackSubmitResponseDto(),
@@ -24,8 +22,6 @@ class _FakeSystemRemote implements SystemRemoteDataSource {
 
   final SignInResponseDto signInDto;
   final bool signedAlready;
-  final VersionCheck version;
-  final bool versionThrows;
   final List<VersionLogItemDto> changelogList;
   final AppStartupAnnouncementDto? announcement;
   final FeedbackSubmitResponseDto feedbackResponse;
@@ -36,14 +32,6 @@ class _FakeSystemRemote implements SystemRemoteDataSource {
   @override
   Future<({SignInResponseDto data, bool alreadySigned})> signIn() async =>
       (data: signInDto, alreadySigned: signedAlready);
-
-  @override
-  Future<VersionCheck> checkVersion() async {
-    if (versionThrows) {
-      throw const SocketException('offline');
-    }
-    return version;
-  }
 
   @override
   Future<List<VersionLogItemDto>> changelog() async => changelogList;
@@ -109,26 +97,6 @@ void main() {
     final SignInResult r =
         ((await repo.signIn()) as ApiSuccess<SignInResult>).data;
     expect(r.alreadySigned, isTrue);
-  });
-
-  test('checkVersion：fail-open（網路錯誤 → needUpdate=false）', () async {
-    final repo = build(_FakeSystemRemote(versionThrows: true));
-    final VersionCheck v = await repo.checkVersion();
-    expect(v.needUpdate, isFalse);
-  });
-
-  test('checkVersion：501 → needUpdate=true + appUrl', () async {
-    final repo = build(
-      _FakeSystemRemote(
-        version: const VersionCheck(
-          needUpdate: true,
-          appUrl: 'https://x/a.apk',
-        ),
-      ),
-    );
-    final VersionCheck v = await repo.checkVersion();
-    expect(v.needUpdate, isTrue);
-    expect(v.appUrl, 'https://x/a.apk');
   });
 
   test('changelog：更新內容轉繁 + current 旗標', () async {

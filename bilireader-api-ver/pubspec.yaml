@@ -65,7 +65,7 @@ dev_dependencies:
   # Code generation 工具鏈（規範 §2、§8.3）。
   build_runner: ^2.4.13
   riverpod_generator: ^4.0.4
-  freezed: ^3.0.0
+  freezed: ^4.0.1
   json_serializable: ^6.8.0
   drift_dev: ^2.20.0
 

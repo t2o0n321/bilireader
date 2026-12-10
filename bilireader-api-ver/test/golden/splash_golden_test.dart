@@ -20,7 +20,7 @@ Future<void> _pumpAt(WidgetTester tester, Size size, String golden) async {
 }
 
 void main() {
-  // F-26：品牌 splash（字典載入期間）。設計稿無 splash 稿 → 品牌色 + 品牌字（回報假設）。
+  // 品牌 splash（字典載入期間）。設計稿無 splash 稿 → 品牌色 + 品牌字（回報假設）。
   testWidgets('SplashScreen golden 360x640', (WidgetTester tester) async {
     await _pumpAt(tester, const Size(360, 640), 'goldens/splash_360x640.png');
   });

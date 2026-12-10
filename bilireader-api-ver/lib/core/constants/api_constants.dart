@@ -230,8 +230,8 @@ abstract final class ApiPaths {
       'client/bilinovel/author/draft/delete';
 
   // Feature ⑧ 簽到 / 版本 / 公告 / 反饋（API.md §8.7-8.9 + system/feedback）。
+  // version/check（舊強制升級鏈）已隨 定案移除，不再登記。
   static const String taskSignIn = 'client/bilinovel/task/sign_in';
-  static const String versionCheck = 'client/bilinovel/version/check';
   static const String versionChangelog = 'client/bilinovel/version/changelog';
   static const String startupAnnouncement =
       'client/bilinovel/system/startupAnnouncement';

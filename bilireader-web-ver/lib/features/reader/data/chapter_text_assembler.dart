@@ -7,7 +7,7 @@ import '../domain/chapter_text.dart';
 ///
 /// 合成規則（**保留 DOM 順序**）：文字段輸出其富文本 innerHTML；圖片段輸出
 /// `<img src="URL">`；段間以 `\n` 分隔（對齊 `splitTextByNewLine`）。圖片另收進 `images[]`
-/// （web 端無寬高比 → 0，由渲染層實測）。tw.linovelib 本繁體 → 不套 OpenCC；無章末章評。
+///（web 端無寬高比 → 0，由渲染層實測）。tw.linovelib 本繁體 → 不套 OpenCC；無章末章評。
 ///
 /// 註：extractor 的 `ser()` 已把 `<img>` 從文字段剔除、獨立成圖片段，故文字段 html 不含
 /// `<img>`；合成後 `text` 中唯一的 `<img>` 即本組譯器輸出者，`ReaderContentBuilder` 可正確擷取。

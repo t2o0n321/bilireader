@@ -108,7 +108,7 @@ class _FontTypographySheet extends ConsumerWidget {
 // 主題 · 顯示
 // ---------------------------------------------------------------------------
 
-/// F-33：dimLevel（0~kMaxDim 遮罩不透明度）↔ 亮度百分比（100＝不降亮）。
+/// dimLevel（0~kMaxDim 遮罩不透明度）↔ 亮度百分比（100＝不降亮）。
 int _brightnessPercent(double dim) =>
     (100 * (1 - dim / ReaderSettings.kMaxDim)).round().clamp(0, 100);
 
@@ -153,7 +153,7 @@ class _ThemeDisplaySheet extends ConsumerWidget {
                 : null,
           ),
         ),
-        // F-33：螢幕遮罩亮度（App 內降亮，不動系統背光）。滑桿為亮度 %（右＝最亮＝不降亮）。
+        // 螢幕遮罩亮度（App 內降亮，不動系統背光）。滑桿為亮度 %（右＝最亮＝不降亮）。
         _SliderRow(
           label: '亮度',
           value: '${_brightnessPercent(s.dimLevel)}%',
@@ -626,7 +626,7 @@ class _Toggle extends StatelessWidget {
     return GestureDetector(
       onTap: () => onChanged(!value),
       child: AnimatedContainer(
-        // F-22：reduce-motion 時開關瞬時切換（與 carousel dots 一致）。
+        // reduce-motion 時開關瞬時切換（與 carousel dots 一致）。
         duration: AppMotion.durationOf(context, AppMotion.fast),
         width: 40,
         height: 22,

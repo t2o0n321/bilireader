@@ -210,7 +210,7 @@ GoRouter goRouter(Ref ref) {
         builder: (BuildContext context, GoRouterState state) =>
             BookReviewDetailPage(
               topicId: int.tryParse(state.pathParameters['topicId'] ?? '') ?? 0,
-              // 來源列表的 articleId（供返回列表計數同步，UX F-07）。
+              // 來源列表的 articleId（供返回列表計數同步）。
               articleId: int.tryParse(
                 state.uri.queryParameters['articleId'] ?? '',
               ),

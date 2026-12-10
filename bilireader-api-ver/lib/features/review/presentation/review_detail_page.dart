@@ -31,7 +31,7 @@ class BookReviewDetailPage extends ConsumerWidget {
 
   /// 來源書評列表的 articleId（列表以此為 key）。傳入時，詳情內讚/回覆成功後對
   /// `reviewListControllerProvider(articleId)` 做單筆 upsert，令返回列表計數同步且不重置
-  /// 捲動/分頁（UX F-07，體驗不變量#1）。null 時退化為僅同步詳情。
+  /// 捲動/分頁（體驗不變量#1）。null 時退化為僅同步詳情。
   final int? articleId;
 
   @override
@@ -239,7 +239,7 @@ class _ReviewHead extends ConsumerWidget {
         .like(topicId: review.topicId, type: type);
     if (result is ApiSuccess<ReactionCounts>) {
       ref.invalidate(reviewDetailProvider(review.topicId));
-      // F-07：書評列表單筆同步（不整列重抓 → 返回列表保捲動/分頁，不變量#1）。
+      // 書評列表單筆同步（不整列重抓 → 返回列表保捲動/分頁，不變量#1）。
       if (articleId != null) {
         ref
             .read(reviewListControllerProvider(articleId!).notifier)
@@ -531,7 +531,7 @@ class _ReplyBarState extends ConsumerState<_ReplyBar> {
         ref
           ..invalidate(reviewRepliesControllerProvider(widget.topicId))
           ..invalidate(reviewDetailProvider(widget.topicId));
-        // F-07：書評列表回覆數 +1（單筆同步，不整列重抓 → 不變量#1）。
+        // 書評列表回覆數 +1（單筆同步，不整列重抓 → 不變量#1）。
         if (widget.articleId != null) {
           ref
               .read(reviewListControllerProvider(widget.articleId!).notifier)

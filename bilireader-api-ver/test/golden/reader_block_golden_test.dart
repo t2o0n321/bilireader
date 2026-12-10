@@ -6,7 +6,7 @@ import 'package:bilireader/features/reader/presentation/render/reader_style.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// F-25 鎖現狀：續段正文 `Opacity(0.4)` vs 一般段落的視覺對比。改透明度前先鎖，
+/// 鎖現狀：續段正文 `Opacity(0.4)` vs 一般段落的視覺對比。改透明度前先鎖，
 /// 改後前後對照交 skeptic 對照設計稿核可（§9.4e golden 核可政策）。
 void main() {
   testWidgets('閱讀器段落 golden：一般段 vs 續段（鎖 continuation 透明度）', (

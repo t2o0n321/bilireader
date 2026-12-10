@@ -12,7 +12,7 @@ import '../../auth/data/auth_providers.dart';
 import '../../auth/presentation/current_user_provider.dart';
 
 /// 系統設定頁（設計稿「系統設定 Settings」）。此階段實作可用項目：問題反饋、版本
-/// （→更新日誌）、私訊、登出。閱讀 / 快取 / 通知等設定屬後續階段，暫不放入以免呈現
+///（→更新日誌）、私訊、登出。閱讀 / 快取 / 通知等設定屬後續階段，暫不放入以免呈現
 /// 無作用的控制項（§No Mock Data）。
 class SettingsPage extends ConsumerWidget {
   const SettingsPage({super.key});

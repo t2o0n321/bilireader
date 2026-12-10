@@ -34,7 +34,7 @@ class ContentBlock {
   String get plainText => _html == null ? '' : visibleText(inlines);
 
   /// 過渡相容 getter：文字段回可見純文字、圖片段回 null。
-  /// （舊呼叫點的 `.text`；富文本渲染改用 [inlines]，位移數學用 [plainText]。）
+  ///（舊呼叫點的 `.text`；富文本渲染改用 [inlines]，位移數學用 [plainText]。）
   String? get text => _html == null ? null : plainText;
 }
 

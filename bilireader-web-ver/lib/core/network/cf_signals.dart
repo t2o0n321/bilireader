@@ -37,7 +37,7 @@ class CfSignals {
       code == 429 || code == 502 || code == 503 || code == 504;
 
   /// 綜合判定：此 response 是否為「應退避重試的暫時性失敗」
-  /// （暫時性狀態碼 **且非** 真正 CF 挑戰）。
+  ///（暫時性狀態碼 **且非** 真正 CF 挑戰）。
   static bool isRetriableResponse(Response response) {
     final int code = response.statusCode ?? 0;
     return isTransientStatus(code) && !looksLikeChallenge(response);

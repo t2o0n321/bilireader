@@ -98,7 +98,7 @@ class Bookmark {
 }
 
 /// 本機書庫資料：閱讀進度 + 書籤。純本機，flutter_secure_storage 持久化。
-/// （收藏分組已改為伺服器端 `ShelfClass`；本機分組已移除。）
+///（收藏分組已改為伺服器端 `ShelfClass`；本機分組已移除。）
 class LocalStore extends ChangeNotifier {
   LocalStore._();
   static final LocalStore instance = LocalStore._();

@@ -4,9 +4,9 @@ import '../theme/app_colors.dart';
 import '../theme/app_radius.dart';
 import '../theme/app_spacing.dart';
 
-/// F-29：灰階骨架佔位方塊（載入中取代置中轉圈）。**靜態**（無 shimmer）→ 確定性、golden
+/// 灰階骨架佔位方塊（載入中取代置中轉圈）。**靜態**（無 shimmer）→ 確定性、golden
 /// 可測、reduce-motion 安全。設計稿無 skeleton 樣式 → 形狀對齊實際卡片、灰階以 surf token
-/// （§9.7(a) 既有 token 組合，回報假設）。
+///（§9.7(a) 既有 token 組合，回報假設）。
 class BiliSkeletonBox extends StatelessWidget {
   const BiliSkeletonBox({
     this.width,

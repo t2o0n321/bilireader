@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/di/infra_providers.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_typography.dart';
 import '../domain/system_entities.dart';
 import 'system_controllers.dart';
 
 /// 顯示啟動公告 modal（設計稿「③ 啟動公告 Announcement」`.dlg`）。任何方式關閉都標記已看
-/// （同一份不再彈，內容更新才再彈）。有 actionUrl 才顯示行動按鈕。
+///（同一份不再彈，內容更新才再彈）。有 actionUrl 才顯示行動按鈕。
 Future<void> showStartupAnnouncementDialog(
   BuildContext context,
   WidgetRef ref,
@@ -60,74 +59,13 @@ class _AnnouncementDialog extends ConsumerWidget {
   }
 }
 
-/// 強制更新覆蓋層（規範 §7.0：version/check 回 501）。以 [child] 疊一層阻斷式對話框；
-/// 觀察 [forceUpdateControllerProvider]，一旦為 true 即無法操作 App，必須更新。
-class ForceUpdateOverlay extends ConsumerWidget {
-  const ForceUpdateOverlay({required this.child, super.key});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final bool blocked = ref.watch(forceUpdateControllerProvider);
-    return Stack(
-      children: <Widget>[
-        // 強更時吸收底層所有輸入，確保 App 真正被阻斷（不僅視覺遮蓋）。
-        AbsorbPointer(absorbing: blocked, child: child),
-        if (blocked) const _ForceUpdateScrim(),
-      ],
-    );
-  }
-}
-
-class _ForceUpdateScrim extends ConsumerWidget {
-  const _ForceUpdateScrim();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    return PopScope(
-      canPop: false,
-      // opaque 手勢層：吞掉 scrim 空白處的點擊，避免穿透到底層。
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: () {},
-        child: ColoredBox(
-          color: Colors.black.withValues(alpha: 0.72),
-          child: Center(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24),
-              child: _DlgCard(
-                icon: Icons.system_update,
-                kicker: '版本更新',
-                title: '請更新至最新版本',
-                body: '你的版本已過舊，需更新後才能繼續使用。點擊前往下載最新版本。',
-                actionText: '前往更新',
-                onAction: () async {
-                  final VersionCheck v = await ref
-                      .read(systemStartupProvider.notifier)
-                      .versionCheck();
-                  final String? url = v.appUrl;
-                  if (url != null) {
-                    await ref.read(systemStartupProvider.notifier).openUrl(url);
-                  }
-                },
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// `.dlg` 卡片（公告 / 強更共用）：可選 `.dico` 圖示、`.dkick`、標題、內文、
+/// `.dlg` 卡片（啟動公告用）：`.dkick`、標題、內文、
 /// 主行動 `.dbtn`、次行動 `.dsec`、右上關閉 `.dclose`。
 class _DlgCard extends StatelessWidget {
   const _DlgCard({
     required this.kicker,
     required this.title,
     required this.body,
-    this.icon,
     this.actionText,
     this.onAction,
     this.secondaryText,
@@ -138,7 +76,6 @@ class _DlgCard extends StatelessWidget {
   final String kicker;
   final String title;
   final String body;
-  final IconData? icon;
   final String? actionText;
   final Future<void> Function()? onAction;
   final String? secondaryText;
@@ -160,18 +97,6 @@ class _DlgCard extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
-              if (icon != null)
-                Container(
-                  width: 60,
-                  height: 60,
-                  margin: const EdgeInsets.only(bottom: 16),
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: AppColors.accFill,
-                    border: Border.all(color: AppColors.accBorder),
-                  ),
-                  child: Icon(icon, color: AppColors.acc, size: 26),
-                ),
               Center(
                 child: Text(
                   kicker,

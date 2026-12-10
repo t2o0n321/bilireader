@@ -97,7 +97,7 @@ class ChapterNav {
 }
 
 /// 由「攤平章節清單 + 目前索引」計算導覽資訊。web 適配：直接吃 reader 已持有的 `List<Chapter>`
-/// （api-ver 是由 NovelCatalog 攤平 + 依 chapterId 查）。跳過 url==null 的壞連結由呼叫端處理。
+///（api-ver 是由 NovelCatalog 攤平 + 依 chapterId 查）。跳過 url==null 的壞連結由呼叫端處理。
 ChapterNav chapterNavAt(List<Chapter> chapters, int index) {
   final int count = chapters.length;
   if (index < 0 || index >= count) {

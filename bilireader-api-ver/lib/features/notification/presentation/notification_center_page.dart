@@ -70,7 +70,7 @@ class _NotificationCenterPageState
               if (!context.mounted) {
                 return;
               }
-              // F-08：成功與失敗都要有明確回饋（不變量#3），避免點了「全部已讀」
+              // 成功與失敗都要有明確回饋（不變量#3），避免點了「全部已讀」
               // 卻毫無反應。失敗以轉繁錯誤訊息提示。
               final String message = switch (r) {
                 ApiSuccess<void>() => '已全部標為已讀',
@@ -90,7 +90,7 @@ class _NotificationCenterPageState
       body: Column(
         children: <Widget>[
           _Tabs(tab: tab),
-          // F-06：停留頁面時收到新通知 → 提示條，點擊才刷新（不打斷當前瀏覽/捲動）。
+          // 停留頁面時收到新通知 → 提示條，點擊才刷新（不打斷當前瀏覽/捲動）。
           if (list.value?.hasNew ?? false)
             _NewNoticeBanner(
               onTap: () {
@@ -113,7 +113,7 @@ class _NotificationCenterPageState
   }
 }
 
-/// F-06：「有新通知，點擊刷新」提示條（§9.7 預設：既有 token 組合，無新視覺語言）。
+/// 「有新通知，點擊刷新」提示條（§9.7 預設：既有 token 組合，無新視覺語言）。
 class _NewNoticeBanner extends StatelessWidget {
   const _NewNoticeBanner({required this.onTap});
 
@@ -237,9 +237,9 @@ class _List extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return list.when(
-      // F-06/F-14：「有新通知」提示條與下拉刷新走非閃 refresh()（保留列表、不進 AsyncLoading）；
+      // 「有新通知」提示條與下拉刷新走非閃 refresh()（保留列表、不進 AsyncLoading）；
       // skipLoadingOnReload/skipError 保護的是 error 態 onRetry 的 ref.invalidate 重抓路徑
-      // （重抓期間/失敗時保留已載列表，不閃 loading/錯誤頁、不掉捲動；不變量#1）。
+      //（重抓期間/失敗時保留已載列表，不閃 loading/錯誤頁、不掉捲動；不變量#1）。
       skipLoadingOnReload: true,
       skipError: true,
       loading: () => const BiliLoadingView(message: '載入通知'),
@@ -248,7 +248,7 @@ class _List extends ConsumerWidget {
         onRetry: () => ref.invalidate(notificationListControllerProvider(tab)),
       ),
       data: (NotificationListState s) {
-        // F-14：下拉刷新（保留列表，不閃 loading）。
+        // 下拉刷新（保留列表，不閃 loading）。
         Future<void> onRefresh() => ref
             .read(notificationListControllerProvider(tab).notifier)
             .refresh();
@@ -269,7 +269,7 @@ class _List extends ConsumerWidget {
             ),
           );
         }
-        // F-24/F-15/F-30：尾端三態。
+        // 尾端三態。
         final BiliListFooterState? footer = BiliListFooter.stateOf(
           loadingMore: s.loadingMore,
           loadMoreError: s.loadMoreError,
@@ -311,7 +311,7 @@ class _NoticeRow extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return InkWell(
-      // F-06：就地標為已讀（樂觀），不 invalidate 整列（否則閃 loading、掉捲動；不變量#1）。
+      // 就地標為已讀（樂觀），不 invalidate 整列（否則閃 loading、掉捲動；不變量#1）。
       onTap: item.isRead
           ? null
           : () => ref

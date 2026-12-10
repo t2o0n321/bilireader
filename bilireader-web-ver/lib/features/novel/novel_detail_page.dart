@@ -309,7 +309,7 @@ class _NovelDetailPageState extends State<NovelDetailPage> {
                 child: Text(_myScore != null ? '已評分（點擊修改）' : '為這本書評分',
                     style: AppText.sans(size: 12.5, color: AppColors.txt)),
               ),
-              // 有自評用自評分（1-5）；否則以站方評分 d.score（0-10）換算填色（/2）。
+              // 有自評用自評分（1-5）；否則以站方評分 d.score（0-10）換算填色（2）。
               Builder(builder: (_) {
                 final int filled = _myScore ??
                     ((double.tryParse(d.score ?? '') ?? 0) / 2)

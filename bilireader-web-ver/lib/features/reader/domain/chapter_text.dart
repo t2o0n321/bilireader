@@ -4,7 +4,7 @@ import 'package:flutter/foundation.dart';
 ///
 /// web-ver 註記：內容不來自 readpai getNovelText，而由 `chapter_extractor`（WebView 擷取）
 /// 產生；[text] 為擷取到的可見 innerHTML（含富文本標籤），圖片 URL 已由 extractor 正規化
-/// （非 readpai 的 img3→img2 改寫）。OpenCC 不套用（tw.linovelib 本就繁體）。
+///（非 readpai 的 img3→img2 改寫）。OpenCC 不套用（tw.linovelib 本就繁體）。
 @immutable
 class ChapterText {
   const ChapterText({

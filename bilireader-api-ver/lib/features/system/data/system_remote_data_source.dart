@@ -3,13 +3,12 @@ import 'package:dio/dio.dart';
 import '../../../core/constants/api_constants.dart';
 import '../../../core/network/base_response.dart';
 import '../../../core/network/error_mapper.dart';
-import '../domain/system_entities.dart';
 import 'dto/system_dtos.dart';
 
 /// 系統 / 任務 / 版本 / 公告 / 回饋端點（API.md §8.6-8.9 + system/feedback）。
 ///
-/// sign_in / version/* / startupAnnouncement 皆無參數 POST；feedback/submit 為 Body。
-/// version/check 特別以寬鬆 validateStatus 讀取 501 與 `appUrl`（強更判定不可被錯誤映射吞掉）。
+/// sign_in / version/changelog 皆無參數 POST；feedback/submit 為 Body。
+/// version/check（舊強制升級鏈）已隨 定案移除，不再呼叫。
 class SystemRemoteDataSource {
   const SystemRemoteDataSource(this._dio);
 
@@ -17,7 +16,7 @@ class SystemRemoteDataSource {
 
   /// 回傳簽到資料 + 是否「今日已簽」。**「已簽到」＝與伺服器確認的既定狀態，非錯誤**：
   /// code==201，或**任何非成功回應（code!=200）其訊息提及「簽到/签到」**→ alreadySigned
-  /// （不拋、不視為失敗；比照 `AutoSignInManager`，並放寬以涵蓋伺服器實際回覆之各種措辭，
+  ///（不拋、不視為失敗；比照 `AutoSignInManager`，並放寬以涵蓋伺服器實際回覆之各種措辭，
   /// 如「今日已经签到」「重复签到」等——修正重裝後簽不了卻一直重試的問題）。其餘非 200 才拋。
   Future<({SignInResponseDto data, bool alreadySigned})> signIn() async {
     final Response<dynamic> resp = await _dio.post<dynamic>(
@@ -38,27 +37,7 @@ class SystemRemoteDataSource {
     return (data: base.data ?? const SignInResponseDto(), alreadySigned: false);
   }
 
-  /// `version/check`：讀 HTTP 狀態 / body.code 是否 501（強更），並取動態 Map 的 `appUrl`。
-  Future<VersionCheck> checkVersion() async {
-    final Response<dynamic> resp = await _dio.post<dynamic>(
-      ApiPaths.versionCheck,
-      options: Options(
-        validateStatus: (int? s) => s != null && s >= 200 && s < 600,
-      ),
-    );
-    final Map<String, dynamic> body = _map(resp.data);
-    final int? bodyCode = (body['code'] as num?)?.toInt();
-    final bool need =
-        resp.statusCode == ApiConstants.codeUpdateRequired ||
-        bodyCode == ApiConstants.codeUpdateRequired;
-    final Map<String, dynamic> data = _map(body['data']);
-    final Object? url = data['appUrl'];
-    return VersionCheck(
-      needUpdate: need,
-      appUrl: url is String && url.isNotEmpty ? url : null,
-    );
-  }
-
+  /// `version/changelog`：更新日誌清單。
   Future<List<VersionLogItemDto>> changelog() async {
     final Response<dynamic> resp = await _dio.post<dynamic>(
       ApiPaths.versionChangelog,

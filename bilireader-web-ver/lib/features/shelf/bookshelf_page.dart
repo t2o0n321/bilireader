@@ -366,7 +366,7 @@ class _BookshelfPageState extends State<BookshelfPage> {
   Widget _tabs() {
     // 視口內縮 22 → 列尾 tab（經典作品）收在內容右緣，不溢到螢幕邊。
     // 用外層 Padding 收縮 viewport，而非 SingleChildScrollView 自身 padding
-    // （後者是隨捲動的內容內距，捲到 0 時列尾仍溢出）。
+    //（後者是隨捲動的內容內距，捲到 0 時列尾仍溢出）。
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 22),
       child: SingleChildScrollView(

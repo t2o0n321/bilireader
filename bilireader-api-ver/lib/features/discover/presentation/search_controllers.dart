@@ -21,12 +21,12 @@ part 'search_controllers.g.dart';
 Future<List<String>> hotSearchKeywords(Ref ref) async =>
     (await ref.watch(bookRepositoryProvider).hotSearch()).dataOrThrow();
 
-/// 搜尋歷史一筆：查詢字串 + 更新時間戳（F-34，epoch ms）。本機保存（SharedPreferences，非 API）。
+/// 搜尋歷史一筆：查詢字串 + 更新時間戳（epoch ms）。本機保存（SharedPreferences，非 API）。
 typedef SearchHistoryEntry = ({String query, int updatedAt});
 
 /// 以繁體保存使用者輸入；最多 [_maxHistory] 筆，最新在前。
 ///
-/// F-34：改以 JSON 保存 `updatedAt` 時間戳（供日後「最近優先」以外的整理）；state 仍暴露
+/// 改以 JSON 保存 `updatedAt` 時間戳（供日後「最近優先」以外的整理）；state 仍暴露
 /// 查詢字串清單（UI 視覺零變化）。舊版 `List<String>` 自動遷移（updatedAt 補 0）。
 @riverpod
 class SearchHistory extends _$SearchHistory {
@@ -111,7 +111,7 @@ class SearchHistory extends _$SearchHistory {
     await _persist(next);
   }
 
-  /// F-34：讀目前歷史的時間戳（供日後排序/顯示；UI 目前未用）。
+  /// 讀目前歷史的時間戳（供日後排序/顯示；UI 目前未用）。
   List<SearchHistoryEntry> entries() => _loadEntries(_prefs);
 
   Future<void> clear() async {
@@ -141,7 +141,7 @@ class SearchViewState {
   final bool hasMore;
   final bool loadingMore;
 
-  /// F-15：載入更多失敗（非取消）。true → 列表尾端顯示「載入失敗，點擊重試」而非
+  /// 載入更多失敗（非取消）。true → 列表尾端顯示「載入失敗，點擊重試」而非
   /// 靜默停止；重試由 [SearchResultsController.retryLoadMore] 清旗標後重抓。
   final bool loadMoreError;
 
@@ -163,9 +163,9 @@ class SearchViewState {
 
 /// 搜尋結果控制器：`submit` 打第一頁（含繁→簡 fallback），`loadMore` 沿用 variant。
 ///
-/// F-16：每次 `submit` 以 [CancelToken] 取消尚在飛行的舊查詢，避免快速換 query 時
+/// 每次 `submit` 以 [CancelToken] 取消尚在飛行的舊查詢，避免快速換 query 時
 /// 舊回應覆蓋新狀態；被取消的結果（`AppErrorKind.cancelled`，§7.0 靜默）不進錯誤態。
-/// F-31：同一 query 已在載入中則忽略重複送出。
+/// 同一 query 已在載入中則忽略重複送出。
 @riverpod
 class SearchResultsController extends _$SearchResultsController {
   CancelToken? _token;
@@ -184,12 +184,12 @@ class SearchResultsController extends _$SearchResultsController {
       state = null;
       return;
     }
-    // F-31：同 query 正在載入 → 忽略重複送出（下拉刷新從 data 態觸發，不受此擋）。
+    // 同 query 正在載入 → 忽略重複送出（下拉刷新從 data 態觸發，不受此擋）。
     final AsyncValue<SearchViewState>? cur = state;
     if (cur is AsyncLoading<SearchViewState> && _inFlightQuery == q) {
       return;
     }
-    // F-16：取消舊查詢、換新 token。
+    // 取消舊查詢、換新 token。
     _token?.cancel('new query');
     final CancelToken token = CancelToken();
     _token = token;
@@ -215,7 +215,7 @@ class SearchResultsController extends _$SearchResultsController {
           ),
         );
       case ApiFailure<SearchResult>(:final error):
-        // F-16：取消為靜默——不進錯誤態（新查詢的 loading 已接手）。
+        // 取消為靜默——不進錯誤態（新查詢的 loading 已接手）。
         if (error.kind == AppErrorKind.cancelled) {
           return;
         }
@@ -225,7 +225,7 @@ class SearchResultsController extends _$SearchResultsController {
 
   String? _inFlightQuery;
 
-  /// F-14 下拉刷新：重抓當前 query 第一頁但**保留現有列表**——不進 AsyncLoading（否則
+  /// 下拉刷新：重抓當前 query 第一頁但**保留現有列表**——不進 AsyncLoading（否則
   /// `.when(loading:)` 會用整頁 spinner 蓋掉列表、掉捲動，違反不變量#1；RefreshIndicator
   /// 自身已顯示轉圈）。僅在已有結果（AsyncData）時有效；刷新失敗保留舊資料。
   Future<void> refresh() async {
@@ -276,7 +276,7 @@ class SearchResultsController extends _$SearchResultsController {
     await _fetchMore(view);
   }
 
-  /// F-15：載入更多失敗後由列表尾端「點擊重試」呼叫。
+  /// 載入更多失敗後由列表尾端「點擊重試」呼叫。
   Future<void> retryLoadMore() async {
     final AsyncValue<SearchViewState>? current = state;
     if (current is! AsyncData<SearchViewState>) {
@@ -307,7 +307,7 @@ class SearchResultsController extends _$SearchResultsController {
       return; // 已被新查詢取代（loading/error）→ 不覆蓋。
     }
     // 若列表在載入期間被 refresh/新查詢換掉（items 參照改變），丟棄本次分頁結果，
-    // 避免把舊查詢的第 N 頁併到新列表造成錯亂（審查發現的競態）。
+    // 避免把舊查詢的第 N 頁併到新列表造成錯亂（避免競態）。
     // 但須清掉 loadingMore，否則卡在假 loading、分頁死掉（不變量#1）。
     if (!identical(now.value.items, view.items)) {
       if (now.value.loadingMore) {
@@ -335,7 +335,7 @@ class SearchResultsController extends _$SearchResultsController {
           );
           return;
         }
-        // F-15：失敗 → 標記 loadMoreError（尾端顯示重試），不靜默停止。
+        // 失敗 → 標記 loadMoreError（尾端顯示重試），不靜默停止。
         state = AsyncValue<SearchViewState>.data(
           now.value.copyWith(loadingMore: false, loadMoreError: true),
         );

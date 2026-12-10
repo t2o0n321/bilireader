@@ -97,7 +97,7 @@ class MessageRepositoryImpl implements MessageRepository {
     required Map<String, dynamic> data,
   }) async {
     // 盡力而為的快取寫入：解析 / DB 失敗不得外拋（呼叫端為 fire-and-forget 的 WS
-    // 監聽），否則會變成未處理的非同步例外（審查發現）。
+    // 監聽），否則會變成未處理的非同步例外。
     try {
       final PrivateMessageDto dto = PrivateMessageDto.fromJson(data);
       if (dto.messageid == 0) {

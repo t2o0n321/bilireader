@@ -113,7 +113,7 @@ class ChapterCommentRepositoryImpl implements ChapterCommentRepository {
   /// 忠實移植原 App `ChapterCommentAdapter.formatAddTime`：`addtime` 為字串，
   /// 可為 epoch（秒 <1e12→×1000 為毫秒；否則已是毫秒）或日期字串。數值→相對時間；
   /// 可解析日期→相對時間；否則原樣顯示；空→null。相對時間沿用本 App 繁體慣例
-  /// （[relativeTimeFromMillis]，與書評/圈子等一致；原 App 為簡體「刚刚/分钟前」，§5.0 轉繁）。
+  ///（[relativeTimeFromMillis]，與書評/圈子等一致；原 App 為簡體「刚刚/分钟前」，§5.0 轉繁）。
   String? _formatAddtime(String? raw) {
     final String s = (raw ?? '').trim();
     if (s.isEmpty) return null;

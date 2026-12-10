@@ -13,7 +13,7 @@ import 'package:flutter_test/flutter_test.dart';
 /// www.bilinovel 對**不受信任的請求**只送出約 1/3 段落，在正文中途硬切後接上
 /// 「（內容加載失敗！請重載或更換瀏覽器）」「【…暫不支持電腦端閱讀…】」。
 /// 觸發條件與 UA / Referer / Accept / Sec-Fetch / HTTP 版本皆無關，**與 cookie 也無關**
-/// （同一 Chrome 用 `credentials:'omit'` 不送任何 cookie 仍拿到完整內容）——剩下的分野是
+///（同一 Chrome 用 `credentials:'omit'` 不送任何 cookie 仍拿到完整內容）——剩下的分野是
 /// 用戶端指紋（TLS/JA3、HTTP2 設定、header 順序）。
 ///
 /// 危險之處：截斷版是**合法 HTML、帶著數十段真實內文**，會直接通過 `hasRenderableContent`

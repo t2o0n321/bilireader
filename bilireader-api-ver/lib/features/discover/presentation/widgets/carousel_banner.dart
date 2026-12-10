@@ -130,7 +130,7 @@ class _Dots extends StatelessWidget {
       children: List<Widget>.generate(count, (int i) {
         final bool active = i == index;
         return AnimatedContainer(
-          // F-22：reduce-motion 開啟時折為 Duration.zero（頁碼點不做縮放補間）。
+          // reduce-motion 開啟時折為 Duration.zero（頁碼點不做縮放補間）。
           duration: AppMotion.durationOf(context, AppMotion.fast),
           margin: const EdgeInsets.symmetric(horizontal: 3),
           width: active ? 18 : 6,

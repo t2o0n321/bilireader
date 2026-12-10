@@ -50,7 +50,7 @@ class ReviewListState {
   final bool hasMore;
   final bool loadingMore;
 
-  /// F-15：載入更多失敗（尾端顯示重試而非靜默停止）。
+  /// 載入更多失敗（尾端顯示重試而非靜默停止）。
   final bool loadMoreError;
 
   ReviewListState copyWith({
@@ -93,7 +93,7 @@ class ReviewListController extends _$ReviewListController {
     );
   }
 
-  /// 單筆同步某書評的讚/回覆數（UX F-07）：詳情操作後列表即時反映，**不整列重抓** →
+  /// 單筆同步某書評的讚/回覆數：詳情操作後列表即時反映，**不整列重抓** →
   /// 保捲動位置與已載分頁（體驗不變量#1）。該 topicId 不在已載清單則不動作。
   void applyStats(
     int topicId, {
@@ -124,7 +124,7 @@ class ReviewListController extends _$ReviewListController {
     state = AsyncData<ReviewListState>(view.copyWith(reviews: reviews));
   }
 
-  /// F-14 下拉刷新：重抓第一頁但**保留現有列表**（不進 AsyncLoading，避免整頁閃 loading /
+  /// 下拉刷新：重抓第一頁但**保留現有列表**（不進 AsyncLoading，避免整頁閃 loading /
   /// 掉捲動）。僅在已有結果時有效；刷新失敗保留舊資料。
   Future<void> refresh() async {
     final AsyncValue<ReviewListState> current = state;
@@ -161,7 +161,7 @@ class ReviewListController extends _$ReviewListController {
     await _fetchMore(view);
   }
 
-  /// F-15：載入更多失敗後由尾端「點擊重試」呼叫。
+  /// 載入更多失敗後由尾端「點擊重試」呼叫。
   Future<void> retryLoadMore() async {
     final AsyncValue<ReviewListState> current = state;
     if (current is! AsyncData<ReviewListState>) {
@@ -182,7 +182,7 @@ class ReviewListController extends _$ReviewListController {
         .read(reviewRepositoryProvider)
         .list(articleId: articleId, sort: sort, page: view.page + 1);
     final AsyncValue<ReviewListState> now = state;
-    // 載入期間被 refresh/applyStats 換掉（reviews 參照改變）→ 丟棄本次分頁結果（審查發現的競態）。
+    // 載入期間被 refresh/applyStats 換掉（reviews 參照改變）→ 丟棄本次分頁結果（避免競態）。
     // 但須清掉 loadingMore，否則卡在假 loading、分頁死掉（不變量#1）。
     if (now is! AsyncData<ReviewListState> ||
         !identical(now.value.reviews, view.reviews)) {
@@ -204,7 +204,7 @@ class ReviewListController extends _$ReviewListController {
           ),
         );
       case ApiFailure<BookReviewPage>():
-        // F-15：失敗 → 標記 loadMoreError（尾端顯示重試），不靜默 hasMore=false。
+        // 失敗 → 標記 loadMoreError（尾端顯示重試），不靜默 hasMore=false。
         state = AsyncData<ReviewListState>(
           now.value.copyWith(loadingMore: false, loadMoreError: true),
         );

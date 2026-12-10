@@ -5,7 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// 所有測試執行前載入打包字體，確保 golden 以真實繁體字型渲染
-/// （規範 §9.3、§5.0）。此檔名為 flutter_test 慣例，會被自動套用到 test/ 下全部測試。
+///（規範 §9.3、§5.0）。此檔名為 flutter_test 慣例，會被自動套用到 test/ 下全部測試。
 Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   TestWidgetsFlutterBinding.ensureInitialized();
   await _loadAppFonts();

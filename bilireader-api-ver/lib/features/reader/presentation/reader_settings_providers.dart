@@ -43,7 +43,7 @@ class ReaderSettingsController extends _$ReaderSettingsController {
   void setTapCenterTogglesBars(bool v) =>
       _update(state.copyWith(tapCenterTogglesBars: v));
 
-  /// F-33：螢幕遮罩降亮強度（0 ~ [ReaderSettings.kMaxDim]）。
+  /// 螢幕遮罩降亮強度（0 ~ [ReaderSettings.kMaxDim]）。
   void setDimLevel(double v) => _update(state.copyWith(dimLevel: v));
 }
 

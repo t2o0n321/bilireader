@@ -81,7 +81,7 @@ Future<ProviderContainer> _container(_ProgSearchRepo repo) async {
 
 void main() {
   test(
-    'F-15：loadMore 失敗 → loadMoreError（非 hasMore=false）；retry 成功清旗標',
+    'loadMore 失敗 → loadMoreError（非 hasMore=false）；retry 成功清旗標',
     () async {
       final _ProgSearchRepo repo = _ProgSearchRepo(<ApiResult<SearchResult>>[
         ApiSuccess<SearchResult>(_page(1)), // submit
@@ -113,7 +113,7 @@ void main() {
     },
   );
 
-  test('F-31：同 query 載入中重複送出 → 只打一次', () async {
+  test('同 query 載入中重複送出 → 只打一次', () async {
     final Completer<ApiResult<SearchResult>> gate =
         Completer<ApiResult<SearchResult>>();
     final _GatedRepo repo = _GatedRepo(gate.future);
@@ -136,7 +136,7 @@ void main() {
     );
   });
 
-  test('F-14：refresh 保留列表、不進 AsyncLoading（不閃 loading）', () async {
+  test('refresh 保留列表、不進 AsyncLoading（不閃 loading）', () async {
     final _ProgSearchRepo repo = _ProgSearchRepo(<ApiResult<SearchResult>>[
       ApiSuccess<SearchResult>(_page(1, count: 5)), // submit
       ApiSuccess<SearchResult>(_page(9, count: 8)), // refresh
@@ -163,7 +163,7 @@ void main() {
     );
   });
 
-  test('F-16：被取消的結果不進錯誤態（保持 loading，靜默）', () async {
+  test('被取消的結果不進錯誤態（保持 loading，靜默）', () async {
     final _ProgSearchRepo repo = _ProgSearchRepo(<ApiResult<SearchResult>>[
       const ApiFailure<SearchResult>(
         AppError(kind: AppErrorKind.cancelled, message: ''),
@@ -184,7 +184,7 @@ void main() {
   });
 }
 
-/// 單一 gated 回應的 repo（測 F-31 併發去重）。
+/// 單一 gated 回應的 repo（測併發去重）。
 class _GatedRepo implements SearchRepository {
   _GatedRepo(this._future);
   final Future<ApiResult<SearchResult>> _future;

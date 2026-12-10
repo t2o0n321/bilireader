@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 
-/// F-18 防回歸守衛（§5.1「色值/圓角必須集中於 token，不得在 Widget 內散落」）。
+/// 防回歸守衛（§5.1「色值/圓角必須集中於 token，不得在 Widget 內散落」）。
 ///
 /// 這裡只封鎖「有一對一 token、且永遠不該再手寫」的重複值 —— 不是全面禁止所有
 /// `Color(0x...)`（閱讀器內建主題調色盤 `_bgPalette`/`_textPalette` 是合法的原始色資料，
@@ -16,7 +16,7 @@ import 'package:path/path.dart' as p;
 /// 新增使用這些值的畫面碼會讓本測試轉紅，逼開發改用 token。掃描範圍為 `lib/features/`
 /// 的手寫 Dart（排除產生碼 `*.g.dart` / `*.freezed.dart`）。
 void main() {
-  test('feature 層不得手寫已具 token 的重複色值/圓角（F-18 防回歸）', () {
+  test('feature 層不得手寫已具 token 的重複色值/圓角（防回歸）', () {
     final Directory featuresDir = Directory(
       p.join(Directory.current.path, 'lib', 'features'),
     );

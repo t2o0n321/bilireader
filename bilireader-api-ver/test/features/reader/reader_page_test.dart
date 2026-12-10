@@ -195,7 +195,7 @@ void main() {
       expect(find.textContaining('這是章節 101 的內文段落。'), findsWidgets);
     });
 
-    testWidgets('F-21：App paused → 立即 flush 進度（不等 500ms 防抖）', (
+    testWidgets('App paused → 立即 flush 進度（不等 500ms 防抖）', (
       WidgetTester tester,
     ) async {
       final _FakeProgressRepo repo = _FakeProgressRepo();
@@ -206,7 +206,7 @@ void main() {
       expect(repo.saves.length, base + 1, reason: 'paused 應立即 flush，而非等防抖視窗');
     });
 
-    testWidgets('F-21：連續捲動只在防抖視窗結束後寫一次（合併過密寫入）', (WidgetTester tester) async {
+    testWidgets('連續捲動只在防抖視窗結束後寫一次（合併過密寫入）', (WidgetTester tester) async {
       final _FakeProgressRepo repo = _FakeProgressRepo();
       await pump(
         tester,
@@ -227,7 +227,7 @@ void main() {
       expect(repo.saves.length, base + 1, reason: '過防抖後只寫最後一筆');
     });
 
-    testWidgets('F-12 閱讀器頂列圖示鈕有語意名（返回/書籤/章節評論）', (WidgetTester tester) async {
+    testWidgets('閱讀器頂列圖示鈕有語意名（返回/書籤/章節評論）', (WidgetTester tester) async {
       final SemanticsHandle handle = tester.ensureSemantics();
       await pump(tester);
       for (final String name in <String>['返回', '書籤', '章節評論']) {
@@ -236,7 +236,7 @@ void main() {
       handle.dispose();
     });
 
-    testWidgets('F-33 亮度遮罩：dim>0 疊黑遮罩且點擊穿透（切章仍作用）', (
+    testWidgets('亮度遮罩：dim>0 疊黑遮罩且點擊穿透（切章仍作用）', (
       WidgetTester tester,
     ) async {
       await pump(tester, seed: <String, Object>{'reader_dim_level': 0.4});
@@ -261,7 +261,7 @@ void main() {
       expect(find.textContaining('這是章節 102 的內文段落。'), findsOneWidget);
     });
 
-    testWidgets('F-33 dim=0（預設）→ 不插入遮罩層（零影響）', (WidgetTester tester) async {
+    testWidgets('dim=0（預設）→ 不插入遮罩層（零影響）', (WidgetTester tester) async {
       await pump(tester);
       expect(
         find.byWidgetPredicate(

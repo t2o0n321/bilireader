@@ -70,14 +70,14 @@ class AppWebSocket {
   void _open() {
     _cancelReconnect();
     // 冪等：連線前先拆除任何既有 channel/subscription。避免已連線時重入 connect()/_open()
-    // （通知/私訊頁每次 build 皆呼叫 connect()）孤兒化前一條連線——舊 _sub 仍推事件進共享
+    //（通知/私訊頁每次 build 皆呼叫 connect()）孤兒化前一條連線——舊 _sub 仍推事件進共享
     // _events → 重複/跨連線事件。重連路徑上 channel 已為 null，此呼叫為 no-op。
     _teardownChannel();
     final String? token = tokenProvider();
     if (token == null || token.isEmpty) {
       status.value = SocketStatus.disconnected;
       // 仍在重連循環中但目前無 token（如尚未登入 / 剛登出）：排程稍後再試，
-      // 以便重新登入後自動接上；否則會永久卡在 disconnected（審查發現的高風險）。
+      // 以便重新登入後自動接上；否則會永久卡在 disconnected。
       if (_active) {
         _scheduleReconnect();
       }

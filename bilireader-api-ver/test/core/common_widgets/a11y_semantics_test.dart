@@ -16,7 +16,7 @@ SemanticsData dataOf(WidgetTester tester, Finder finder) =>
     tester.getSemantics(finder).getSemanticsData();
 
 void main() {
-  group('F-12 共用元件無障礙語意', () {
+  group('共用元件無障礙語意', () {
     testWidgets('BrandIconButton 可點：名稱 + button + 點擊動作', (
       WidgetTester tester,
     ) async {
@@ -132,7 +132,7 @@ void main() {
     });
   });
 
-  group('F-13 觸控目標 44×44', () {
+  group('觸控目標 44×44', () {
     testWidgets('BrandIconButton 可點命中區 ≥ 44×44（視覺仍 34）', (
       WidgetTester tester,
     ) async {
@@ -158,7 +158,7 @@ void main() {
     });
   });
 
-  group('F-20 觸覺回饋', () {
+  group('觸覺回饋', () {
     List<MethodCall> spyPlatform(WidgetTester tester) {
       final List<MethodCall> calls = <MethodCall>[];
       tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(

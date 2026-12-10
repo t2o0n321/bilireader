@@ -43,7 +43,7 @@ class CirclePost {
   final String? articleName;
 
   /// 更新讚/倒讚（跨頁同步用；其餘欄位不變）。供 feed 單筆 upsert，避免整列重抓
-  /// 而重置捲動/已載分頁（UX F-05，體驗不變量#1）。
+  /// 而重置捲動/已載分頁（體驗不變量#1）。
   CirclePost copyWithReaction({
     required int likeNum,
     required int badNum,

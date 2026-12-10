@@ -11,9 +11,6 @@ abstract interface class SystemRepository {
   /// 每日簽到（`task/sign_in`）。需登入。
   Future<ApiResult<SignInResult>> signIn();
 
-  /// 版本檢查（`version/check`）。網路失敗時 fail-open（不強更）。
-  Future<VersionCheck> checkVersion();
-
   /// 更新日誌（`version/changelog`）。
   Future<ApiResult<List<VersionLog>>> changelog();
 

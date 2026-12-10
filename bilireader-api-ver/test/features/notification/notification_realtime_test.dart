@@ -91,7 +91,7 @@ void main() {
     return container;
   }
 
-  test('F-06：socket "notification" → hasNew=true，列表不重抓、不掉項', () async {
+  test('socket "notification" → hasNew=true，列表不重抓、不掉項', () async {
     final FakeAppWebSocket notice = FakeAppWebSocket();
     final ProviderContainer container = await boot(notice);
     final provider = notificationListControllerProvider(
@@ -115,7 +115,7 @@ void main() {
     );
   });
 
-  test('F-06：socket "notice_unread" → 就地更新未讀數，不動列表/不設 hasNew', () async {
+  test('socket "notice_unread" → 就地更新未讀數，不動列表/不設 hasNew', () async {
     final FakeAppWebSocket notice = FakeAppWebSocket();
     final ProviderContainer container = await boot(notice);
     final provider = notificationListControllerProvider(
@@ -131,7 +131,7 @@ void main() {
     expect(s.items.length, 2);
   });
 
-  test('F-06：全部已讀 → hasNew 重置 + 未讀中心通知清零（審查修正）', () async {
+  test('全部已讀 → hasNew 重置 + 未讀中心通知清零', () async {
     final FakeAppWebSocket notice = FakeAppWebSocket();
     final ProviderContainer container = await boot(notice);
     final provider = notificationListControllerProvider(
@@ -153,7 +153,7 @@ void main() {
     expect(container.read(unreadCenterProvider).notice, 0); // 樂觀清零
   });
 
-  test('F-06：單則已讀就地更新（不重抓）+ 未讀中心 -1', () async {
+  test('單則已讀就地更新（不重抓）+ 未讀中心 -1', () async {
     final FakeAppWebSocket notice = FakeAppWebSocket();
     final ProviderContainer container = await boot(notice);
     final provider = notificationListControllerProvider(

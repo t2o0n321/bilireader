@@ -201,7 +201,7 @@ class ReaderInlineParser {
   /// 找出與呼叫端剛開啟的那個 `<name>` **配對**的 `</name>` 位置（-1＝找不到）。
   ///
   /// 坑：原本直接取「第一個 `</name>`」，完全沒有深度計數。站方正文常見同名巢狀
-  /// （`<span class="heimu">…<span>…</span>…</span>`），取第一個等於讓外層提早收尾：
+  ///（`<span class="heimu">…<span>…</span>…</span>`），取第一個等於讓外層提早收尾：
   /// 外層剩下的內容會掉到 [HeimuRun] **之外** → **黑幕（劇透遮罩）失效、劇透以明文顯示**；
   /// 反向巢狀（外層普通 span、內層才是 heimu）則會讓內層整個被當成未閉合而丟掉樣式，
   /// 同樣把劇透攤開。兩種情況畫面上都看不出是 bug，只是「這段沒有被遮住」。
@@ -230,7 +230,7 @@ class ReaderInlineParser {
   }
 
   /// `s[lt..gt]` 是否為 `<name ...>` 這種**開始**標籤
-  /// （`</name>` 不算；自閉合 `<name/>` 也不算——它沒有對應的結束標籤）。
+  ///（`</name>` 不算；自閉合 `<name/>` 也不算——它沒有對應的結束標籤）。
   bool _isOpeningTagAt(String s, int lt, int gt, String name) {
     int k = lt + 1;
     while (k <= gt && s[k].trim().isEmpty) {

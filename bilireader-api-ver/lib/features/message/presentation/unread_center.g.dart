@@ -14,7 +14,7 @@ part of 'unread_center.dart';
 /// - 未登入強制 0（doc 09 §1.2：`if (!isLogin) count = 0`）；socket 亦不連。
 /// - 未讀以 socket 為主（doc 08 §9.1）：`*_connected`/`*_unread` 事件帶 `data.unread`。
 ///   'notification' 內容形狀未文件化（doc 08 §10）→ 不解析，只依賴有文件依據的 `*_unread`。
-/// - F-04：收到 `chat_message` 一併 invalidate 會話列表（列表以 `skipLoadingOnReload` 不閃）。
+/// - 收到 `chat_message` 一併 invalidate 會話列表（列表以 `skipLoadingOnReload` 不閃）。
 
 @ProviderFor(UnreadCenter)
 final unreadCenterProvider = UnreadCenterProvider._();
@@ -25,7 +25,7 @@ final unreadCenterProvider = UnreadCenterProvider._();
 /// - 未登入強制 0（doc 09 §1.2：`if (!isLogin) count = 0`）；socket 亦不連。
 /// - 未讀以 socket 為主（doc 08 §9.1）：`*_connected`/`*_unread` 事件帶 `data.unread`。
 ///   'notification' 內容形狀未文件化（doc 08 §10）→ 不解析，只依賴有文件依據的 `*_unread`。
-/// - F-04：收到 `chat_message` 一併 invalidate 會話列表（列表以 `skipLoadingOnReload` 不閃）。
+/// - 收到 `chat_message` 一併 invalidate 會話列表（列表以 `skipLoadingOnReload` 不閃）。
 final class UnreadCenterProvider
     extends $NotifierProvider<UnreadCenter, UnreadState> {
   /// 全域未讀中心（doc 08 §9、doc 09 §1.2）。keepAlive：整個 App 生命週期共用，
@@ -34,7 +34,7 @@ final class UnreadCenterProvider
   /// - 未登入強制 0（doc 09 §1.2：`if (!isLogin) count = 0`）；socket 亦不連。
   /// - 未讀以 socket 為主（doc 08 §9.1）：`*_connected`/`*_unread` 事件帶 `data.unread`。
   ///   'notification' 內容形狀未文件化（doc 08 §10）→ 不解析，只依賴有文件依據的 `*_unread`。
-  /// - F-04：收到 `chat_message` 一併 invalidate 會話列表（列表以 `skipLoadingOnReload` 不閃）。
+  /// - 收到 `chat_message` 一併 invalidate 會話列表（列表以 `skipLoadingOnReload` 不閃）。
   UnreadCenterProvider._()
     : super(
         from: null,
@@ -70,7 +70,7 @@ String _$unreadCenterHash() => r'80b73069c544fac50d16ea8e7ccce2a69c5b8d8e';
 /// - 未登入強制 0（doc 09 §1.2：`if (!isLogin) count = 0`）；socket 亦不連。
 /// - 未讀以 socket 為主（doc 08 §9.1）：`*_connected`/`*_unread` 事件帶 `data.unread`。
 ///   'notification' 內容形狀未文件化（doc 08 §10）→ 不解析，只依賴有文件依據的 `*_unread`。
-/// - F-04：收到 `chat_message` 一併 invalidate 會話列表（列表以 `skipLoadingOnReload` 不閃）。
+/// - 收到 `chat_message` 一併 invalidate 會話列表（列表以 `skipLoadingOnReload` 不閃）。
 
 abstract class _$UnreadCenter extends $Notifier<UnreadState> {
   UnreadState build();

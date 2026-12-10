@@ -29,7 +29,7 @@ void main() {
       expect(AppMotion.durationOf(ctx, AppMotion.page), AppMotion.page);
     });
 
-    testWidgets('reduceMotion=true → durationOf 折為 Duration.zero（F-22）', (
+    testWidgets('reduceMotion=true → durationOf 折為 Duration.zero', (
       WidgetTester tester,
     ) async {
       late BuildContext ctx;

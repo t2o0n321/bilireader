@@ -103,7 +103,7 @@ Future<ProviderContainer> _seed(BookReviewPage page) async {
 }
 
 void main() {
-  group('F-07 BookReview.copyWith（欄位保留）', () {
+  group('BookReview.copyWith（欄位保留）', () {
     test('只更新讚/回覆數，其餘欄位原封不動', () {
       final BookReview base = _review(7, likeNum: 10, replies: 3);
       final BookReview next = base.copyWith(likeNum: 99, replies: 5);
@@ -133,7 +133,7 @@ void main() {
     });
   });
 
-  group('F-07 ReviewListController.applyStats（單筆 upsert，不重抓）', () {
+  group('ReviewListController.applyStats（單筆 upsert，不重抓）', () {
     const BookReviewPage page = BookReviewPage(
       reviews: <BookReview>[],
       pageNum: 1,

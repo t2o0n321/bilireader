@@ -27,7 +27,7 @@ class AppBadge extends StatelessWidget {
   /// true 為膠囊（標籤 pill）；false 為小圓角（level / hot 徽章）。
   final bool pill;
 
-  /// F-12：無障礙名——數字類徽章（如未讀 `3`）用它播報有意義文字（如「3 則未讀」）；
+  /// 無障礙名——數字類徽章（如未讀 `3`）用它播報有意義文字（如「3 則未讀」）；
   /// null 則以可見文字為名。
   final String? semanticLabel;
 

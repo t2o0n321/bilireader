@@ -34,16 +34,6 @@ class SystemRepositoryImpl implements SystemRepository {
   });
 
   @override
-  Future<VersionCheck> checkVersion() async {
-    // 網路失敗時 fail-open：不因暫時性錯誤把使用者鎖在強更畫面。
-    try {
-      return await _remote.checkVersion();
-    } on Object {
-      return const VersionCheck(needUpdate: false);
-    }
-  }
-
-  @override
   Future<ApiResult<List<VersionLog>>> changelog() => _guard(() async {
     final List<VersionLogItemDto> list = await _remote.changelog();
     return list

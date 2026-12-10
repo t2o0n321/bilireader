@@ -63,7 +63,7 @@ class ReaderSpanBuilder {
 
   /// 純文字 span（供分頁量測）：ruby→base、heimu→內容、傍点→文字、sup/small 縮放。
   /// 產生的純文字＝[visibleText]，故 `TextPainter` 的字元 offset 對齊「可見字」空間
-  /// （與 `mapReaderVisibleOffsetToOriginalText` 一致）。無 `WidgetSpan`（可用 offset/量測）。
+  ///（與 `mapReaderVisibleOffsetToOriginalText` 一致）。無 `WidgetSpan`（可用 offset/量測）。
   InlineSpan buildPlain(List<InlineNode> nodes, ReaderStyle style) {
     final List<InlineSpan> children = <InlineSpan>[];
     for (final InlineNode n in nodes) {

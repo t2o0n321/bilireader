@@ -4,7 +4,7 @@ import 'reader_text_utils.dart' show kSplittableInlineTagNames;
 
 /// 分頁「段中切分」所需的純函式，移植自反編譯（見 `apk/docs/flutter/05-閱讀器渲染管線.md`
 /// §6.4、§6.7）：把「可見字 offset」映回原始 HTML offset，以及在切點補齊可分割行內標籤
-/// （small/sup）的閉合/重開，避免切壞跨頁的 `<small>`/`<sup>`。
+///（small/sup）的閉合/重開，避免切壞跨頁的 `<small>`/`<sup>`。
 ///
 /// 全部純 Dart，可完整單元測試。低階掃描 helper 與 [ReaderInlineParser] 同源（刻意各自持有
 /// 小型副本以維持模組獨立、不動已驗證的 parser）。

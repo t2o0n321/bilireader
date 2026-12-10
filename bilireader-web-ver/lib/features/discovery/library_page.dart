@@ -155,7 +155,7 @@ class _FilterRow extends StatelessWidget {
           ),
           Expanded(
             // 視口右緣內縮 22 → 列尾 chip 收在內容右緣，不溢到螢幕邊
-            // （外層 Padding 收縮 viewport，而非 ListView 自身 padding）。
+            //（外層 Padding 收縮 viewport，而非 ListView 自身 padding）。
             child: Padding(
               padding: const EdgeInsets.only(right: 22),
               child: SizedBox(

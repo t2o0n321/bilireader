@@ -13,7 +13,7 @@ import '../../domain/reader_theme.dart';
 ///
 /// web 適配（忠實移植自 api-ver `presentation/render/reader_style.dart`）：
 /// 1. 顏色 import 從 api-ver `core/theme/app_colors.dart` 改為 web-ver `theme/app_colors.dart`
-///    （`AppColors.acc` 金色符號在兩版同名同值 0xFFCAA15C）。
+///（`AppColors.acc` 金色符號在兩版同名同值 0xFFCAA15C）。
 /// 2. api-ver 依賴的 `AppTypography`（web-ver 無此檔）以本檔內 [_fontSerif]/[_fontSans]
 ///    常數取代（值即 'NotoSerifTC'/'NotoSansTC'，與 web-ver [ReaderFontFamily].family 一致）。
 /// 3. [baseTextStyle]/[strut] 的字型**不可**用裸 `fontFamily` 字串（web-ver 探查裁定：
@@ -37,7 +37,7 @@ class ReaderStyle {
   });
 
   /// web 適配：取代 api-ver 的 `AppTypography.fontSerif` / `AppTypography.fontSans`
-  /// （web-ver 無 `AppTypography`）。值對齊 [ReaderFontFamily] 各項的 family 字串。
+  ///（web-ver 無 `AppTypography`）。值對齊 [ReaderFontFamily] 各項的 family 字串。
   static const String _fontSerif = 'NotoSerifTC';
   static const String _fontSans = 'NotoSansTC';
   static const String _fontRounded = 'RoundedTC';

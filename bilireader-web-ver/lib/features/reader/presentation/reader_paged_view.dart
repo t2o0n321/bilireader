@@ -38,7 +38,7 @@ class ReaderPagedView extends StatefulWidget {
   final double initialFraction;
 
   /// 還原/跳轉目標 block 全域序號；每次 [restoreSeq] 遞增即跳到該 block 所在頁。以 block 序號
-  /// （版面無關）定位，達成與垂直捲動模式的書籤互通。
+  ///（版面無關）定位，達成與垂直捲動模式的書籤互通。
   final int? restoreBlockIndex;
   final int restoreSeq;
 
@@ -85,7 +85,7 @@ class _ReaderPagedViewState extends State<ReaderPagedView> {
   /// 全域 block 序號 → 所在頁序（[_pageStart] 非遞減）。
   ///
   /// 一個 block 被切成多頁時，那幾頁的起始索引是**同一個值**，此時要回傳**第一頁**
-  /// （＝該 block 的開頭）。取「最後一個 ≤ blockIndex」會跳到該 block 的最後一頁，
+  ///（＝該 block 的開頭）。取「最後一個 ≤ blockIndex」會跳到該 block 的最後一頁，
   /// 還原書籤/進度時會直接略過整段開頭。
   int _pageOfBlock(int blockIndex) {
     if (_pageStart.isEmpty) return 0;

@@ -30,7 +30,7 @@ BookmarkLocalDataSource bookmarkLocalDataSource(Ref ref) =>
 /// 目前使用者 uid（owner-scoped 本地資料的 key）。
 ///
 /// web 適配：api-ver 由 `sessionStore.readUid()`（Riverpod）取；web-ver 從 [AuthController]
-/// 單例的 `session.profile.userId`（String，/user.php 解析）轉 int，訪客/未登入 → 0。
+/// 單例的 `session.profile.userId`（String，user.php 解析）轉 int，訪客/未登入 → 0。
 /// 非 Riverpod-reactive；登入/登出後如需即時刷新，呼叫端自行 invalidate 相關 provider。
 int readerOwnerUid() {
   final String? uid = AuthController.instance.session?.profile?.userId;

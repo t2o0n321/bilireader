@@ -42,7 +42,7 @@ class AppDatabase extends _$AppDatabase {
     onUpgrade: (Migrator m, int from, int to) async {
       // 規範 §7.5：schema 變更必須提供 migration，不得破壞既有資料。
       // 快取表（章節/目錄/私訊）可視情況 drop+rebuild；使用者資料
-      // （bookmarks/reading_progress）必須逐步 migrate 保留。v1 初版，尚無升級步驟。
+      //（bookmarks/reading_progress）必須逐步 migrate 保留。v1 初版，尚無升級步驟。
     },
   );
 }

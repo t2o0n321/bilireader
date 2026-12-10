@@ -7,7 +7,7 @@ import 'review_options.dart';
 ///
 /// 讀取（list/detail/my/replies）可安全查詢；add/delete/reply/like/replyLike 為
 /// 狀態變更端點（§7.0），僅供實際使用者操作、不做破壞性自動測試。皆為 Query 編碼
-/// （book_review/reply 為純文字，非 Multipart，無需 BNUP2）。
+///（book_review/reply 為純文字，非 Multipart，無需 BNUP2）。
 abstract interface class ReviewRepository {
   /// 某書的書評列表（`book_review/list`）。
   Future<ApiResult<BookReviewPage>> list({

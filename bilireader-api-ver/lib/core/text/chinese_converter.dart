@@ -6,10 +6,10 @@ import 'opencc_converter.dart';
 typedef DictLoader = Future<String> Function(String assetKey);
 
 /// 集中封裝的簡繁轉換（規範 §5.0、§5.4）。使用打包的官方 OpenCC 字典
-/// （Apache-2.0）以純 Dart 最長匹配轉換：
+///（Apache-2.0）以純 Dart 最長匹配轉換：
 /// - [toTraditionalTw]：簡→繁（台灣，s2twp）供**顯示**；產品預設繁體 tw。
 /// - [toTraditional]：簡→繁（一般，s2t，無台灣詞彙）供**顯示**；閱讀器「簡繁轉換」的 `t` 選項
-///   （§5.0：只允許繁體變體，**不得**提供簡體顯示）。
+///（§5.0：只允許繁體變體，**不得**提供簡體顯示）。
 /// - [toSimplified]：繁→簡（t2s）僅供**後端搜尋 fallback 的內部查詢**，不得作為顯示。
 ///
 /// 復刻原生行為：純漢字 early-out（無 CJK 直接原樣回傳）與短字串快取。

@@ -40,7 +40,7 @@ void main() {
     );
   });
 
-  group('BiliListFooter.stateOf（F-24 尾端狀態推導）', () {
+  group('BiliListFooter.stateOf（尾端狀態推導）', () {
     test('載入中 → loading（優先）', () {
       expect(
         BiliListFooter.stateOf(

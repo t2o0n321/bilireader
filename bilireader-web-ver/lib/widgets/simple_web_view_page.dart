@@ -6,7 +6,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_text.dart';
 
 /// 極簡內嵌 WebView 頁（唯讀檢視站方頁面，如書評詳情）。沿用登入 session cookie
-/// （`CookieManager` 共享）與同一行動 UA（cf_clearance 綁 UA）。
+///（`CookieManager` 共享）與同一行動 UA（cf_clearance 綁 UA）。
 class SimpleWebViewPage extends StatelessWidget {
   const SimpleWebViewPage({super.key, required this.url, this.title = ''});
 

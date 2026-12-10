@@ -415,7 +415,7 @@ class _ReaderPageState extends ConsumerState<ReaderPage>
   /// 待目標 block 建出後以其真實 render 位置精準對齊頂端；逾時退回 [fallbackFrac] 比例。
   ///
   /// 取代舊「線性 index/blockCount 估算 + Scrollable.ensureVisible（對齊最近邊）」——後者對含插圖
-  /// （block 高度不均）的章節落點嚴重偏差，且目標 block 尚未 build 時落回粗略比例（跨章跳轉常停章首）。
+  ///（block 高度不均）的章節落點嚴重偏差，且目標 block 尚未 build 時落回粗略比例（跨章跳轉常停章首）。
   void _scrollToBlock(int index, {double fallbackFrac = 0, int tries = 0}) {
     if (!mounted) return;
     if (!_scroll.hasClients || _scroll.position.maxScrollExtent <= 0) {
@@ -593,7 +593,7 @@ class _ReaderPageState extends ConsumerState<ReaderPage>
       _scrollToBlock(blockIndex, fallbackFrac: frac);
     } else {
       // blockIndex == 0：書籤落在章首附近的第一個 block。仍必須主動捲動定位
-      // （frac == 0 時＝回章首、frac > 0 時依比例微調），否則兩個分支都跳過、
+      //（frac == 0 時＝回章首、frac > 0 時依比例微調），否則兩個分支都跳過、
       // 畫面會停在原地——這正是「點章首書籤沒反應」的成因。
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted || !_scroll.hasClients) return;

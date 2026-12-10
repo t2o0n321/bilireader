@@ -38,7 +38,7 @@ class BookReview {
   final bool isTop;
 
   /// 更新讚/倒讚/回覆數（跨頁同步用；其餘欄位不變）。供書評列表單筆 upsert，避免整列重抓
-  /// 而重置捲動/已載分頁（UX F-07，體驗不變量#1）。
+  /// 而重置捲動/已載分頁（體驗不變量#1）。
   BookReview copyWith({
     int? likeNum,
     int? badNum,

@@ -130,7 +130,7 @@ void main() {
 
     testWidgets('點「翻頁」→ scrollMode 變 horizontal', (WidgetTester tester) async {
       await pumpWithButton(tester, showReaderThemeSheet);
-      // 亮度滑桿（F-33）加入後，翻頁列位置下移，先捲入視野再點（比照隱藏工具列測試）。
+      // 亮度滑桿加入後，翻頁列位置下移，先捲入視野再點（比照隱藏工具列測試）。
       await tester.ensureVisible(find.text('翻頁'));
       await tester.tap(find.text('翻頁'));
       await tester.pump();

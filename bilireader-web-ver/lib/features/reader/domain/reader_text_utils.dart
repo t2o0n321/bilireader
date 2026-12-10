@@ -75,7 +75,7 @@ List<String> splitTextByNewLine(String text) {
 }
 
 /// 置中行判定。trim 後：空→false；全為數字（半形/全形）→true；否則逐一比對置中符號
-/// （長者優先），全部由符號組成才→true。
+///（長者優先），全部由符號組成才→true。
 bool isReaderCenterLine(String text) {
   final String s = text.trim();
   if (s.isEmpty) return false;
@@ -137,7 +137,7 @@ void _updateOpenInlineTags(List<String> open, String tag) {
 }
 
 /// 抽出標籤名並比對 [kInlineTagNames]（大小寫不敏感）；名稱後須為空白或 `/` 才算命中
-/// （避免 `spanish` 誤判為 `span`）。非行內標籤回 null。
+///（避免 `spanish` 誤判為 `span`）。非行內標籤回 null。
 String? _readerInlineTagName(String tag) {
   String s = tag.trim();
   if (s.startsWith('<')) s = s.substring(1);

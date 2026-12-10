@@ -32,7 +32,7 @@ class OffsiteSearch {
   ).replace(queryParameters: {'q': '$query $_site'});
 
   /// novelId → 封面相對路徑：`/files/article/image/{id//1000}/{id}/{id}s.jpg`
-  /// （JieqiCMS getdir：floor(id/1000) 分片；實測 2013→群組2、4325→群組4）。
+  ///（JieqiCMS getdir：floor(id/1000) 分片；實測 2013→群組2、4325→群組4）。
   /// 非數字 id 回 null（交由 NetworkCover 顯佔位圖）。
   static String? coverPathForId(String id) {
     final n = int.tryParse(id);

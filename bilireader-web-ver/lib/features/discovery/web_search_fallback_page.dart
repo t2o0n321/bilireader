@@ -35,7 +35,7 @@ class _WebSearchFallbackPageState extends State<WebSearchFallbackPage> {
   // 掃全部 <a>：解開 DDG uddg / Google url?q 包裝，抓 novelId + 書名，依 id 去重。
   // 兩段式：先依相關性順序收集 id，書名優先取 anchor 內的 <h3>（Google 標題），
   // 否則取 anchor 自身文字（DDG result__a）——但**跳過整段就是 URL 的 anchor**
-  // （DDG 的 result__url / Google 顯示網址），以 `^` 判「開頭即網址」而非「含網址」，
+  //（DDG 的 result__url / Google 顯示網址），以 `^` 判「開頭即網址」而非「含網址」，
   // 因為 Google 手機把整個結果塊包成一個大 <a>，其文字含顯示 URL＋標題＋摘要。
   // 回傳 JSON 字串 [{id,title}]（與 Dart 端 OffsiteSearch parseResults 對齊）。
   static const String _extractJs = r'''
@@ -83,7 +83,7 @@ class _WebSearchFallbackPageState extends State<WebSearchFallbackPage> {
   int _pollTick = 0;
 
   /// 頁面載入完成 → 多次輪詢擷取。Google 結果為漸進渲染，單次 onLoadStop 常過早
-  /// （實測 DxD：onLoadStop 當下結果尚未進 DOM）→ 每 0.8s 重試、最多 ~6 次補上。
+  ///（實測 DxD：onLoadStop 當下結果尚未進 DOM）→ 每 0.8s 重試、最多 ~6 次補上。
   void _schedulePoll() {
     _pollTick = 0;
     _pollExtract();

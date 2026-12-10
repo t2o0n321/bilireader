@@ -13,7 +13,7 @@ enum ReaderBgType {
 }
 
 /// 閱讀主題（doc 05 §9；設計「主題·顯示」頁）。**主題只負責顏色/背景，不覆寫字級/行距**
-/// （字級行距走 [ReaderSettings]）。顏色以 ARGB int 保存（渲染層轉 `Color`）。
+///（字級行距走 [ReaderSettings]）。顏色以 ARGB int 保存（渲染層轉 `Color`）。
 @immutable
 class ReaderTheme {
   const ReaderTheme({

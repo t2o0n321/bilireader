@@ -102,7 +102,7 @@ class _ParagraphViewState extends State<_ParagraphView>
       textAlign: b.centered ? TextAlign.center : TextAlign.start,
     );
     if (b.continuation) {
-      // F-25：續段是**正文**，0.4 透明（design `.prose p.cont`）對比不足未過 WCAG AA。
+      // 續段是**正文**，0.4 透明（design `.prose p.cont`）對比不足未過 WCAG AA。
       // 提到 0.65 保留「續段較淡」意圖但達正文可讀門檻（蓄意偏離設計，golden 已核可）。
       text = Opacity(opacity: 0.65, child: text);
     }

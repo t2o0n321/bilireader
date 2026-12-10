@@ -121,7 +121,7 @@ class AuthorRemoteDataSource {
   );
 
   /// `author/novel/cover`（Multipart🔒）。反編譯確認 App 僅傳 `coverSmall` part
-  /// （大圖 part 為 null）；檔名 `{articleId}s.jpg`。
+  ///（大圖 part 為 null）；檔名 `{articleId}s.jpg`。
   Future<void> updateNovelCover({
     required int articleId,
     required MultipartFile coverSmall,

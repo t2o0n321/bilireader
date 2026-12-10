@@ -116,18 +116,18 @@ abstract class _$SearchHistory extends $Notifier<List<String>> {
 
 /// 搜尋結果控制器：`submit` 打第一頁（含繁→簡 fallback），`loadMore` 沿用 variant。
 ///
-/// F-16：每次 `submit` 以 [CancelToken] 取消尚在飛行的舊查詢，避免快速換 query 時
+/// 每次 `submit` 以 [CancelToken] 取消尚在飛行的舊查詢，避免快速換 query 時
 /// 舊回應覆蓋新狀態；被取消的結果（`AppErrorKind.cancelled`，§7.0 靜默）不進錯誤態。
-/// F-31：同一 query 已在載入中則忽略重複送出。
+/// 同一 query 已在載入中則忽略重複送出。
 
 @ProviderFor(SearchResultsController)
 final searchResultsControllerProvider = SearchResultsControllerProvider._();
 
 /// 搜尋結果控制器：`submit` 打第一頁（含繁→簡 fallback），`loadMore` 沿用 variant。
 ///
-/// F-16：每次 `submit` 以 [CancelToken] 取消尚在飛行的舊查詢，避免快速換 query 時
+/// 每次 `submit` 以 [CancelToken] 取消尚在飛行的舊查詢，避免快速換 query 時
 /// 舊回應覆蓋新狀態；被取消的結果（`AppErrorKind.cancelled`，§7.0 靜默）不進錯誤態。
-/// F-31：同一 query 已在載入中則忽略重複送出。
+/// 同一 query 已在載入中則忽略重複送出。
 final class SearchResultsControllerProvider
     extends
         $NotifierProvider<
@@ -136,9 +136,9 @@ final class SearchResultsControllerProvider
         > {
   /// 搜尋結果控制器：`submit` 打第一頁（含繁→簡 fallback），`loadMore` 沿用 variant。
   ///
-  /// F-16：每次 `submit` 以 [CancelToken] 取消尚在飛行的舊查詢，避免快速換 query 時
+  /// 每次 `submit` 以 [CancelToken] 取消尚在飛行的舊查詢，避免快速換 query 時
   /// 舊回應覆蓋新狀態；被取消的結果（`AppErrorKind.cancelled`，§7.0 靜默）不進錯誤態。
-  /// F-31：同一 query 已在載入中則忽略重複送出。
+  /// 同一 query 已在載入中則忽略重複送出。
   SearchResultsControllerProvider._()
     : super(
         from: null,
@@ -171,9 +171,9 @@ String _$searchResultsControllerHash() =>
 
 /// 搜尋結果控制器：`submit` 打第一頁（含繁→簡 fallback），`loadMore` 沿用 variant。
 ///
-/// F-16：每次 `submit` 以 [CancelToken] 取消尚在飛行的舊查詢，避免快速換 query 時
+/// 每次 `submit` 以 [CancelToken] 取消尚在飛行的舊查詢，避免快速換 query 時
 /// 舊回應覆蓋新狀態；被取消的結果（`AppErrorKind.cancelled`，§7.0 靜默）不進錯誤態。
-/// F-31：同一 query 已在載入中則忽略重複送出。
+/// 同一 query 已在載入中則忽略重複送出。
 
 abstract class _$SearchResultsController
     extends $Notifier<AsyncValue<SearchViewState>?> {

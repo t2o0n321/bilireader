@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 /// 分頁量測所需的版面度量（邏輯像素），對應反編譯 `ContentPaginator` + `ReaderTextSpacingKt`
-/// （見 `apk/docs/flutter/05-閱讀器渲染管線.md` §7.1、§7.2、§8）。
+///（見 `apk/docs/flutter/05-閱讀器渲染管線.md` §7.1、§7.2、§8）。
 ///
 /// 由 ⑨e 依「設定 + 內容區約束」建立並注入分頁器；此類只持有數值 + §8 padding 公式。
 @immutable

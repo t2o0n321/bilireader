@@ -5,7 +5,7 @@ import 'chapter_comment_entities.dart';
 /// 章節評論 repository（API.md §8.2 chapter_comment/*）。需登入。文字轉繁（§5.0）。
 ///
 /// 以 (articleId, chapterId) 為範圍。list/my 為讀取；add/delete/like 為狀態變更端點
-/// （§7.0），僅供實際使用者操作、不做破壞性自動測試。皆為 Query 編碼（無需 BNUP2）。
+///（§7.0），僅供實際使用者操作、不做破壞性自動測試。皆為 Query 編碼（無需 BNUP2）。
 /// presentation（閱讀器內嵌評論面板）隨 Phase 5 閱讀器建置。
 abstract interface class ChapterCommentRepository {
   /// 章節評論列表（`chapter_comment/list`）。

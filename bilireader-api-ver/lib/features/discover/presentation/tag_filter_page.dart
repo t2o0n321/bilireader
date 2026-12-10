@@ -83,13 +83,13 @@ class _TagFilterPageState extends ConsumerState<TagFilterPage> {
           ],
         ),
         data: (FilterViewState view) {
-          // F-24/F-15/F-30：尾端三態。
+          // 尾端三態。
           final BiliListFooterState? footer = BiliListFooter.stateOf(
             loadingMore: view.loadingMore,
             loadMoreError: view.loadMoreError,
             hasMore: view.hasMore,
           );
-          // F-14：下拉刷新（保留列表，不閃 loading）。
+          // 下拉刷新（保留列表，不閃 loading）。
           return RefreshIndicator(
             color: AppColors.acc,
             backgroundColor: AppColors.surf,

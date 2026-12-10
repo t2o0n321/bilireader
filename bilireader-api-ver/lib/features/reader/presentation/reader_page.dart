@@ -32,7 +32,7 @@ import 'render/reader_style.dart';
 
 /// 沉浸式閱讀器主頁（design「閱讀器 .rd/.rdtop/.prose/.rdfoot」；doc 05 §10/§11）。
 /// 目前：垂直連續滾動模式（`vertical`）。點擊中央切換頂/底控制列；上/下章切換；本機進度
-/// （章 + 捲動比例）保存/還原（§5.5/§6.2）。水平/仿真翻頁 = ⑨e3；字體/主題/目錄面板 = ⑨f。
+///（章 + 捲動比例）保存/還原（§5.5/§6.2）。水平/仿真翻頁 = ⑨e3；字體/主題/目錄面板 = ⑨f。
 class ReaderPage extends ConsumerStatefulWidget {
   const ReaderPage({
     required this.articleId,
@@ -60,7 +60,7 @@ class _ReaderPageState extends ConsumerState<ReaderPage>
   bool _barsVisible = true;
   final ScrollController _scroll = ScrollController();
 
-  // F-21：捲動進度保存防抖（§5.5「滾動停止後 300-800ms 寫入，合併過密寫入」）。
+  // 捲動進度保存防抖（§5.5「滾動停止後 300-800ms 寫入，合併過密寫入」）。
   // 慣性滾動連續觸發 ScrollEndNotification → 只排一個 500ms Timer，最後一筆才寫。
   // 切章 / 翻頁 / 書籤跳轉 / dispose / App 進背景 一律立即 flush（_saveProgressNow）。
   Timer? _saveDebounce;
@@ -84,7 +84,7 @@ class _ReaderPageState extends ConsumerState<ReaderPage>
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addObserver(this); // F-21：監聽 App 生命週期以 flush 進度。
+    WidgetsBinding.instance.addObserver(this); // 監聽 App 生命週期以 flush 進度。
     _progressRepo = ref.read(readingProgressRepositoryProvider);
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (!mounted) return;
@@ -117,7 +117,7 @@ class _ReaderPageState extends ConsumerState<ReaderPage>
     super.dispose();
   }
 
-  /// F-21：App 進背景（paused / hidden / detached）時 flush 未寫入的進度（§5.5 明列
+  /// App 進背景（paused / hidden / detached）時 flush 未寫入的進度（§5.5 明列
   /// App pause/background 為保存來源）。inactive 屬轉場態、不在此 flush（避免每開 sheet 誤寫）。
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
@@ -437,7 +437,7 @@ class _ReaderPageState extends ConsumerState<ReaderPage>
 
     return Scaffold(
       backgroundColor: style.bgColor,
-      // F-33：整頁疊螢幕遮罩降亮（IgnorePointer 讓點擊照常穿透至內容/工具列；不動系統背光、
+      // 整頁疊螢幕遮罩降亮（IgnorePointer 讓點擊照常穿透至內容/工具列；不動系統背光、
       // 離開閱讀器即無殘留）。dimLevel=0 時完全不插入遮罩層 → 對現狀零影響。
       body: Stack(
         children: <Widget>[
@@ -484,7 +484,7 @@ class _ReaderPageState extends ConsumerState<ReaderPage>
         onNotification: (ScrollNotification n) {
           if (n is ScrollEndNotification) {
             setState(() => _fraction = _scrollFraction());
-            _scheduleSave(); // F-21：捲動熱路徑防抖，合併過密寫入。
+            _scheduleSave(); // 捲動熱路徑防抖，合併過密寫入。
           }
           return false;
         },
@@ -594,7 +594,7 @@ class _ReaderTopBar extends StatelessWidget {
       child: SafeArea(
         bottom: false,
         child: Padding(
-          // 44×44 命中盒自帶內距 → 縮小外距，避免頂列過高（F-13）。
+          // 44×44 命中盒自帶內距 → 縮小外距，避免頂列過高。
           padding: const EdgeInsets.fromLTRB(6, 1, 6, 1),
           child: Row(
             children: <Widget>[
@@ -610,7 +610,7 @@ class _ReaderTopBar extends StatelessWidget {
                   ),
                 ),
               ),
-              // 44×44 命中盒已自帶間距，移除原 8/15/15 顯式 gap 避免右側過度分散（F-13）。
+              // 44×44 命中盒已自帶間距，移除原 8/15/15 顯式 gap 避免右側過度分散。
               _icon(Icons.bookmark_border, onBookmark, fg, '書籤'),
               _icon(Icons.chat_bubble_outline, onComment, fg, '章節評論'),
               _icon(Icons.menu, onCatalog, fg, '目錄'),
@@ -621,8 +621,8 @@ class _ReaderTopBar extends StatelessWidget {
     );
   }
 
-  // F-13：圖示視覺維持 [size]（預設 19），但外層 44×44 命中區（§5.3 觸控目標下限）。
-  // F-12：icon-only 導覽鈕加 [semanticLabel]（TalkBack 讀「<名>，按鈕」，避免無名鈕）。
+  // 圖示視覺維持 [size]（預設 19），但外層 44×44 命中區（§5.3 觸控目標下限）。
+  // icon-only 導覽鈕加 [semanticLabel]（TalkBack 讀「<名>，按鈕」，避免無名鈕）。
   Widget _icon(
     IconData i,
     VoidCallback onTap,
@@ -757,8 +757,8 @@ class _RTool extends StatelessWidget {
   Widget build(BuildContext context) {
     final bool enabled = onTap != null;
     final Color c = style.textColor.withValues(alpha: enabled ? 0.75 : 0.25);
-    // F-12：以 [label]（字體/主題/目錄/上一章/下一章）為無障礙名，排除 glyph 符號字元
-    // 被讀成符號名；F-13：44×44 命中盒（InkResponse.radius 僅墨波、不約束命中矩形）。
+    // 以 [label]（字體/主題/目錄/上一章/下一章）為無障礙名，排除 glyph 符號字元
+    // 被讀成符號名；44×44 命中盒（InkResponse.radius 僅墨波、不約束命中矩形）。
     return MergeSemantics(
       child: Semantics(
         button: enabled,

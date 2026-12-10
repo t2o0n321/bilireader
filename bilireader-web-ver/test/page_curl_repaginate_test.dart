@@ -7,7 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 /// 坑：`SimulationPageCurl._index` 只在 initState 初始化、之後只由翻頁流程更新。
 /// 使用者讀到章節後段時放大字級／旋轉螢幕 → 上層 `ReaderPagedView` 重新分頁 →
 /// `itemCount` 變小，但 build 仍無條件以舊 `_index` 呼叫 `itemBuilder`
-/// （`_boundary(_curKey, _index)`）→ `_pages[_index]` 直接 RangeError 紅屏。
+///（`_boundary(_curKey, _index)`）→ `_pages[_index]` 直接 RangeError 紅屏。
 ///
 /// 上層雖然也會 `_curlController.jumpTo(initial)` 定位並夾住，但那排在
 /// `addPostFrameCallback` 裡，比崩潰的那一幀 build 晚一幀——來不及。

@@ -5,7 +5,7 @@ import '../theme/app_spacing.dart';
 import '../theme/app_typography.dart';
 import 'app_capsule_button.dart';
 
-/// 全域空狀態元件（規範 §5.2）。統一各頁分散的空狀態文案與樣式（UX F-24）：
+/// 全域空狀態元件（規範 §5.2）。統一各頁分散的空狀態文案與樣式：
 /// icon + 標題 + 可選次要說明 + 可選動作。與 [BiliLoadingView]/[BiliErrorView] 同構，
 /// 使 loading / error / empty 三態視覺一致。
 ///

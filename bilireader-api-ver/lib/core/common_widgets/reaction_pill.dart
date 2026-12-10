@@ -7,9 +7,9 @@ import '../theme/app_typography.dart';
 /// 按讚/倒讚膠囊（設計稿 `.rvd-rb`）。規範 §5.1.1：書評 / 章評 / 圈子共用的 reaction
 /// pill，抽為共用元件並使用 token（h34、pill、surf 底；選中 cov 底 + acc 字 + acc 描邊）。
 ///
-/// [semanticLabel]（F-12）：無障礙動作名（如「讚」「倒讚」）；提供時 TalkBack 播報
+/// [semanticLabel]：無障礙動作名（如「讚」「倒讚」）；提供時 TalkBack 播報
 /// 「<名> <計數>，已選取/未選取，按鈕」，null 則以可見計數為名。tap 發
-/// [HapticFeedback.selectionClick]（F-20，僅 [onTap] 非 null）。
+/// [HapticFeedback.selectionClick]（僅 [onTap] 非 null）。
 class ReactionPill extends StatelessWidget {
   const ReactionPill({
     required this.icon,
@@ -71,7 +71,7 @@ class ReactionPill extends StatelessWidget {
         ),
       ),
     );
-    // F-12：語意名（如「讚」）+ 選中態 + button 角色。MergeSemantics 把 InkWell 的
+    // 語意名（如「讚」）+ 選中態 + button 角色。MergeSemantics 把 InkWell 的
     // 點擊語意與計數文字併入同一節點——TalkBack 讀「<名> <計數>，已選取，按鈕」且
     // 保留雙擊觸發（不可用 excludeSemantics，會連點擊動作一起丟掉）。
     return MergeSemantics(

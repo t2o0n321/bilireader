@@ -133,7 +133,7 @@ class _ShelfView extends ConsumerWidget {
   ) {
     return <Widget>[
       list.when(
-        // F-29：3 欄封面骨架（對齊 _BookGrid 幾何），取代置中轉圈。
+        // 3 欄封面骨架（對齊 _BookGrid 幾何），取代置中轉圈。
         loading: () => const _BookGridSkeleton(),
         error: (Object e, StackTrace _) => SliverToBoxAdapter(
           child: SizedBox(
@@ -463,7 +463,7 @@ class _BookGrid extends StatelessWidget {
   }
 }
 
-/// F-29：書架載入骨架。與 [_BookGrid] 共用 3 欄幾何（封面比例、間距、mainAxisExtent），
+/// 書架載入骨架。與 [_BookGrid] 共用 3 欄幾何（封面比例、間距、mainAxisExtent），
 /// 灰塊排出封面 + 標題 + 進度列形狀，取代置中轉圈。靜態、無 shimmer（golden 可測）。
 class _BookGridSkeleton extends StatelessWidget {
   const _BookGridSkeleton();

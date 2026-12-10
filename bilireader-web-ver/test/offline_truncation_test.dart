@@ -13,7 +13,7 @@ import 'package:flutter_test/flutter_test.dart';
 /// → 使用者得到一本「顯示已下載、離線卻一章都打不開」的書，且毫無徵兆。
 ///
 /// 下載端加閘門後不會再產生新的壞檔，但**既有的壞檔仍在**，且原本兩個自救入口
-/// （單章「重新擷取」、我的頁「清除章節快取」）都只清 drift，對離線檔零作用。
+///（單章「重新擷取」、我的頁「清除章節快取」）都只清 drift，對離線檔零作用。
 /// 故 `contentFor` 命中截斷檔時就地作廢：標回未完成 + 刪內容檔 → 下次「繼續下載」重抓。
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

@@ -25,7 +25,7 @@ class ReaderSettingsStore {
   static const String kScrollMode = 'reader_scroll_mode';
   // 輕觸中央收合工具列（本機新增設定；預設 false＝不縮）
   static const String kTapCenterTogglesBars = 'reader_tap_center_toggles_bars';
-  // 螢幕遮罩降亮強度（本機新增設定；F-33，預設 0＝不降亮）
+  // 螢幕遮罩降亮強度（本機新增設定；預設 0＝不降亮）
   static const String kReaderDim = 'reader_dim_level';
   // 主題·顯示（§9.3、§12）
   static const String kActiveThemeId = 'reader_active_theme_id';

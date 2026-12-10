@@ -49,7 +49,6 @@ void main() {
     final AuthSessionManager session = await _session(token: 'mytoken');
     final Dio dio = buildDioClient(
       session: session,
-      onForceUpdate: () {},
       onAuthFailure: (_) {},
     );
     final _CaptureAdapter adapter = _CaptureAdapter();
@@ -70,7 +69,6 @@ void main() {
     final AuthSessionManager session = await _session(token: 'mytoken');
     final Dio dio = buildDioClient(
       session: session,
-      onForceUpdate: () {},
       onAuthFailure: (_) {},
     );
     final _CaptureAdapter adapter = _CaptureAdapter();
@@ -88,7 +86,6 @@ void main() {
     final AuthSessionManager session = await _session();
     final Dio dio = buildDioClient(
       session: session,
-      onForceUpdate: () {},
       onAuthFailure: (_) {},
     );
     final _CaptureAdapter adapter = _CaptureAdapter();
@@ -104,7 +101,6 @@ void main() {
     int? failedCode;
     final Dio dio = buildDioClient(
       session: session,
-      onForceUpdate: () {},
       onAuthFailure: (int code) => failedCode = code,
     );
     dio.httpClientAdapter = _CaptureAdapter(
@@ -116,20 +112,21 @@ void main() {
     expect(failedCode, 401);
   });
 
-  test('回應業務碼 501 觸發 onForceUpdate', () async {
+  test('回應業務碼 501 不再阻擋 App：回應原樣交回（由一般錯誤處理）', () async {
     final AuthSessionManager session = await _session(token: 'mytoken');
-    bool forced = false;
     final Dio dio = buildDioClient(
       session: session,
-      onForceUpdate: () => forced = true,
       onAuthFailure: (_) {},
     );
     dio.httpClientAdapter = _CaptureAdapter(
       body: '{"code":501,"message":"請更新"}',
     );
 
-    await dio.post<dynamic>('client/bilinovel/system/version');
+    final Response<dynamic> resp = await dio.post<dynamic>(
+      'client/bilinovel/system/version',
+    );
 
-    expect(forced, isTrue);
+    // 強制升級擋路已移除（定案）：501 不觸發任何阻斷，呼叫端照常拿到回應。
+    expect((resp.data as Map<String, dynamic>)['code'], 501);
   });
 }

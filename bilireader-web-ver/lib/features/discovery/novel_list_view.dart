@@ -155,7 +155,7 @@ class _PagedNovelListViewState extends State<PagedNovelListView> {
       builder: (context, _) {
         final PagedListController<NovelSummary> c = widget.controller;
         switch (c.status) {
-          // 刷新中（keepWhileLoading）仍有舊資料 → 續顯清單（F-14），冷啟才顯骨架。
+          // 刷新中（keepWhileLoading）仍有舊資料 → 續顯清單，冷啟才顯骨架。
           case PageStatus.loading:
             return c.items.isEmpty ? const ListSkeleton() : _list(c);
           // 刷新失敗但手上有舊資料 → 保留清單（可再下拉重試），只有全空才顯錯誤頁。

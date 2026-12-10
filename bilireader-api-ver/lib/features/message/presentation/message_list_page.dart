@@ -34,7 +34,7 @@ class MessageListPage extends ConsumerWidget {
           ref.invalidate(conversationsProvider);
           await ref.read(conversationsProvider.future);
         },
-        // F-04：WS 新私訊會 invalidate 本 provider 重抓；skipLoadingOnReload 保留已載列表
+        // WS 新私訊會 invalidate 本 provider 重抓；skipLoadingOnReload 保留已載列表
         // 於重抓期間、skipError 保留已載列表於重抓「失敗」時（否則背景重抓失敗會以錯誤頁
         // 取代整列、掉捲動，違反不變量#1）。首載的 loading / error 仍正常顯示。
         child: convos.when(
@@ -48,7 +48,7 @@ class MessageListPage extends ConsumerWidget {
           data: (List<Conversation> list) => list.isEmpty
               ? const _Empty()
               : ListView.builder(
-                  // F-23：會話列為等高（avatar 44 主導 + 固定 padding），設 itemExtent 讓
+                  // 會話列為等高（avatar 44 主導 + 固定 padding），設 itemExtent 讓
                   // ListView 免逐項量測離屏子項。值由 _ConversationRow 實測鎖定（見測試）。
                   itemExtent: _kConversationRowExtent,
                   itemCount: list.length,
@@ -61,7 +61,7 @@ class MessageListPage extends ConsumerWidget {
   }
 }
 
-/// F-23：`_ConversationRow` 的固定列高（avatar 44 + 上下 padding 13×2 = 70；
+/// `_ConversationRow` 的固定列高（avatar 44 + 上下 padding 13×2 = 70；
 /// 名稱/內文各 1 行、含 1.3× 文字縮放仍短於 avatar，故列高恆定）。widget test 鎖定。
 const double _kConversationRowExtent = 70;
 

@@ -64,7 +64,7 @@ void main() {
       expect(const StartupAnnouncement().hasAction, isFalse);
     });
 
-    test('hasAction：大小寫不敏感（HTTPS://）', () {
+    test('hasAction：大小寫不敏感（HTTPS:/）', () {
       expect(
         const StartupAnnouncement(actionUrl: 'HTTPS://x').hasAction,
         isTrue,

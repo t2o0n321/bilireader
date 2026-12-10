@@ -164,7 +164,7 @@ class _RankingPageState extends ConsumerState<RankingPage> {
     RankingController controller,
   ) {
     return state.when(
-      // F-29：骨架佔位（對齊榜單列形狀），取代置中轉圈。
+      // 骨架佔位（對齊榜單列形狀），取代置中轉圈。
       loading: () => const SingleChildScrollView(
         physics: NeverScrollableScrollPhysics(),
         padding: EdgeInsets.symmetric(horizontal: AppSpacing.screen),
@@ -181,13 +181,13 @@ class _RankingPageState extends ConsumerState<RankingPage> {
             icon: Icons.leaderboard_outlined,
           );
         }
-        // F-24/F-15/F-30：尾端三態。
+        // 尾端三態。
         final BiliListFooterState? footer = BiliListFooter.stateOf(
           loadingMore: view.loadingMore,
           loadMoreError: view.loadMoreError,
           hasMore: view.hasMore,
         );
-        // F-14：下拉刷新（保留列表，不閃 loading）。
+        // 下拉刷新（保留列表，不閃 loading）。
         return RefreshIndicator(
           color: AppColors.acc,
           backgroundColor: AppColors.surf,

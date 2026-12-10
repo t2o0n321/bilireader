@@ -81,7 +81,7 @@ Future<ProviderContainer> _seed(
 }
 
 void main() {
-  group('F-08 markAllRead：就地標記已讀，不重抓（不變量#1）', () {
+  group('markAllRead：就地標記已讀，不重抓（不變量#1）', () {
     const NotificationPage page = NotificationPage(
       items: <AppNotification>[],
       pageNum: 1,

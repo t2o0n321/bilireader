@@ -1,11 +1,11 @@
 import 'package:flutter/foundation.dart';
 
 /// 閱讀器內容區塊（sealed union），取代反編譯 `TextEntity` 的多布林旗標
-/// （見 `apk/docs/flutter/05-閱讀器渲染管線.md` §4.4）。純資料模型，供分頁（⑨c）
+///（見 `apk/docs/flutter/05-閱讀器渲染管線.md` §4.4）。純資料模型，供分頁（⑨c）
 /// 與渲染（⑨e）消費。
 ///
 /// [sourceOffset] = 該段在「轉換後整章文字」中的字元偏移，用於書籤/進度定位
-/// （對應 `TextEntity.sourceTextOffset`）。
+///（對應 `TextEntity.sourceTextOffset`）。
 @immutable
 sealed class ReaderBlock {
   const ReaderBlock({

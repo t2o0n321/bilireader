@@ -6,7 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// F-18 純重構回歸網：在 magic number → token 重構**前**鎖定閱讀器設定彈窗現狀。
+/// 純重構回歸網：在 magic number → token 重構**前**鎖定閱讀器設定彈窗現狀。
 /// 重構後 golden 原樣通過＝「視覺零變化」證明（§9.3）。
 Future<void> _pumpSheet(
   WidgetTester tester,
