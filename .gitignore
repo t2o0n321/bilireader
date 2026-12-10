@@ -76,3 +76,6 @@ apk/
 *.md
 !README.md
 !CHANGELOG.md
+# Architecture docs are tracked too
+!bilireader-api-ver/docs/
+!bilireader-api-ver/docs/*.md
