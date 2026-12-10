@@ -52,19 +52,19 @@ final class NoticeSocketProvider
   }
 }
 
-String _$noticeSocketHash() => r'3aba3684bccd2a68f41eb27006214afd208db6ea';
+String _$noticeSocketHash() => r'5b960fb55b1ea347cba6af593c02aecd20f51e50';
 
-/// 私訊通道（`wss://.../chat`）。keepAlive。
+/// 私訊通道（`wss://.../chat`）。keepAlive。登入態綁定見 [_watchLoginSwitch]。
 
 @ProviderFor(chatSocket)
 final chatSocketProvider = ChatSocketProvider._();
 
-/// 私訊通道（`wss://.../chat`）。keepAlive。
+/// 私訊通道（`wss://.../chat`）。keepAlive。登入態綁定見 [_watchLoginSwitch]。
 
 final class ChatSocketProvider
     extends $FunctionalProvider<AppWebSocket, AppWebSocket, AppWebSocket>
     with $Provider<AppWebSocket> {
-  /// 私訊通道（`wss://.../chat`）。keepAlive。
+  /// 私訊通道（`wss://.../chat`）。keepAlive。登入態綁定見 [_watchLoginSwitch]。
   ChatSocketProvider._()
     : super(
         from: null,
@@ -98,4 +98,4 @@ final class ChatSocketProvider
   }
 }
 
-String _$chatSocketHash() => r'ad257754d86398be7bfb6c6e1cbe1eb73884e5dd';
+String _$chatSocketHash() => r'a43cd1dcd07d8f22df0f81d7d71c2f80e8f622cc';

@@ -9,9 +9,11 @@ import 'package:bilireader/features/system/domain/feedback_options.dart';
 import 'package:bilireader/features/system/domain/system_entities.dart';
 import 'package:bilireader/features/system/domain/system_repository.dart';
 
-/// 記憶體版 TokenStore，供單元測試注入。
+/// 記憶體版 TokenStore，供單元測試注入。[deletes] 累計刪除次數
+///（斷言「同一次失效最多觸發一次清除」）。
 class FakeTokenStore implements TokenStore {
   String? token;
+  int deletes = 0;
 
   @override
   Future<String?> read() async => token;
@@ -23,6 +25,7 @@ class FakeTokenStore implements TokenStore {
 
   @override
   Future<void> delete() async {
+    deletes++;
     token = null;
   }
 }

@@ -57,11 +57,24 @@ class AuthController extends _$AuthController {
   }
 
   /// 401/666 集中處理（規範 §6.3）：5 秒 debounce 清 token/uid/groupid，並更新狀態。
+  ///
+  /// 狀態收口：**只要執行過清除，無論清理成敗**，state
+  /// 一律落 logged-out。清除鏈本身已設計為例外不外漏（AuthSessionManager.clear
+  /// 逐步最佳努力）；此處再兜底未預期例外，auth 態不得卡 logged-in——否則
+  /// 詳情頁等觀察端每輪放行重發，形成登入失效迴圈風暴。同一次失效因 debounce
+  /// 保留，最多觸發一次清除；debounce 命中（未執行清除）時不動狀態。
   Future<void> onAuthFailure(int code) async {
-    final bool cleared = await ref
-        .read(authSessionManagerProvider)
-        .clearWithDebounce(nowMs: DateTime.now().millisecondsSinceEpoch);
-    if (cleared) {
+    bool cleared = false;
+    bool failed = false;
+    try {
+      cleared = await ref
+          .read(authSessionManagerProvider)
+          .clearWithDebounce(nowMs: DateTime.now().millisecondsSinceEpoch);
+    } on Object catch (e, s) {
+      failed = true;
+      debugPrint('[auth] 401/666 清除鏈未預期例外（狀態收口 logged-out）：$e\n$s');
+    }
+    if (cleared || failed) {
       state = const AuthSnapshot(isLoggedIn: false);
     }
   }

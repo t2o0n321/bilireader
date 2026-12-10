@@ -47,7 +47,7 @@ final class AuthControllerProvider
   }
 }
 
-String _$authControllerHash() => r'40d9855a2b78578f8f0bbb57f7c82c010d5a0d11';
+String _$authControllerHash() => r'35877de4f603ac161441e62d1d61f0942fd97b4e';
 
 /// 全域認證狀態（keepAlive）。以 [AuthSessionManager] 為本地 session 來源。
 /// 啟動時載入儲存的 token/uid/groupid；登入/登出/401·666 失效時更新（規範 §6.3）。

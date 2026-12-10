@@ -6,7 +6,7 @@ import '../auth/auth_session_manager.dart';
 import '../storage/database/database_providers.dart';
 import '../storage/session_store.dart';
 import '../storage/token_store.dart';
-import '../ws/ws_providers.dart';
+import '../utils/best_effort.dart';
 
 part 'infra_providers.g.dart';
 
@@ -33,16 +33,24 @@ AuthSessionManager authSessionManager(Ref ref) => AuthSessionManager(
   sessionStore: ref.watch(sessionStoreProvider),
   // lazy：僅在 clear()（登出/401/666）時才讀 DAO 清該 uid 的所有 owner-scoped 本機快取——
   // 私訊 + 書籤 + 閱讀進度。避免登出後（或換帳號）殘留上一帳號的本機資料（使用者要求）。
+  // 逐 DAO 最佳努力：單個 DAO 失敗不阻斷其餘、不外抛打斷
+  // 登出收口（失敗記 log）。
   clearOwnerCache: (int uid) async {
-    await ref.read(privateMessageDaoProvider).clearOwner(uid);
-    await ref.read(bookmarkDaoProvider).clearOwner(uid);
-    await ref.read(readingProgressDaoProvider).clearOwner(uid);
+    await runBestEffort(
+      'clearOwner.privateMessage',
+      () => ref.read(privateMessageDaoProvider).clearOwner(uid),
+    );
+    await runBestEffort(
+      'clearOwner.bookmark',
+      () => ref.read(bookmarkDaoProvider).clearOwner(uid),
+    );
+    await runBestEffort(
+      'clearOwner.readingProgress',
+      () => ref.read(readingProgressDaoProvider).clearOwner(uid),
+    );
   },
-  // 清除後中斷即時通訊 WS：invalidate 令已建立之 socket dispose()（→ disconnect 關閉以舊
-  // token 認證的連線）；未曾建立則為 no-op。下次觀察（新帳號開通知/私訊頁）會以新 token 重連
-  //（doc 08「token 變空→closeSocket」、§7.7）。
-  onCleared: () {
-    ref.invalidate(noticeSocketProvider);
-    ref.invalidate(chatSocketProvider);
-  },
+  // 即時通訊 WS 的斷線不再於此 invalidate：ws_providers 改依賴宣告式（watch
+  // 登入態，登出即重建 socket、舊連線 dispose 斷線）。舊寫法在 manager 自身的
+  // ref 上 invalidate 下游 socket，而 socket watch 本 manager → 循環依賴拋
+  // CircularDependencyError，打斷登出/失效鏈（移除）。
 );

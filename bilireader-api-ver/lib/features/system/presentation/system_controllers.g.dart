@@ -94,7 +94,7 @@ final class SystemStartupProvider
   }
 }
 
-String _$systemStartupHash() => r'2649a104d657f42acf33fc463fd6b3d5d5884bf9';
+String _$systemStartupHash() => r'321b7a18b3c55085c41e2418f954db691b03816b';
 
 /// App 啟動流程協調（啟動公告去重 / 每日自動簽到）+ 開啟外部連結。
 /// 皆比照原 App `MainActivity` / `AutoSignInManager` 行為（§11 ⑧）；版本檢查閘門

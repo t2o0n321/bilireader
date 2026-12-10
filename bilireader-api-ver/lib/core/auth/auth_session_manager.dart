@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import '../constants/api_constants.dart';
 import '../storage/session_store.dart';
 import '../storage/token_store.dart';
+import '../utils/best_effort.dart';
 
 /// 認證 session 本地管理（規範 §6.3、§7.3）。集中處理 token/uid/groupid 的
 /// 讀寫與清除，供攔截器與認證狀態使用。純邏輯、無 Flutter/Riverpod 依賴，便於測試。
@@ -11,21 +12,15 @@ class AuthSessionManager {
     required TokenStore tokenStore,
     required SessionStore sessionStore,
     Future<void> Function(int ownerUid)? clearOwnerCache,
-    void Function()? onCleared,
   }) : _tokenStore = tokenStore,
        _sessionStore = sessionStore,
-       _clearOwnerCache = clearOwnerCache,
-       _onCleared = onCleared;
+       _clearOwnerCache = clearOwnerCache;
 
   final TokenStore _tokenStore;
   final SessionStore _sessionStore;
 
   /// 登出 / 401 / 666 時，以舊 uid 清 owner-scoped 快取（私訊等，doc 06）。
   final Future<void> Function(int ownerUid)? _clearOwnerCache;
-
-  /// 登出 / 401 / 666 清除**後**的收尾（不需 uid）：中斷即時通訊 WebSocket（notice/chat），
-  /// 避免殘留以舊 token 認證的連線（doc 08 §「token 變空→closeSocket」、§7.7）。
-  final void Function()? _onCleared;
 
   String? _cachedToken;
   int _lastClearAtMs = 0;
@@ -74,20 +69,32 @@ class AuthSessionManager {
   /// 立即清除本地登入態（token/uid/groupid）。用於顯式 401/666（handleUnauthorized）
   /// 與 logout（無論 server 是否成功都清）。
   ///
-  /// 清除順序（規範 §7.3）：先以舊 uid 清 owner-scoped 資料（私訊 / 訊息中心快取
-  /// 與未讀），最後才移除 token/uid/groupid。owner cache 於 Phase 3 建立後接上。
+  /// 清除順序（取代舊「先清 owner cache 再移除
+  /// token」順序，規範 §7.3、doc 06 的 owner uid 仍於第一步先讀）：
+  /// 1. 先讀舊 uid（之後清 owner-scoped 快取要用）；
+  /// 2. token/uid/groupid 落地刪除＋記憶體清除——優先收口，請求端即刻停發；
+  /// 3. owner-scoped 快取清理改為**最佳努力**收尾。
+  ///
+  /// **例外不外漏**（迴圈風暴根治）：每一步失敗只記 log、不阻斷後續
+  /// 步驟、不向上拋——登出/失效收尾不得打斷呼叫端的狀態收口。舊實作的
+  /// `onCleared` 回呼（在 AuthSessionManager 自己的 ref 上 invalidate 下游
+  /// socket provider → 循環依賴拋 CircularDependencyError）已移除，WS 斷線
+  /// 改由 ws_providers 依賴宣告式重建（watch 登入態 → dispose 自然斷線）。
   Future<void> clear() async {
-    // 清除順序（規範 §7.3、doc 06）：先以舊 uid 清 owner-scoped 快取（私訊等），
-    // 最後才移除 token/uid/groupid（否則拿不到 owner uid）。
-    final int? oldUid = await _sessionStore.readUid();
-    if (oldUid != null) {
-      await _clearOwnerCache?.call(oldUid);
-    }
-    await _tokenStore.delete();
-    await _sessionStore.clear();
+    int? oldUid;
+    await runBestEffort('auth.clear.readUid', () async {
+      oldUid = await _sessionStore.readUid();
+    });
+    await runBestEffort('auth.clear.tokenStore', () => _tokenStore.delete());
+    await runBestEffort('auth.clear.sessionStore', () => _sessionStore.clear());
+    // 記憶體快取無條件歸零：即便落地刪除失敗，後續請求也不復用失效 token。
     _cachedToken = null;
-    // token 已清空 → 中斷 WS（否則舊 token 認證之連線持續開著，伺服器仍認為舊帳號在線）。
-    _onCleared?.call();
+    if (oldUid != null) {
+      await runBestEffort(
+        'auth.clear.ownerCache',
+        () async => _clearOwnerCache?.call(oldUid!),
+      );
+    }
   }
 
   /// 泛用錯誤路徑的 401/666 清登入，帶 5 秒 debounce（規範 §6.3）。
