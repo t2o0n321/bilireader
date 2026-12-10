@@ -41,12 +41,26 @@ abstract class AppStartupAnnouncementDto with _$AppStartupAnnouncementDto {
     String? dismissKey,
     String? description,
     String? latestVersionName,
-    int? latestVersionCode,
+    @JsonKey(fromJson: lenientVersionCode) int? latestVersionCode,
     String? latestUpdateContent,
   }) = _AppStartupAnnouncementDto;
 
   factory AppStartupAnnouncementDto.fromJson(Map<String, dynamic> json) =>
       _$AppStartupAnnouncementDtoFromJson(json);
+}
+
+/// 公告版本碼寬容解析：數值與數字字串都要
+/// 能解析（站方該欄型別未驗證，字串回傳曾在原 `as num?` 拋 TypeError 讓整則
+/// 公告＋來源①報廢）；解析不出來 → null＝缺欄語意，公告本體照常顯示。
+/// 浮點截斷語意與原生成碼一致（79.9 → 79，AC-T5.1）。
+int? lenientVersionCode(Object? value) {
+  if (value == null) {
+    return null;
+  }
+  if (value is num) {
+    return value.toInt();
+  }
+  return num.tryParse(value.toString().trim())?.toInt();
 }
 
 /// 意見回饋回應（`feedback/submit` → {reportId}）。reportId 為 long → Dart int（64-bit）。

@@ -1,5 +1,6 @@
 import 'package:bilireader/core/di/infra_providers.dart';
 import 'package:bilireader/core/network/api_result.dart';
+import 'package:bilireader/core/version/application/version_refresher.dart';
 import 'package:bilireader/core/version/data/in_memory_app_version_store.dart';
 import 'package:bilireader/core/version/domain/app_version.dart';
 import 'package:bilireader/core/version/domain/app_version_store.dart';
@@ -140,4 +141,58 @@ void main() {
     expect(shown, isNotNull); // 回寫失敗被吞掉，公告照常顯示。
     expect(shown!.latestVersionCode, 80);
   });
+
+  test('hook 層專屬——refresher 本身不可用（內部防呆外例外）→ 公告照常', () async {
+    // 決策（二擇一，取「補 hook 層專屬測試」）：保留 hook 的 try/catch——
+    // applyAnnouncementVersion 內部只防 store.apply 失敗，但
+    // ref.read(versionRefresherProvider) 與 riverpod 3.5.0  disposal 語意
+    //（ProviderDisposedException）落在其自保範圍外，hook 層
+    // try/catch 是公告顯示鏈最後一道防線，非純重複；本測試即專屬覆蓋。
+    final InMemoryAppVersionStore store = InMemoryAppVersionStore(
+      const AppVersion(code: 79, name: '1.9.6'),
+    );
+    SharedPreferences.setMockInitialValues(<String, Object>{});
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    final ProviderContainer container = ProviderContainer(
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(prefs),
+        systemRepositoryProvider.overrideWithValue(
+          _FakeSystemRepo(
+            const ApiSuccess<StartupAnnouncement?>(
+              StartupAnnouncement(
+                bid: 1,
+                title: '公告',
+                content: '內容',
+                latestVersionName: '1.9.7',
+                latestVersionCode: 80,
+              ),
+            ),
+          ),
+        ),
+        appVersionStoreProvider.overrideWithValue(store),
+        versionRefresherProvider.overrideWithValue(_HookThrowingRefresher()),
+      ],
+    );
+    final StartupAnnouncement? shown = await container
+        .read(systemStartupProvider.notifier)
+        .announcementIfNew()
+        .timeout(const Duration(seconds: 1));
+    expect(shown, isNotNull); // 例外由 hook 層 try/catch 吞下，流程不斷。
+    expect(store.current, const AppVersion(code: 79, name: '1.9.6')); // 未回寫。
+  });
+}
+
+/// applyAnnouncementVersion 直接丟例外的刷新器（模擬 provider 組裝／disposal
+/// 語意等 refresher **內部自保以外**的失敗（供 hook 層測試）。
+class _HookThrowingRefresher extends VersionRefresher {
+  _HookThrowingRefresher()
+    : super(source: FakeVersionSource(), store: InMemoryAppVersionStore());
+
+  @override
+  Future<void> applyAnnouncementVersion({
+    String? versionName,
+    int? versionCode,
+  }) {
+    throw StateError('refresher unavailable (provider disposed)');
+  }
 }

@@ -9,7 +9,8 @@ import '../domain/version_source.dart';
 
 /// 來源優先序第二：官方 APK 下載頁（`https://cdn.a.ln.yodu.app/tw/`）解析最新版
 /// 本名稱。只認檔名格式 `biliNovel-<名稱>-<build>.apk`（`<檔名>.apk.sha256` 變體
-/// 以同一格式命中）；頁内多個檔名取版本名稱最高者。
+/// 以同一格式命中；**`.apk` 後必須是結尾或 `.sha256`**，`.apk.bak`／`.apk.download`
+/// 等後綴變體不認，錨定）；頁内多個檔名取版本名稱最高者。
 ///
 /// CDN 為外部不可信資料：除檔名内的版本名稱外不採用任何內容，格式不符視為失敗。
 /// 限制：逾時 5s、回應只讀前 256KB、傳輸失敗最多重試 1 次（解析失敗不重試）。
@@ -25,8 +26,10 @@ class CdnVersionSource implements VersionSource {
   }
 
   /// 下載頁檔名格式：群組 1 = 版本名稱（點分數字）、群組 2 = build 號。
+  /// 結尾錨定：`.apk` 後只容結尾或 `.sha256`，不得再掛單字／點分
+  /// 後綴（`(?![\w.])` 排除 `x`、`.bak` 這類續字；引號、空白等分隔符正常結算）。
   static final RegExp _apkPattern = RegExp(
-    r'biliNovel-(\d+(?:\.\d+)+)-(\d+)\.apk',
+    r'biliNovel-(\d+(?:\.\d+)+)-(\d+)\.apk(?:\.sha256)?(?![\w.])',
   );
 
   final Dio _dio;

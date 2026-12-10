@@ -41,6 +41,18 @@ abstract final class ApiConstants {
   /// 501 觸發刷新的節流窗（搭配 VersionRefresher 單一飛躍：併發 501 只打一次 CDN）。
   static const Duration versionRefreshDebounce = Duration(seconds: 60);
 
+  /// 版本組合無效的業務碼：站方驗證「碼＋名稱**組合**登記表」，
+  /// 組合不在登記表回 HTTP 200＋業務 403「无效的版本信息」——實測
+  ///（79/1.74.1 與 39/1.9.6 兩組混搭皆 403）。比照 501 走刷新通道。
+  static const int codeVersionCombinationInvalid = 403;
+
+  /// 版本拒收 403 的 msg 特徵（站方實測值為簡體；繁體變體
+  /// 為防禦性納入）。**只認 code＋msg 兩特徵齊備**，其他 403／401／666 不動。
+  static const Set<String> versionRejectedMessages = <String>{
+    '无效的版本信息',
+    '無效的版本信息',
+  };
+
   // 通用 header 名稱。
   static const String headerVersionCode = 'App-Version-Code';
   static const String headerVersionName = 'App-Version-Name';

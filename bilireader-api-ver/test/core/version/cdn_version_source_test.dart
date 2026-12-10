@@ -68,6 +68,35 @@ void main() {
       );
     });
 
+    test('.apk 必須是檔名結尾（錨定）：後綴變體不認，.apk.sha256 保留', () {
+      expect(
+        CdnVersionSource.parseLatestVersionName('biliNovel-2.0.0-9.apk.bak'),
+        isNull,
+      );
+      expect(
+        CdnVersionSource.parseLatestVersionName('biliNovel-1.9.6-1.apk.download'),
+        isNull,
+      );
+      expect(
+        CdnVersionSource.parseLatestVersionName('biliNovel-1.9.6-1.apkx'),
+        isNull,
+      );
+      // 同頁混有 .bak 與合法檔：只認合法檔，不把 .bak 的高版本當最新。
+      expect(
+        CdnVersionSource.parseLatestVersionName(
+          'biliNovel-2.0.0-9.apk.bak biliNovel-1.9.6-1.apk',
+        ),
+        '1.9.6',
+      );
+      // .apk.sha256 是文件宣稱的刻意寬容，錨定後仍要命中。
+      expect(
+        CdnVersionSource.parseLatestVersionName(
+          'biliNovel-2.0.0-9.apk.sha256',
+        ),
+        '2.0.0',
+      );
+    });
+
     test('多檔名取版本名稱最高（1.10.0 > 1.9.6；1.9.6 依 build 號取高）', () {
       expect(
         CdnVersionSource.parseLatestVersionName(
@@ -143,9 +172,11 @@ void main() {
   });
 
   test('fetch：超大回應只讀前 256KB（上限後的内容不解析）', () async {
-    final int cap = ApiConstants.versionCdnMaxBytes;
-    final String head = 'biliNovel-1.9.6-1.apk';
-    final String tail = 'biliNovel-2.0.0-1.apk';
+    const int cap = ApiConstants.versionCdnMaxBytes;
+    // 檔名後留分隔符：錨定後 `.apk` 直接掛字元（無分隔）屬檔名變體、
+    // 不認，此處測的是「大小上限截斷」不是「檔名右界」，故補空白分隔。
+    const String head = 'biliNovel-1.9.6-1.apk ';
+    const String tail = 'biliNovel-2.0.0-1.apk';
     // 高版本檔名放在 256KB 上限之後 → 不應被讀到，解析結果仍是上限内的 1.9.6。
     final _FakeCdnAdapter adapter = _FakeCdnAdapter(
       pageText: '$head${'x' * (cap + 1024)}$tail',

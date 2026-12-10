@@ -107,6 +107,22 @@ class ThrowingRefreshAppVersionRefresher implements AppVersionRefresher {
   }
 }
 
+/// 現值取值（current getter）就丟例外的窄介面假件（
+/// 驗證攔截器現值取值段在 try 內、拋例外時以**原始回應／錯誤**收尾，
+/// 語意不偏離成 DioExceptionType.unknown、不靠 dio 版本 zone 兜底）。
+class ThrowingCurrentAppVersionRefresher implements AppVersionRefresher {
+  @override
+  AppVersion get current => throw StateError('current boom');
+
+  int refreshCalls = 0;
+
+  @override
+  Future<AppVersion?> refreshFromCdnOrFallback() async {
+    refreshCalls++;
+    return null;
+  }
+}
+
 /// 刷新永遠回 null 的窄介面假件（模擬節流窗內／CDN 已放棄），並累計呼叫
 /// 次數（驗證舊版頭重試路徑根本不走刷新）。
 class NullRefreshAppVersionRefresher implements AppVersionRefresher {

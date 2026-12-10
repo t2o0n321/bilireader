@@ -124,6 +124,10 @@ const ({int status, String body}) _http501 = (
   status: 501,
   body: '{"code":501,"message":"請更新"}',
 );
+const ({int status, String body}) _body403 = (
+  status: 200,
+  body: '{"code":403,"msg":"无效的版本信息"}',
+);
 
 void main() {
   test('HTTP 501 → 刷新＋重試一次：以新版 header 成功取回', () async {
@@ -425,5 +429,148 @@ void main() {
     final Response<dynamic> resp = await c.timeout(const Duration(seconds: 1));
     expect((resp.data as Map<String, dynamic>)['code'], 200);
     expect(cdn.calls, 1); // 本 session 只打過一次 CDN，之後 _cdnAbandoned。
+  });
+
+  // ── 業務 403 比照 501 通道／取值段兜底／重試例外補測 ──
+
+  group('業務 403「无效的版本信息」比照 501 刷新通道', () {
+    test('HTTP200＋code403＋特徵 msg → 刷新＋全鏈重試一次成功', () async {
+      final _ScriptedAdapter adapter = _ScriptedAdapter([_body403, _ok200]);
+      final cdn = FakeVersionSource(name: '1.9.6');
+      final ({Dio dio, VersionRefresher refresher, InMemoryAppVersionStore store})
+      chain = _bootChain(adapter, cdn);
+
+      final Response<dynamic> resp = await chain.dio.post<dynamic>('x/y');
+
+      expect((resp.data as Map<String, dynamic>)['code'], 200);
+      expect(adapter.requests.length, 2); // 原請求＋一次重試。
+      expect(adapter.requests[1].headers['App-Version-Code'], '79');
+      expect(adapter.requests[1].headers['App-Version-Name'], '1.9.6');
+      expect(cdn.calls, 1);
+    });
+
+    test('code403 但 msg 特徵不符 → 不接管：原回應放行、零刷新零重試', () async {
+      final _ScriptedAdapter adapter = _ScriptedAdapter([
+        (status: 200, body: '{"code":403,"msg":"無权限访问"}'),
+      ]);
+      final cdn = FakeVersionSource(name: '1.9.6');
+      final ({Dio dio, VersionRefresher refresher, InMemoryAppVersionStore store})
+      chain = _bootChain(adapter, cdn);
+
+      final Response<dynamic> resp = await chain.dio.post<dynamic>('x/y');
+
+      expect((resp.data as Map<String, dynamic>)['code'], 403);
+      expect(adapter.requests.length, 1);
+      expect(cdn.calls, 0);
+    });
+
+    test('重試後仍 403 → 只重試一次（共用 retriedKey 防迴圈）', () async {
+      final _ScriptedAdapter adapter = _ScriptedAdapter([_body403]);
+      final cdn = FakeVersionSource(name: '1.9.6');
+      final ({Dio dio, VersionRefresher refresher, InMemoryAppVersionStore store})
+      chain = _bootChain(adapter, cdn);
+
+      final Response<dynamic> resp = await chain.dio.post<dynamic>('x/y');
+
+      expect((resp.data as Map<String, dynamic>)['code'], 403);
+      expect(adapter.requests.length, 2); // 不再有第三次。
+      expect(cdn.calls, 1); // 共用節流＋單飛。
+    });
+
+    test('401／666 業務碼完全不動（msg 同形也不接管）', () async {
+      for (final int code in <int>[401, 666]) {
+        final _ScriptedAdapter adapter = _ScriptedAdapter([
+          (status: 200, body: '{"code":$code,"msg":"无效的版本信息"}'),
+        ]);
+        final cdn = FakeVersionSource(name: '1.9.6');
+        final ({Dio dio, VersionRefresher refresher, InMemoryAppVersionStore store})
+        chain = _bootChain(adapter, cdn);
+
+        final Response<dynamic> resp = await chain.dio.post<dynamic>('x/y');
+
+        expect((resp.data as Map<String, dynamic>)['code'], code, reason: '$code');
+        expect(adapter.requests.length, 1, reason: '$code');
+        expect(cdn.calls, 0, reason: '$code');
+      }
+    });
+  });
+
+  group('現值取值段拋例外 → 自身兜底、原始語意放行', () {
+    test('onError 路徑：current 拋 → 以原始 501 badResponse 收尾（非 unknown）', () async {
+      final _ScriptedAdapter adapter = _ScriptedAdapter([_http501]);
+      final Dio dio = Dio();
+      dio.httpClientAdapter = adapter;
+      dio.interceptors.add(VersionInterceptor(store: InMemoryAppVersionStore()));
+      dio.interceptors.add(
+        AdaptiveVersionInterceptor(
+          refresher: ThrowingCurrentAppVersionRefresher(),
+          retryFetch: (RequestOptions options) => dio.fetch<dynamic>(options),
+        ),
+      );
+
+      await expectLater(
+        dio.post<dynamic>('x/y').timeout(const Duration(seconds: 1)),
+        throwsA(
+          isA<DioException>()
+              .having(
+                (DioException e) => e.type,
+                'type',
+                DioExceptionType.badResponse, // 修正前＝unknown（dio zone 兜底改寫）。
+              )
+              .having(
+                (DioException e) => e.response?.statusCode,
+                'statusCode',
+                501,
+              ),
+        ),
+      );
+      expect(adapter.requests.length, 1); // 沒重試。
+    });
+
+    test('onResponse 路徑：current 拋 → 原 body-501 回應原樣放行（不轉例外）', () async {
+      final _ScriptedAdapter adapter = _ScriptedAdapter([_body501]);
+      final Dio dio = Dio();
+      dio.httpClientAdapter = adapter;
+      dio.interceptors.add(VersionInterceptor(store: InMemoryAppVersionStore()));
+      dio.interceptors.add(
+        AdaptiveVersionInterceptor(
+          refresher: ThrowingCurrentAppVersionRefresher(),
+          retryFetch: (RequestOptions options) => dio.fetch<dynamic>(options),
+        ),
+      );
+
+      // 修正前：例外逃出 unawaited → dio zone 代為 reject(unknown)，此 await 會拋。
+      final Response<dynamic> resp = await dio
+          .post<dynamic>('x/y')
+          .timeout(const Duration(seconds: 1));
+      expect((resp.data as Map<String, dynamic>)['code'], 501);
+      expect(adapter.requests.length, 1);
+    });
+  });
+
+  test('onResponse 路徑重試丟非 Dio 例外 → 原 body-501 回應放行，不懸掛', () async {
+    // 既有測試只蓋 onError 路徑（HTTP 501）；本筆補 onResponse 路徑
+    //（HTTP 200＋body code 501）的對應行為。
+    final _ScriptedAdapter adapter = _ScriptedAdapter([_body501]);
+    final InMemoryAppVersionStore store = InMemoryAppVersionStore();
+    final Dio dio = Dio();
+    dio.httpClientAdapter = adapter;
+    dio.interceptors.add(VersionInterceptor(store: store));
+    dio.interceptors.add(
+      AdaptiveVersionInterceptor(
+        refresher: VersionRefresher(
+          source: FakeVersionSource(name: '1.9.6'),
+          store: store,
+        ),
+        retryFetch: (RequestOptions options) => throw StateError('fetch boom'),
+      ),
+    );
+
+    final Response<dynamic> resp = await dio
+        .post<dynamic>('x/y')
+        .timeout(const Duration(seconds: 1));
+    expect((resp.data as Map<String, dynamic>)['code'], 501); // 原回應放行。
+    expect(adapter.requests.length, 1); // 重試沒送出去。
+    expect(store.current, const AppVersion(code: 79, name: '1.9.6')); // 刷新已生效。
   });
 }

@@ -43,7 +43,7 @@ _AppStartupAnnouncementDto _$AppStartupAnnouncementDtoFromJson(
   dismissKey: json['dismissKey'] as String?,
   description: json['description'] as String?,
   latestVersionName: json['latestVersionName'] as String?,
-  latestVersionCode: (json['latestVersionCode'] as num?)?.toInt(),
+  latestVersionCode: lenientVersionCode(json['latestVersionCode']),
   latestUpdateContent: json['latestUpdateContent'] as String?,
 );
 

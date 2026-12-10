@@ -565,7 +565,7 @@ as bool,
 /// @nodoc
 mixin _$AppStartupAnnouncementDto {
 
- int? get bid; String? get title; String? get content; String? get actionText; String? get actionUrl; String? get dismissKey; String? get description; String? get latestVersionName; int? get latestVersionCode; String? get latestUpdateContent;
+ int? get bid; String? get title; String? get content; String? get actionText; String? get actionUrl; String? get dismissKey; String? get description; String? get latestVersionName;@JsonKey(fromJson: lenientVersionCode) int? get latestVersionCode; String? get latestUpdateContent;
 /// Create a copy of AppStartupAnnouncementDto
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -603,7 +603,7 @@ abstract mixin class $AppStartupAnnouncementDtoCopyWith<$Res>  {
   factory $AppStartupAnnouncementDtoCopyWith(AppStartupAnnouncementDto value, $Res Function(AppStartupAnnouncementDto) _then) = _$AppStartupAnnouncementDtoCopyWithImpl;
 @useResult
 $Res call({
- int? bid, String? title, String? content, String? actionText, String? actionUrl, String? dismissKey, String? description, String? latestVersionName, int? latestVersionCode, String? latestUpdateContent
+ int? bid, String? title, String? content, String? actionText, String? actionUrl, String? dismissKey, String? description, String? latestVersionName,@JsonKey(fromJson: lenientVersionCode) int? latestVersionCode, String? latestUpdateContent
 });
 
 
@@ -717,7 +717,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int? bid,  String? title,  String? content,  String? actionText,  String? actionUrl,  String? dismissKey,  String? description,  String? latestVersionName,  int? latestVersionCode,  String? latestUpdateContent)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int? bid,  String? title,  String? content,  String? actionText,  String? actionUrl,  String? dismissKey,  String? description,  String? latestVersionName, @JsonKey(fromJson: lenientVersionCode)  int? latestVersionCode,  String? latestUpdateContent)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AppStartupAnnouncementDto() when $default != null:
 return $default(_that.bid,_that.title,_that.content,_that.actionText,_that.actionUrl,_that.dismissKey,_that.description,_that.latestVersionName,_that.latestVersionCode,_that.latestUpdateContent);case _:
@@ -738,7 +738,7 @@ return $default(_that.bid,_that.title,_that.content,_that.actionText,_that.actio
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int? bid,  String? title,  String? content,  String? actionText,  String? actionUrl,  String? dismissKey,  String? description,  String? latestVersionName,  int? latestVersionCode,  String? latestUpdateContent)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int? bid,  String? title,  String? content,  String? actionText,  String? actionUrl,  String? dismissKey,  String? description,  String? latestVersionName, @JsonKey(fromJson: lenientVersionCode)  int? latestVersionCode,  String? latestUpdateContent)  $default,) {final _that = this;
 switch (_that) {
 case _AppStartupAnnouncementDto():
 return $default(_that.bid,_that.title,_that.content,_that.actionText,_that.actionUrl,_that.dismissKey,_that.description,_that.latestVersionName,_that.latestVersionCode,_that.latestUpdateContent);case _:
@@ -758,7 +758,7 @@ return $default(_that.bid,_that.title,_that.content,_that.actionText,_that.actio
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int? bid,  String? title,  String? content,  String? actionText,  String? actionUrl,  String? dismissKey,  String? description,  String? latestVersionName,  int? latestVersionCode,  String? latestUpdateContent)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int? bid,  String? title,  String? content,  String? actionText,  String? actionUrl,  String? dismissKey,  String? description,  String? latestVersionName, @JsonKey(fromJson: lenientVersionCode)  int? latestVersionCode,  String? latestUpdateContent)?  $default,) {final _that = this;
 switch (_that) {
 case _AppStartupAnnouncementDto() when $default != null:
 return $default(_that.bid,_that.title,_that.content,_that.actionText,_that.actionUrl,_that.dismissKey,_that.description,_that.latestVersionName,_that.latestVersionCode,_that.latestUpdateContent);case _:
@@ -773,7 +773,7 @@ return $default(_that.bid,_that.title,_that.content,_that.actionText,_that.actio
 @JsonSerializable()
 
 class _AppStartupAnnouncementDto implements AppStartupAnnouncementDto {
-  const _AppStartupAnnouncementDto({this.bid, this.title, this.content, this.actionText, this.actionUrl, this.dismissKey, this.description, this.latestVersionName, this.latestVersionCode, this.latestUpdateContent});
+  const _AppStartupAnnouncementDto({this.bid, this.title, this.content, this.actionText, this.actionUrl, this.dismissKey, this.description, this.latestVersionName, @JsonKey(fromJson: lenientVersionCode) this.latestVersionCode, this.latestUpdateContent});
   factory _AppStartupAnnouncementDto.fromJson(Map<String, dynamic> json) => _$AppStartupAnnouncementDtoFromJson(json);
 
 @override final  int? bid;
@@ -784,7 +784,7 @@ class _AppStartupAnnouncementDto implements AppStartupAnnouncementDto {
 @override final  String? dismissKey;
 @override final  String? description;
 @override final  String? latestVersionName;
-@override final  int? latestVersionCode;
+@override@JsonKey(fromJson: lenientVersionCode) final  int? latestVersionCode;
 @override final  String? latestUpdateContent;
 
 /// Create a copy of AppStartupAnnouncementDto
@@ -822,7 +822,7 @@ abstract mixin class _$AppStartupAnnouncementDtoCopyWith<$Res> implements $AppSt
   factory _$AppStartupAnnouncementDtoCopyWith(_AppStartupAnnouncementDto value, $Res Function(_AppStartupAnnouncementDto) _then) = __$AppStartupAnnouncementDtoCopyWithImpl;
 @override @useResult
 $Res call({
- int? bid, String? title, String? content, String? actionText, String? actionUrl, String? dismissKey, String? description, String? latestVersionName, int? latestVersionCode, String? latestUpdateContent
+ int? bid, String? title, String? content, String? actionText, String? actionUrl, String? dismissKey, String? description, String? latestVersionName,@JsonKey(fromJson: lenientVersionCode) int? latestVersionCode, String? latestUpdateContent
 });
 
 
