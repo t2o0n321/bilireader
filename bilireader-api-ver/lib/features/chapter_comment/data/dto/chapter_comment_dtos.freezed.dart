@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'chapter_comment_dtos.dart';
@@ -9,6 +9,7 @@ part of 'chapter_comment_dtos.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $ChapterCommentItemDtoCopyWith<ChapterCommentItemDto> get copyWith => _$ChapterC
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ChapterCommentItemDto&&(identical(other.id, id) || other.id == id)&&(identical(other.catid, catid) || other.catid == catid)&&(identical(other.cmtid, cmtid) || other.cmtid == cmtid)&&(identical(other.userid, userid) || other.userid == userid)&&(identical(other.cmtname, cmtname) || other.cmtname == cmtname)&&(identical(other.cmtcontent, cmtcontent) || other.cmtcontent == cmtcontent)&&(identical(other.addtime, addtime) || other.addtime == addtime)&&(identical(other.likeNum, likeNum) || other.likeNum == likeNum)&&(identical(other.badNum, badNum) || other.badNum == badNum)&&(identical(other.myReaction, myReaction) || other.myReaction == myReaction)&&(identical(other.ischeck, ischeck) || other.ischeck == ischeck)&&(identical(other.ishot, ishot) || other.ishot == ishot)&&(identical(other.ispoiler, ispoiler) || other.ispoiler == ispoiler)&&(identical(other.parentid, parentid) || other.parentid == parentid)&&(identical(other.avatar, avatar) || other.avatar == avatar)&&(identical(other.avatarUrl, avatarUrl) || other.avatarUrl == avatarUrl)&&(identical(other.cmtLevel, cmtLevel) || other.cmtLevel == cmtLevel));
+  final _this = this as ChapterCommentItemDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ChapterCommentItemDto&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.catid, _this.catid) || other.catid == _this.catid)&&(identical(other.cmtid, _this.cmtid) || other.cmtid == _this.cmtid)&&(identical(other.userid, _this.userid) || other.userid == _this.userid)&&(identical(other.cmtname, _this.cmtname) || other.cmtname == _this.cmtname)&&(identical(other.cmtcontent, _this.cmtcontent) || other.cmtcontent == _this.cmtcontent)&&(identical(other.addtime, _this.addtime) || other.addtime == _this.addtime)&&(identical(other.likeNum, _this.likeNum) || other.likeNum == _this.likeNum)&&(identical(other.badNum, _this.badNum) || other.badNum == _this.badNum)&&(identical(other.myReaction, _this.myReaction) || other.myReaction == _this.myReaction)&&(identical(other.ischeck, _this.ischeck) || other.ischeck == _this.ischeck)&&(identical(other.ishot, _this.ishot) || other.ishot == _this.ishot)&&(identical(other.ispoiler, _this.ispoiler) || other.ispoiler == _this.ispoiler)&&(identical(other.parentid, _this.parentid) || other.parentid == _this.parentid)&&(identical(other.avatar, _this.avatar) || other.avatar == _this.avatar)&&(identical(other.avatarUrl, _this.avatarUrl) || other.avatarUrl == _this.avatarUrl)&&(identical(other.cmtLevel, _this.cmtLevel) || other.cmtLevel == _this.cmtLevel));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,catid,cmtid,userid,cmtname,cmtcontent,addtime,likeNum,badNum,myReaction,ischeck,ishot,ispoiler,parentid,avatar,avatarUrl,cmtLevel);
+int get hashCode {
+  final _this = this as ChapterCommentItemDto;
+  return Object.hash(runtimeType,_this.id,_this.catid,_this.cmtid,_this.userid,_this.cmtname,_this.cmtcontent,_this.addtime,_this.likeNum,_this.badNum,_this.myReaction,_this.ischeck,_this.ishot,_this.ispoiler,_this.parentid,_this.avatar,_this.avatarUrl,_this.cmtLevel);
+}
 
 @override
 String toString() {
-  return 'ChapterCommentItemDto(id: $id, catid: $catid, cmtid: $cmtid, userid: $userid, cmtname: $cmtname, cmtcontent: $cmtcontent, addtime: $addtime, likeNum: $likeNum, badNum: $badNum, myReaction: $myReaction, ischeck: $ischeck, ishot: $ishot, ispoiler: $ispoiler, parentid: $parentid, avatar: $avatar, avatarUrl: $avatarUrl, cmtLevel: $cmtLevel)';
+  final _this = this as ChapterCommentItemDto;
+  return 'ChapterCommentItemDto(id: ${_this.id}, catid: ${_this.catid}, cmtid: ${_this.cmtid}, userid: ${_this.userid}, cmtname: ${_this.cmtname}, cmtcontent: ${_this.cmtcontent}, addtime: ${_this.addtime}, likeNum: ${_this.likeNum}, badNum: ${_this.badNum}, myReaction: ${_this.myReaction}, ischeck: ${_this.ischeck}, ishot: ${_this.ishot}, ispoiler: ${_this.ispoiler}, parentid: ${_this.parentid}, avatar: ${_this.avatar}, avatarUrl: ${_this.avatarUrl}, cmtLevel: ${_this.cmtLevel})';
 }
 
 
@@ -66,7 +72,7 @@ class _$ChapterCommentItemDtoCopyWithImpl<$Res>
 /// Create a copy of ChapterCommentItemDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? catid = null,Object? cmtid = null,Object? userid = null,Object? cmtname = freezed,Object? cmtcontent = freezed,Object? addtime = freezed,Object? likeNum = null,Object? badNum = null,Object? myReaction = null,Object? ischeck = null,Object? ishot = null,Object? ispoiler = null,Object? parentid = null,Object? avatar = freezed,Object? avatarUrl = freezed,Object? cmtLevel = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(ChapterCommentItemDto(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,catid: null == catid ? _self.catid : catid // ignore: cast_nullable_to_non_nullable
 as int,cmtid: null == cmtid ? _self.cmtid : cmtid // ignore: cast_nullable_to_non_nullable
@@ -259,16 +265,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ChapterCommentItemDto&&(identical(other.id, id) || other.id == id)&&(identical(other.catid, catid) || other.catid == catid)&&(identical(other.cmtid, cmtid) || other.cmtid == cmtid)&&(identical(other.userid, userid) || other.userid == userid)&&(identical(other.cmtname, cmtname) || other.cmtname == cmtname)&&(identical(other.cmtcontent, cmtcontent) || other.cmtcontent == cmtcontent)&&(identical(other.addtime, addtime) || other.addtime == addtime)&&(identical(other.likeNum, likeNum) || other.likeNum == likeNum)&&(identical(other.badNum, badNum) || other.badNum == badNum)&&(identical(other.myReaction, myReaction) || other.myReaction == myReaction)&&(identical(other.ischeck, ischeck) || other.ischeck == ischeck)&&(identical(other.ishot, ishot) || other.ishot == ishot)&&(identical(other.ispoiler, ispoiler) || other.ispoiler == ispoiler)&&(identical(other.parentid, parentid) || other.parentid == parentid)&&(identical(other.avatar, avatar) || other.avatar == avatar)&&(identical(other.avatarUrl, avatarUrl) || other.avatarUrl == avatarUrl)&&(identical(other.cmtLevel, cmtLevel) || other.cmtLevel == cmtLevel));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ChapterCommentItemDto&&(identical(other.id, id) || other.id == id)&&(identical(other.catid, catid) || other.catid == catid)&&(identical(other.cmtid, cmtid) || other.cmtid == cmtid)&&(identical(other.userid, userid) || other.userid == userid)&&(identical(other.cmtname, cmtname) || other.cmtname == cmtname)&&(identical(other.cmtcontent, cmtcontent) || other.cmtcontent == cmtcontent)&&(identical(other.addtime, addtime) || other.addtime == addtime)&&(identical(other.likeNum, likeNum) || other.likeNum == likeNum)&&(identical(other.badNum, badNum) || other.badNum == badNum)&&(identical(other.myReaction, myReaction) || other.myReaction == myReaction)&&(identical(other.ischeck, ischeck) || other.ischeck == ischeck)&&(identical(other.ishot, ishot) || other.ishot == ishot)&&(identical(other.ispoiler, ispoiler) || other.ispoiler == ispoiler)&&(identical(other.parentid, parentid) || other.parentid == parentid)&&(identical(other.avatar, avatar) || other.avatar == avatar)&&(identical(other.avatarUrl, avatarUrl) || other.avatarUrl == avatarUrl)&&(identical(other.cmtLevel, cmtLevel) || other.cmtLevel == cmtLevel));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,catid,cmtid,userid,cmtname,cmtcontent,addtime,likeNum,badNum,myReaction,ischeck,ishot,ispoiler,parentid,avatar,avatarUrl,cmtLevel);
+int get hashCode {
+    return Object.hash(runtimeType,id,catid,cmtid,userid,cmtname,cmtcontent,addtime,likeNum,badNum,myReaction,ischeck,ishot,ispoiler,parentid,avatar,avatarUrl,cmtLevel);
+}
 
 @override
 String toString() {
-  return 'ChapterCommentItemDto(id: $id, catid: $catid, cmtid: $cmtid, userid: $userid, cmtname: $cmtname, cmtcontent: $cmtcontent, addtime: $addtime, likeNum: $likeNum, badNum: $badNum, myReaction: $myReaction, ischeck: $ischeck, ishot: $ishot, ispoiler: $ispoiler, parentid: $parentid, avatar: $avatar, avatarUrl: $avatarUrl, cmtLevel: $cmtLevel)';
+    return 'ChapterCommentItemDto(id: $id, catid: $catid, cmtid: $cmtid, userid: $userid, cmtname: $cmtname, cmtcontent: $cmtcontent, addtime: $addtime, likeNum: $likeNum, badNum: $badNum, myReaction: $myReaction, ischeck: $ischeck, ishot: $ishot, ispoiler: $ispoiler, parentid: $parentid, avatar: $avatar, avatarUrl: $avatarUrl, cmtLevel: $cmtLevel)';
 }
 
 
@@ -339,16 +347,21 @@ $ChapterCommentListDataDtoCopyWith<ChapterCommentListDataDto> get copyWith => _$
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ChapterCommentListDataDto&&const DeepCollectionEquality().equals(other.list, list)&&(identical(other.pageNum, pageNum) || other.pageNum == pageNum)&&(identical(other.pageSize, pageSize) || other.pageSize == pageSize)&&(identical(other.pages, pages) || other.pages == pages)&&(identical(other.total, total) || other.total == total));
+  final _this = this as ChapterCommentListDataDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ChapterCommentListDataDto&&const DeepCollectionEquality().equals(other.list, _this.list)&&(identical(other.pageNum, _this.pageNum) || other.pageNum == _this.pageNum)&&(identical(other.pageSize, _this.pageSize) || other.pageSize == _this.pageSize)&&(identical(other.pages, _this.pages) || other.pages == _this.pages)&&(identical(other.total, _this.total) || other.total == _this.total));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(list),pageNum,pageSize,pages,total);
+int get hashCode {
+  final _this = this as ChapterCommentListDataDto;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.list),_this.pageNum,_this.pageSize,_this.pages,_this.total);
+}
 
 @override
 String toString() {
-  return 'ChapterCommentListDataDto(list: $list, pageNum: $pageNum, pageSize: $pageSize, pages: $pages, total: $total)';
+  final _this = this as ChapterCommentListDataDto;
+  return 'ChapterCommentListDataDto(list: ${_this.list}, pageNum: ${_this.pageNum}, pageSize: ${_this.pageSize}, pages: ${_this.pages}, total: ${_this.total})';
 }
 
 
@@ -377,7 +390,7 @@ class _$ChapterCommentListDataDtoCopyWithImpl<$Res>
 /// Create a copy of ChapterCommentListDataDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? list = null,Object? pageNum = null,Object? pageSize = null,Object? pages = null,Object? total = null,}) {
-  return _then(_self.copyWith(
+  return _then(ChapterCommentListDataDto(
 list: null == list ? _self.list : list // ignore: cast_nullable_to_non_nullable
 as List<ChapterCommentItemDto>,pageNum: null == pageNum ? _self.pageNum : pageNum // ignore: cast_nullable_to_non_nullable
 as int,pageSize: null == pageSize ? _self.pageSize : pageSize // ignore: cast_nullable_to_non_nullable
@@ -524,7 +537,7 @@ return $default(_that.list,_that.pageNum,_that.pageSize,_that.pages,_that.total)
 @JsonSerializable()
 
 class _ChapterCommentListDataDto implements ChapterCommentListDataDto {
-  const _ChapterCommentListDataDto({final  List<ChapterCommentItemDto> list = const <ChapterCommentItemDto>[], this.pageNum = 1, this.pageSize = 20, this.pages = 1, this.total = 0}): _list = list;
+  const _ChapterCommentListDataDto({ List<ChapterCommentItemDto> list = const <ChapterCommentItemDto>[], this.pageNum = 1, this.pageSize = 20, this.pages = 1, this.total = 0}): _list = list;
   factory _ChapterCommentListDataDto.fromJson(Map<String, dynamic> json) => _$ChapterCommentListDataDtoFromJson(json);
 
  final  List<ChapterCommentItemDto> _list;
@@ -552,16 +565,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ChapterCommentListDataDto&&const DeepCollectionEquality().equals(other._list, _list)&&(identical(other.pageNum, pageNum) || other.pageNum == pageNum)&&(identical(other.pageSize, pageSize) || other.pageSize == pageSize)&&(identical(other.pages, pages) || other.pages == pages)&&(identical(other.total, total) || other.total == total));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ChapterCommentListDataDto&&const DeepCollectionEquality().equals(other.list, _list)&&(identical(other.pageNum, pageNum) || other.pageNum == pageNum)&&(identical(other.pageSize, pageSize) || other.pageSize == pageSize)&&(identical(other.pages, pages) || other.pages == pages)&&(identical(other.total, total) || other.total == total));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_list),pageNum,pageSize,pages,total);
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_list),pageNum,pageSize,pages,total);
+}
 
 @override
 String toString() {
-  return 'ChapterCommentListDataDto(list: $list, pageNum: $pageNum, pageSize: $pageSize, pages: $pages, total: $total)';
+    return 'ChapterCommentListDataDto(list: $list, pageNum: $pageNum, pageSize: $pageSize, pages: $pages, total: $total)';
 }
 
 
@@ -620,16 +635,21 @@ $ChapterCommentReactionDtoCopyWith<ChapterCommentReactionDto> get copyWith => _$
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ChapterCommentReactionDto&&(identical(other.likeNum, likeNum) || other.likeNum == likeNum)&&(identical(other.badNum, badNum) || other.badNum == badNum)&&(identical(other.myReaction, myReaction) || other.myReaction == myReaction));
+  final _this = this as ChapterCommentReactionDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ChapterCommentReactionDto&&(identical(other.likeNum, _this.likeNum) || other.likeNum == _this.likeNum)&&(identical(other.badNum, _this.badNum) || other.badNum == _this.badNum)&&(identical(other.myReaction, _this.myReaction) || other.myReaction == _this.myReaction));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,likeNum,badNum,myReaction);
+int get hashCode {
+  final _this = this as ChapterCommentReactionDto;
+  return Object.hash(runtimeType,_this.likeNum,_this.badNum,_this.myReaction);
+}
 
 @override
 String toString() {
-  return 'ChapterCommentReactionDto(likeNum: $likeNum, badNum: $badNum, myReaction: $myReaction)';
+  final _this = this as ChapterCommentReactionDto;
+  return 'ChapterCommentReactionDto(likeNum: ${_this.likeNum}, badNum: ${_this.badNum}, myReaction: ${_this.myReaction})';
 }
 
 
@@ -658,7 +678,7 @@ class _$ChapterCommentReactionDtoCopyWithImpl<$Res>
 /// Create a copy of ChapterCommentReactionDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? likeNum = null,Object? badNum = null,Object? myReaction = null,}) {
-  return _then(_self.copyWith(
+  return _then(ChapterCommentReactionDto(
 likeNum: null == likeNum ? _self.likeNum : likeNum // ignore: cast_nullable_to_non_nullable
 as int,badNum: null == badNum ? _self.badNum : badNum // ignore: cast_nullable_to_non_nullable
 as int,myReaction: null == myReaction ? _self.myReaction : myReaction // ignore: cast_nullable_to_non_nullable
@@ -823,16 +843,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ChapterCommentReactionDto&&(identical(other.likeNum, likeNum) || other.likeNum == likeNum)&&(identical(other.badNum, badNum) || other.badNum == badNum)&&(identical(other.myReaction, myReaction) || other.myReaction == myReaction));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ChapterCommentReactionDto&&(identical(other.likeNum, likeNum) || other.likeNum == likeNum)&&(identical(other.badNum, badNum) || other.badNum == badNum)&&(identical(other.myReaction, myReaction) || other.myReaction == myReaction));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,likeNum,badNum,myReaction);
+int get hashCode {
+    return Object.hash(runtimeType,likeNum,badNum,myReaction);
+}
 
 @override
 String toString() {
-  return 'ChapterCommentReactionDto(likeNum: $likeNum, badNum: $badNum, myReaction: $myReaction)';
+    return 'ChapterCommentReactionDto(likeNum: $likeNum, badNum: $badNum, myReaction: $myReaction)';
 }
 
 

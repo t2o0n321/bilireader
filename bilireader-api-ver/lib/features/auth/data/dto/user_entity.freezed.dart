@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'user_entity.dart';
@@ -9,6 +9,7 @@ part of 'user_entity.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $UserEntityCopyWith<UserEntity> get copyWith => _$UserEntityCopyWithImpl<UserEnt
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserEntity&&(identical(other.uid, uid) || other.uid == uid)&&(identical(other.uname, uname) || other.uname == uname)&&(identical(other.name, name) || other.name == name)&&(identical(other.avatar, avatar) || other.avatar == avatar)&&(identical(other.avatarUrl, avatarUrl) || other.avatarUrl == avatarUrl)&&(identical(other.groupid, groupid) || other.groupid == groupid)&&(identical(other.sex, sex) || other.sex == sex)&&(identical(other.level, level) || other.level == level)&&(identical(other.votes, votes) || other.votes == votes)&&(identical(other.isvip, isvip) || other.isvip == isvip)&&(identical(other.viplevel, viplevel) || other.viplevel == viplevel)&&(identical(other.experience, experience) || other.experience == experience)&&(identical(other.score, score) || other.score == score)&&(identical(other.egold, egold) || other.egold == egold)&&(identical(other.esilver, esilver) || other.esilver == esilver)&&(identical(other.credit, credit) || other.credit == credit)&&(identical(other.sign, sign) || other.sign == sign)&&(identical(other.intro, intro) || other.intro == intro)&&(identical(other.email, email) || other.email == email)&&(identical(other.regdate, regdate) || other.regdate == regdate)&&(identical(other.lastlogin, lastlogin) || other.lastlogin == lastlogin));
+  final _this = this as UserEntity;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserEntity&&(identical(other.uid, _this.uid) || other.uid == _this.uid)&&(identical(other.uname, _this.uname) || other.uname == _this.uname)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.avatar, _this.avatar) || other.avatar == _this.avatar)&&(identical(other.avatarUrl, _this.avatarUrl) || other.avatarUrl == _this.avatarUrl)&&(identical(other.groupid, _this.groupid) || other.groupid == _this.groupid)&&(identical(other.sex, _this.sex) || other.sex == _this.sex)&&(identical(other.level, _this.level) || other.level == _this.level)&&(identical(other.votes, _this.votes) || other.votes == _this.votes)&&(identical(other.isvip, _this.isvip) || other.isvip == _this.isvip)&&(identical(other.viplevel, _this.viplevel) || other.viplevel == _this.viplevel)&&(identical(other.experience, _this.experience) || other.experience == _this.experience)&&(identical(other.score, _this.score) || other.score == _this.score)&&(identical(other.egold, _this.egold) || other.egold == _this.egold)&&(identical(other.esilver, _this.esilver) || other.esilver == _this.esilver)&&(identical(other.credit, _this.credit) || other.credit == _this.credit)&&(identical(other.sign, _this.sign) || other.sign == _this.sign)&&(identical(other.intro, _this.intro) || other.intro == _this.intro)&&(identical(other.email, _this.email) || other.email == _this.email)&&(identical(other.regdate, _this.regdate) || other.regdate == _this.regdate)&&(identical(other.lastlogin, _this.lastlogin) || other.lastlogin == _this.lastlogin));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hashAll([runtimeType,uid,uname,name,avatar,avatarUrl,groupid,sex,level,votes,isvip,viplevel,experience,score,egold,esilver,credit,sign,intro,email,regdate,lastlogin]);
+int get hashCode {
+  final _this = this as UserEntity;
+  return Object.hashAll([runtimeType,_this.uid,_this.uname,_this.name,_this.avatar,_this.avatarUrl,_this.groupid,_this.sex,_this.level,_this.votes,_this.isvip,_this.viplevel,_this.experience,_this.score,_this.egold,_this.esilver,_this.credit,_this.sign,_this.intro,_this.email,_this.regdate,_this.lastlogin]);
+}
 
 @override
 String toString() {
-  return 'UserEntity(uid: $uid, uname: $uname, name: $name, avatar: $avatar, avatarUrl: $avatarUrl, groupid: $groupid, sex: $sex, level: $level, votes: $votes, isvip: $isvip, viplevel: $viplevel, experience: $experience, score: $score, egold: $egold, esilver: $esilver, credit: $credit, sign: $sign, intro: $intro, email: $email, regdate: $regdate, lastlogin: $lastlogin)';
+  final _this = this as UserEntity;
+  return 'UserEntity(uid: ${_this.uid}, uname: ${_this.uname}, name: ${_this.name}, avatar: ${_this.avatar}, avatarUrl: ${_this.avatarUrl}, groupid: ${_this.groupid}, sex: ${_this.sex}, level: ${_this.level}, votes: ${_this.votes}, isvip: ${_this.isvip}, viplevel: ${_this.viplevel}, experience: ${_this.experience}, score: ${_this.score}, egold: ${_this.egold}, esilver: ${_this.esilver}, credit: ${_this.credit}, sign: ${_this.sign}, intro: ${_this.intro}, email: ${_this.email}, regdate: ${_this.regdate}, lastlogin: ${_this.lastlogin})';
 }
 
 
@@ -66,7 +72,7 @@ class _$UserEntityCopyWithImpl<$Res>
 /// Create a copy of UserEntity
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? uid = freezed,Object? uname = freezed,Object? name = freezed,Object? avatar = freezed,Object? avatarUrl = freezed,Object? groupid = freezed,Object? sex = freezed,Object? level = freezed,Object? votes = freezed,Object? isvip = freezed,Object? viplevel = freezed,Object? experience = freezed,Object? score = freezed,Object? egold = freezed,Object? esilver = freezed,Object? credit = freezed,Object? sign = freezed,Object? intro = freezed,Object? email = freezed,Object? regdate = freezed,Object? lastlogin = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(UserEntity(
 uid: freezed == uid ? _self.uid : uid // ignore: cast_nullable_to_non_nullable
 as int?,uname: freezed == uname ? _self.uname : uname // ignore: cast_nullable_to_non_nullable
 as String?,name: freezed == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
@@ -267,16 +273,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserEntity&&(identical(other.uid, uid) || other.uid == uid)&&(identical(other.uname, uname) || other.uname == uname)&&(identical(other.name, name) || other.name == name)&&(identical(other.avatar, avatar) || other.avatar == avatar)&&(identical(other.avatarUrl, avatarUrl) || other.avatarUrl == avatarUrl)&&(identical(other.groupid, groupid) || other.groupid == groupid)&&(identical(other.sex, sex) || other.sex == sex)&&(identical(other.level, level) || other.level == level)&&(identical(other.votes, votes) || other.votes == votes)&&(identical(other.isvip, isvip) || other.isvip == isvip)&&(identical(other.viplevel, viplevel) || other.viplevel == viplevel)&&(identical(other.experience, experience) || other.experience == experience)&&(identical(other.score, score) || other.score == score)&&(identical(other.egold, egold) || other.egold == egold)&&(identical(other.esilver, esilver) || other.esilver == esilver)&&(identical(other.credit, credit) || other.credit == credit)&&(identical(other.sign, sign) || other.sign == sign)&&(identical(other.intro, intro) || other.intro == intro)&&(identical(other.email, email) || other.email == email)&&(identical(other.regdate, regdate) || other.regdate == regdate)&&(identical(other.lastlogin, lastlogin) || other.lastlogin == lastlogin));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserEntity&&(identical(other.uid, uid) || other.uid == uid)&&(identical(other.uname, uname) || other.uname == uname)&&(identical(other.name, name) || other.name == name)&&(identical(other.avatar, avatar) || other.avatar == avatar)&&(identical(other.avatarUrl, avatarUrl) || other.avatarUrl == avatarUrl)&&(identical(other.groupid, groupid) || other.groupid == groupid)&&(identical(other.sex, sex) || other.sex == sex)&&(identical(other.level, level) || other.level == level)&&(identical(other.votes, votes) || other.votes == votes)&&(identical(other.isvip, isvip) || other.isvip == isvip)&&(identical(other.viplevel, viplevel) || other.viplevel == viplevel)&&(identical(other.experience, experience) || other.experience == experience)&&(identical(other.score, score) || other.score == score)&&(identical(other.egold, egold) || other.egold == egold)&&(identical(other.esilver, esilver) || other.esilver == esilver)&&(identical(other.credit, credit) || other.credit == credit)&&(identical(other.sign, sign) || other.sign == sign)&&(identical(other.intro, intro) || other.intro == intro)&&(identical(other.email, email) || other.email == email)&&(identical(other.regdate, regdate) || other.regdate == regdate)&&(identical(other.lastlogin, lastlogin) || other.lastlogin == lastlogin));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hashAll([runtimeType,uid,uname,name,avatar,avatarUrl,groupid,sex,level,votes,isvip,viplevel,experience,score,egold,esilver,credit,sign,intro,email,regdate,lastlogin]);
+int get hashCode {
+    return Object.hashAll([runtimeType,uid,uname,name,avatar,avatarUrl,groupid,sex,level,votes,isvip,viplevel,experience,score,egold,esilver,credit,sign,intro,email,regdate,lastlogin]);
+}
 
 @override
 String toString() {
-  return 'UserEntity(uid: $uid, uname: $uname, name: $name, avatar: $avatar, avatarUrl: $avatarUrl, groupid: $groupid, sex: $sex, level: $level, votes: $votes, isvip: $isvip, viplevel: $viplevel, experience: $experience, score: $score, egold: $egold, esilver: $esilver, credit: $credit, sign: $sign, intro: $intro, email: $email, regdate: $regdate, lastlogin: $lastlogin)';
+    return 'UserEntity(uid: $uid, uname: $uname, name: $name, avatar: $avatar, avatarUrl: $avatarUrl, groupid: $groupid, sex: $sex, level: $level, votes: $votes, isvip: $isvip, viplevel: $viplevel, experience: $experience, score: $score, egold: $egold, esilver: $esilver, credit: $credit, sign: $sign, intro: $intro, email: $email, regdate: $regdate, lastlogin: $lastlogin)';
 }
 
 

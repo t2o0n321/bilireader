@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'login_challenge_response.dart';
@@ -9,6 +9,7 @@ part of 'login_challenge_response.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $LoginChallengeResponseCopyWith<LoginChallengeResponse> get copyWith => _$LoginC
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is LoginChallengeResponse&&(identical(other.challenge, challenge) || other.challenge == challenge)&&(identical(other.challengeId, challengeId) || other.challengeId == challengeId)&&(identical(other.expiresIn, expiresIn) || other.expiresIn == expiresIn)&&(identical(other.timestamp, timestamp) || other.timestamp == timestamp));
+  final _this = this as LoginChallengeResponse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LoginChallengeResponse&&(identical(other.challenge, _this.challenge) || other.challenge == _this.challenge)&&(identical(other.challengeId, _this.challengeId) || other.challengeId == _this.challengeId)&&(identical(other.expiresIn, _this.expiresIn) || other.expiresIn == _this.expiresIn)&&(identical(other.timestamp, _this.timestamp) || other.timestamp == _this.timestamp));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,challenge,challengeId,expiresIn,timestamp);
+int get hashCode {
+  final _this = this as LoginChallengeResponse;
+  return Object.hash(runtimeType,_this.challenge,_this.challengeId,_this.expiresIn,_this.timestamp);
+}
 
 @override
 String toString() {
-  return 'LoginChallengeResponse(challenge: $challenge, challengeId: $challengeId, expiresIn: $expiresIn, timestamp: $timestamp)';
+  final _this = this as LoginChallengeResponse;
+  return 'LoginChallengeResponse(challenge: ${_this.challenge}, challengeId: ${_this.challengeId}, expiresIn: ${_this.expiresIn}, timestamp: ${_this.timestamp})';
 }
 
 
@@ -66,7 +72,7 @@ class _$LoginChallengeResponseCopyWithImpl<$Res>
 /// Create a copy of LoginChallengeResponse
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? challenge = null,Object? challengeId = null,Object? expiresIn = null,Object? timestamp = null,}) {
-  return _then(_self.copyWith(
+  return _then(LoginChallengeResponse(
 challenge: null == challenge ? _self.challenge : challenge // ignore: cast_nullable_to_non_nullable
 as String,challengeId: null == challengeId ? _self.challengeId : challengeId // ignore: cast_nullable_to_non_nullable
 as String,expiresIn: null == expiresIn ? _self.expiresIn : expiresIn // ignore: cast_nullable_to_non_nullable
@@ -233,16 +239,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LoginChallengeResponse&&(identical(other.challenge, challenge) || other.challenge == challenge)&&(identical(other.challengeId, challengeId) || other.challengeId == challengeId)&&(identical(other.expiresIn, expiresIn) || other.expiresIn == expiresIn)&&(identical(other.timestamp, timestamp) || other.timestamp == timestamp));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LoginChallengeResponse&&(identical(other.challenge, challenge) || other.challenge == challenge)&&(identical(other.challengeId, challengeId) || other.challengeId == challengeId)&&(identical(other.expiresIn, expiresIn) || other.expiresIn == expiresIn)&&(identical(other.timestamp, timestamp) || other.timestamp == timestamp));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,challenge,challengeId,expiresIn,timestamp);
+int get hashCode {
+    return Object.hash(runtimeType,challenge,challengeId,expiresIn,timestamp);
+}
 
 @override
 String toString() {
-  return 'LoginChallengeResponse(challenge: $challenge, challengeId: $challengeId, expiresIn: $expiresIn, timestamp: $timestamp)';
+    return 'LoginChallengeResponse(challenge: $challenge, challengeId: $challengeId, expiresIn: $expiresIn, timestamp: $timestamp)';
 }
 
 

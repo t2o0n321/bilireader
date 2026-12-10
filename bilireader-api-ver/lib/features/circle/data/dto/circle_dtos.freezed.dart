@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'circle_dtos.dart';
@@ -9,6 +9,7 @@ part of 'circle_dtos.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $CircleFeedItemDtoCopyWith<CircleFeedItemDto> get copyWith => _$CircleFeedItemDt
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CircleFeedItemDto&&(identical(other.id, id) || other.id == id)&&(identical(other.topicId, topicId) || other.topicId == topicId)&&(identical(other.title, title) || other.title == title)&&(identical(other.content, content) || other.content == content)&&(identical(other.author, author) || other.author == author)&&(identical(other.authorId, authorId) || other.authorId == authorId)&&(identical(other.authorLevel, authorLevel) || other.authorLevel == authorLevel)&&(identical(other.avatar, avatar) || other.avatar == avatar)&&(identical(other.avatarUrl, avatarUrl) || other.avatarUrl == avatarUrl)&&(identical(other.sectionId, sectionId) || other.sectionId == sectionId)&&(identical(other.sectionName, sectionName) || other.sectionName == sectionName)&&(identical(other.category, category) || other.category == category)&&(identical(other.tag, tag) || other.tag == tag)&&(identical(other.likeNum, likeNum) || other.likeNum == likeNum)&&(identical(other.badNum, badNum) || other.badNum == badNum)&&(identical(other.myReaction, myReaction) || other.myReaction == myReaction)&&(identical(other.replies, replies) || other.replies == replies)&&(identical(other.views, views) || other.views == views)&&(identical(other.postTime, postTime) || other.postTime == postTime)&&(identical(other.score, score) || other.score == score)&&(identical(other.articleId, articleId) || other.articleId == articleId)&&(identical(other.articleName, articleName) || other.articleName == articleName)&&(identical(other.attachmentUrl, attachmentUrl) || other.attachmentUrl == attachmentUrl)&&const DeepCollectionEquality().equals(other.attachmentUrls, attachmentUrls)&&(identical(other.islock, islock) || other.islock == islock)&&(identical(other.type, type) || other.type == type));
+  final _this = this as CircleFeedItemDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CircleFeedItemDto&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.topicId, _this.topicId) || other.topicId == _this.topicId)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.content, _this.content) || other.content == _this.content)&&(identical(other.author, _this.author) || other.author == _this.author)&&(identical(other.authorId, _this.authorId) || other.authorId == _this.authorId)&&(identical(other.authorLevel, _this.authorLevel) || other.authorLevel == _this.authorLevel)&&(identical(other.avatar, _this.avatar) || other.avatar == _this.avatar)&&(identical(other.avatarUrl, _this.avatarUrl) || other.avatarUrl == _this.avatarUrl)&&(identical(other.sectionId, _this.sectionId) || other.sectionId == _this.sectionId)&&(identical(other.sectionName, _this.sectionName) || other.sectionName == _this.sectionName)&&(identical(other.category, _this.category) || other.category == _this.category)&&(identical(other.tag, _this.tag) || other.tag == _this.tag)&&(identical(other.likeNum, _this.likeNum) || other.likeNum == _this.likeNum)&&(identical(other.badNum, _this.badNum) || other.badNum == _this.badNum)&&(identical(other.myReaction, _this.myReaction) || other.myReaction == _this.myReaction)&&(identical(other.replies, _this.replies) || other.replies == _this.replies)&&(identical(other.views, _this.views) || other.views == _this.views)&&(identical(other.postTime, _this.postTime) || other.postTime == _this.postTime)&&(identical(other.score, _this.score) || other.score == _this.score)&&(identical(other.articleId, _this.articleId) || other.articleId == _this.articleId)&&(identical(other.articleName, _this.articleName) || other.articleName == _this.articleName)&&(identical(other.attachmentUrl, _this.attachmentUrl) || other.attachmentUrl == _this.attachmentUrl)&&const DeepCollectionEquality().equals(other.attachmentUrls, _this.attachmentUrls)&&(identical(other.islock, _this.islock) || other.islock == _this.islock)&&(identical(other.type, _this.type) || other.type == _this.type));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hashAll([runtimeType,id,topicId,title,content,author,authorId,authorLevel,avatar,avatarUrl,sectionId,sectionName,category,tag,likeNum,badNum,myReaction,replies,views,postTime,score,articleId,articleName,attachmentUrl,const DeepCollectionEquality().hash(attachmentUrls),islock,type]);
+int get hashCode {
+  final _this = this as CircleFeedItemDto;
+  return Object.hashAll([runtimeType,_this.id,_this.topicId,_this.title,_this.content,_this.author,_this.authorId,_this.authorLevel,_this.avatar,_this.avatarUrl,_this.sectionId,_this.sectionName,_this.category,_this.tag,_this.likeNum,_this.badNum,_this.myReaction,_this.replies,_this.views,_this.postTime,_this.score,_this.articleId,_this.articleName,_this.attachmentUrl,const DeepCollectionEquality().hash(_this.attachmentUrls),_this.islock,_this.type]);
+}
 
 @override
 String toString() {
-  return 'CircleFeedItemDto(id: $id, topicId: $topicId, title: $title, content: $content, author: $author, authorId: $authorId, authorLevel: $authorLevel, avatar: $avatar, avatarUrl: $avatarUrl, sectionId: $sectionId, sectionName: $sectionName, category: $category, tag: $tag, likeNum: $likeNum, badNum: $badNum, myReaction: $myReaction, replies: $replies, views: $views, postTime: $postTime, score: $score, articleId: $articleId, articleName: $articleName, attachmentUrl: $attachmentUrl, attachmentUrls: $attachmentUrls, islock: $islock, type: $type)';
+  final _this = this as CircleFeedItemDto;
+  return 'CircleFeedItemDto(id: ${_this.id}, topicId: ${_this.topicId}, title: ${_this.title}, content: ${_this.content}, author: ${_this.author}, authorId: ${_this.authorId}, authorLevel: ${_this.authorLevel}, avatar: ${_this.avatar}, avatarUrl: ${_this.avatarUrl}, sectionId: ${_this.sectionId}, sectionName: ${_this.sectionName}, category: ${_this.category}, tag: ${_this.tag}, likeNum: ${_this.likeNum}, badNum: ${_this.badNum}, myReaction: ${_this.myReaction}, replies: ${_this.replies}, views: ${_this.views}, postTime: ${_this.postTime}, score: ${_this.score}, articleId: ${_this.articleId}, articleName: ${_this.articleName}, attachmentUrl: ${_this.attachmentUrl}, attachmentUrls: ${_this.attachmentUrls}, islock: ${_this.islock}, type: ${_this.type})';
 }
 
 
@@ -66,7 +72,7 @@ class _$CircleFeedItemDtoCopyWithImpl<$Res>
 /// Create a copy of CircleFeedItemDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? topicId = freezed,Object? title = freezed,Object? content = freezed,Object? author = freezed,Object? authorId = freezed,Object? authorLevel = freezed,Object? avatar = freezed,Object? avatarUrl = freezed,Object? sectionId = freezed,Object? sectionName = freezed,Object? category = freezed,Object? tag = freezed,Object? likeNum = null,Object? badNum = null,Object? myReaction = null,Object? replies = null,Object? views = null,Object? postTime = null,Object? score = null,Object? articleId = freezed,Object? articleName = freezed,Object? attachmentUrl = freezed,Object? attachmentUrls = freezed,Object? islock = freezed,Object? type = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(CircleFeedItemDto(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,topicId: freezed == topicId ? _self.topicId : topicId // ignore: cast_nullable_to_non_nullable
 as int?,title: freezed == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
@@ -234,7 +240,7 @@ return $default(_that.id,_that.topicId,_that.title,_that.content,_that.author,_t
 @JsonSerializable()
 
 class _CircleFeedItemDto implements CircleFeedItemDto {
-  const _CircleFeedItemDto({this.id = 0, this.topicId, this.title, this.content, this.author, this.authorId, this.authorLevel, this.avatar, this.avatarUrl, this.sectionId, this.sectionName, this.category, this.tag, this.likeNum = 0, this.badNum = 0, this.myReaction = 0, this.replies = 0, this.views = 0, this.postTime = 0, this.score = 0, this.articleId, this.articleName, this.attachmentUrl, final  List<String>? attachmentUrls, this.islock, this.type}): _attachmentUrls = attachmentUrls;
+  const _CircleFeedItemDto({this.id = 0, this.topicId, this.title, this.content, this.author, this.authorId, this.authorLevel, this.avatar, this.avatarUrl, this.sectionId, this.sectionName, this.category, this.tag, this.likeNum = 0, this.badNum = 0, this.myReaction = 0, this.replies = 0, this.views = 0, this.postTime = 0, this.score = 0, this.articleId, this.articleName, this.attachmentUrl,  List<String>? attachmentUrls, this.islock, this.type}): _attachmentUrls = attachmentUrls;
   factory _CircleFeedItemDto.fromJson(Map<String, dynamic> json) => _$CircleFeedItemDtoFromJson(json);
 
 @override@JsonKey() final  int id;
@@ -285,16 +291,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CircleFeedItemDto&&(identical(other.id, id) || other.id == id)&&(identical(other.topicId, topicId) || other.topicId == topicId)&&(identical(other.title, title) || other.title == title)&&(identical(other.content, content) || other.content == content)&&(identical(other.author, author) || other.author == author)&&(identical(other.authorId, authorId) || other.authorId == authorId)&&(identical(other.authorLevel, authorLevel) || other.authorLevel == authorLevel)&&(identical(other.avatar, avatar) || other.avatar == avatar)&&(identical(other.avatarUrl, avatarUrl) || other.avatarUrl == avatarUrl)&&(identical(other.sectionId, sectionId) || other.sectionId == sectionId)&&(identical(other.sectionName, sectionName) || other.sectionName == sectionName)&&(identical(other.category, category) || other.category == category)&&(identical(other.tag, tag) || other.tag == tag)&&(identical(other.likeNum, likeNum) || other.likeNum == likeNum)&&(identical(other.badNum, badNum) || other.badNum == badNum)&&(identical(other.myReaction, myReaction) || other.myReaction == myReaction)&&(identical(other.replies, replies) || other.replies == replies)&&(identical(other.views, views) || other.views == views)&&(identical(other.postTime, postTime) || other.postTime == postTime)&&(identical(other.score, score) || other.score == score)&&(identical(other.articleId, articleId) || other.articleId == articleId)&&(identical(other.articleName, articleName) || other.articleName == articleName)&&(identical(other.attachmentUrl, attachmentUrl) || other.attachmentUrl == attachmentUrl)&&const DeepCollectionEquality().equals(other._attachmentUrls, _attachmentUrls)&&(identical(other.islock, islock) || other.islock == islock)&&(identical(other.type, type) || other.type == type));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CircleFeedItemDto&&(identical(other.id, id) || other.id == id)&&(identical(other.topicId, topicId) || other.topicId == topicId)&&(identical(other.title, title) || other.title == title)&&(identical(other.content, content) || other.content == content)&&(identical(other.author, author) || other.author == author)&&(identical(other.authorId, authorId) || other.authorId == authorId)&&(identical(other.authorLevel, authorLevel) || other.authorLevel == authorLevel)&&(identical(other.avatar, avatar) || other.avatar == avatar)&&(identical(other.avatarUrl, avatarUrl) || other.avatarUrl == avatarUrl)&&(identical(other.sectionId, sectionId) || other.sectionId == sectionId)&&(identical(other.sectionName, sectionName) || other.sectionName == sectionName)&&(identical(other.category, category) || other.category == category)&&(identical(other.tag, tag) || other.tag == tag)&&(identical(other.likeNum, likeNum) || other.likeNum == likeNum)&&(identical(other.badNum, badNum) || other.badNum == badNum)&&(identical(other.myReaction, myReaction) || other.myReaction == myReaction)&&(identical(other.replies, replies) || other.replies == replies)&&(identical(other.views, views) || other.views == views)&&(identical(other.postTime, postTime) || other.postTime == postTime)&&(identical(other.score, score) || other.score == score)&&(identical(other.articleId, articleId) || other.articleId == articleId)&&(identical(other.articleName, articleName) || other.articleName == articleName)&&(identical(other.attachmentUrl, attachmentUrl) || other.attachmentUrl == attachmentUrl)&&const DeepCollectionEquality().equals(other.attachmentUrls, _attachmentUrls)&&(identical(other.islock, islock) || other.islock == islock)&&(identical(other.type, type) || other.type == type));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hashAll([runtimeType,id,topicId,title,content,author,authorId,authorLevel,avatar,avatarUrl,sectionId,sectionName,category,tag,likeNum,badNum,myReaction,replies,views,postTime,score,articleId,articleName,attachmentUrl,const DeepCollectionEquality().hash(_attachmentUrls),islock,type]);
+int get hashCode {
+    return Object.hashAll([runtimeType,id,topicId,title,content,author,authorId,authorLevel,avatar,avatarUrl,sectionId,sectionName,category,tag,likeNum,badNum,myReaction,replies,views,postTime,score,articleId,articleName,attachmentUrl,const DeepCollectionEquality().hash(_attachmentUrls),islock,type]);
+}
 
 @override
 String toString() {
-  return 'CircleFeedItemDto(id: $id, topicId: $topicId, title: $title, content: $content, author: $author, authorId: $authorId, authorLevel: $authorLevel, avatar: $avatar, avatarUrl: $avatarUrl, sectionId: $sectionId, sectionName: $sectionName, category: $category, tag: $tag, likeNum: $likeNum, badNum: $badNum, myReaction: $myReaction, replies: $replies, views: $views, postTime: $postTime, score: $score, articleId: $articleId, articleName: $articleName, attachmentUrl: $attachmentUrl, attachmentUrls: $attachmentUrls, islock: $islock, type: $type)';
+    return 'CircleFeedItemDto(id: $id, topicId: $topicId, title: $title, content: $content, author: $author, authorId: $authorId, authorLevel: $authorLevel, avatar: $avatar, avatarUrl: $avatarUrl, sectionId: $sectionId, sectionName: $sectionName, category: $category, tag: $tag, likeNum: $likeNum, badNum: $badNum, myReaction: $myReaction, replies: $replies, views: $views, postTime: $postTime, score: $score, articleId: $articleId, articleName: $articleName, attachmentUrl: $attachmentUrl, attachmentUrls: $attachmentUrls, islock: $islock, type: $type)';
 }
 
 
@@ -374,16 +382,21 @@ $CircleFeedDataDtoCopyWith<CircleFeedDataDto> get copyWith => _$CircleFeedDataDt
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CircleFeedDataDto&&(identical(other.category, category) || other.category == category)&&const DeepCollectionEquality().equals(other.list, list)&&(identical(other.pageNum, pageNum) || other.pageNum == pageNum)&&(identical(other.pageSize, pageSize) || other.pageSize == pageSize)&&(identical(other.pages, pages) || other.pages == pages)&&(identical(other.sectionId, sectionId) || other.sectionId == sectionId)&&(identical(other.total, total) || other.total == total));
+  final _this = this as CircleFeedDataDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CircleFeedDataDto&&(identical(other.category, _this.category) || other.category == _this.category)&&const DeepCollectionEquality().equals(other.list, _this.list)&&(identical(other.pageNum, _this.pageNum) || other.pageNum == _this.pageNum)&&(identical(other.pageSize, _this.pageSize) || other.pageSize == _this.pageSize)&&(identical(other.pages, _this.pages) || other.pages == _this.pages)&&(identical(other.sectionId, _this.sectionId) || other.sectionId == _this.sectionId)&&(identical(other.total, _this.total) || other.total == _this.total));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,category,const DeepCollectionEquality().hash(list),pageNum,pageSize,pages,sectionId,total);
+int get hashCode {
+  final _this = this as CircleFeedDataDto;
+  return Object.hash(runtimeType,_this.category,const DeepCollectionEquality().hash(_this.list),_this.pageNum,_this.pageSize,_this.pages,_this.sectionId,_this.total);
+}
 
 @override
 String toString() {
-  return 'CircleFeedDataDto(category: $category, list: $list, pageNum: $pageNum, pageSize: $pageSize, pages: $pages, sectionId: $sectionId, total: $total)';
+  final _this = this as CircleFeedDataDto;
+  return 'CircleFeedDataDto(category: ${_this.category}, list: ${_this.list}, pageNum: ${_this.pageNum}, pageSize: ${_this.pageSize}, pages: ${_this.pages}, sectionId: ${_this.sectionId}, total: ${_this.total})';
 }
 
 
@@ -412,7 +425,7 @@ class _$CircleFeedDataDtoCopyWithImpl<$Res>
 /// Create a copy of CircleFeedDataDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? category = freezed,Object? list = null,Object? pageNum = null,Object? pageSize = null,Object? pages = null,Object? sectionId = freezed,Object? total = null,}) {
-  return _then(_self.copyWith(
+  return _then(CircleFeedDataDto(
 category: freezed == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
 as String?,list: null == list ? _self.list : list // ignore: cast_nullable_to_non_nullable
 as List<CircleFeedItemDto>,pageNum: null == pageNum ? _self.pageNum : pageNum // ignore: cast_nullable_to_non_nullable
@@ -561,7 +574,7 @@ return $default(_that.category,_that.list,_that.pageNum,_that.pageSize,_that.pag
 @JsonSerializable()
 
 class _CircleFeedDataDto implements CircleFeedDataDto {
-  const _CircleFeedDataDto({this.category, final  List<CircleFeedItemDto> list = const <CircleFeedItemDto>[], this.pageNum = 1, this.pageSize = 20, this.pages = 1, this.sectionId, this.total = 0}): _list = list;
+  const _CircleFeedDataDto({this.category,  List<CircleFeedItemDto> list = const <CircleFeedItemDto>[], this.pageNum = 1, this.pageSize = 20, this.pages = 1, this.sectionId, this.total = 0}): _list = list;
   factory _CircleFeedDataDto.fromJson(Map<String, dynamic> json) => _$CircleFeedDataDtoFromJson(json);
 
 @override final  String? category;
@@ -591,16 +604,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CircleFeedDataDto&&(identical(other.category, category) || other.category == category)&&const DeepCollectionEquality().equals(other._list, _list)&&(identical(other.pageNum, pageNum) || other.pageNum == pageNum)&&(identical(other.pageSize, pageSize) || other.pageSize == pageSize)&&(identical(other.pages, pages) || other.pages == pages)&&(identical(other.sectionId, sectionId) || other.sectionId == sectionId)&&(identical(other.total, total) || other.total == total));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CircleFeedDataDto&&(identical(other.category, category) || other.category == category)&&const DeepCollectionEquality().equals(other.list, _list)&&(identical(other.pageNum, pageNum) || other.pageNum == pageNum)&&(identical(other.pageSize, pageSize) || other.pageSize == pageSize)&&(identical(other.pages, pages) || other.pages == pages)&&(identical(other.sectionId, sectionId) || other.sectionId == sectionId)&&(identical(other.total, total) || other.total == total));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,category,const DeepCollectionEquality().hash(_list),pageNum,pageSize,pages,sectionId,total);
+int get hashCode {
+    return Object.hash(runtimeType,category,const DeepCollectionEquality().hash(_list),pageNum,pageSize,pages,sectionId,total);
+}
 
 @override
 String toString() {
-  return 'CircleFeedDataDto(category: $category, list: $list, pageNum: $pageNum, pageSize: $pageSize, pages: $pages, sectionId: $sectionId, total: $total)';
+    return 'CircleFeedDataDto(category: $category, list: $list, pageNum: $pageNum, pageSize: $pageSize, pages: $pages, sectionId: $sectionId, total: $total)';
 }
 
 
@@ -661,16 +676,21 @@ $CircleSectionDtoCopyWith<CircleSectionDto> get copyWith => _$CircleSectionDtoCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CircleSectionDto&&(identical(other.sectionId, sectionId) || other.sectionId == sectionId)&&(identical(other.sectionName, sectionName) || other.sectionName == sectionName)&&(identical(other.categoryName, categoryName) || other.categoryName == categoryName)&&(identical(other.postCount, postCount) || other.postCount == postCount)&&(identical(other.topicCount, topicCount) || other.topicCount == topicCount));
+  final _this = this as CircleSectionDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CircleSectionDto&&(identical(other.sectionId, _this.sectionId) || other.sectionId == _this.sectionId)&&(identical(other.sectionName, _this.sectionName) || other.sectionName == _this.sectionName)&&(identical(other.categoryName, _this.categoryName) || other.categoryName == _this.categoryName)&&(identical(other.postCount, _this.postCount) || other.postCount == _this.postCount)&&(identical(other.topicCount, _this.topicCount) || other.topicCount == _this.topicCount));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,sectionId,sectionName,categoryName,postCount,topicCount);
+int get hashCode {
+  final _this = this as CircleSectionDto;
+  return Object.hash(runtimeType,_this.sectionId,_this.sectionName,_this.categoryName,_this.postCount,_this.topicCount);
+}
 
 @override
 String toString() {
-  return 'CircleSectionDto(sectionId: $sectionId, sectionName: $sectionName, categoryName: $categoryName, postCount: $postCount, topicCount: $topicCount)';
+  final _this = this as CircleSectionDto;
+  return 'CircleSectionDto(sectionId: ${_this.sectionId}, sectionName: ${_this.sectionName}, categoryName: ${_this.categoryName}, postCount: ${_this.postCount}, topicCount: ${_this.topicCount})';
 }
 
 
@@ -699,7 +719,7 @@ class _$CircleSectionDtoCopyWithImpl<$Res>
 /// Create a copy of CircleSectionDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? sectionId = null,Object? sectionName = null,Object? categoryName = null,Object? postCount = null,Object? topicCount = null,}) {
-  return _then(_self.copyWith(
+  return _then(CircleSectionDto(
 sectionId: null == sectionId ? _self.sectionId : sectionId // ignore: cast_nullable_to_non_nullable
 as int,sectionName: null == sectionName ? _self.sectionName : sectionName // ignore: cast_nullable_to_non_nullable
 as String,categoryName: null == categoryName ? _self.categoryName : categoryName // ignore: cast_nullable_to_non_nullable
@@ -868,16 +888,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CircleSectionDto&&(identical(other.sectionId, sectionId) || other.sectionId == sectionId)&&(identical(other.sectionName, sectionName) || other.sectionName == sectionName)&&(identical(other.categoryName, categoryName) || other.categoryName == categoryName)&&(identical(other.postCount, postCount) || other.postCount == postCount)&&(identical(other.topicCount, topicCount) || other.topicCount == topicCount));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CircleSectionDto&&(identical(other.sectionId, sectionId) || other.sectionId == sectionId)&&(identical(other.sectionName, sectionName) || other.sectionName == sectionName)&&(identical(other.categoryName, categoryName) || other.categoryName == categoryName)&&(identical(other.postCount, postCount) || other.postCount == postCount)&&(identical(other.topicCount, topicCount) || other.topicCount == topicCount));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,sectionId,sectionName,categoryName,postCount,topicCount);
+int get hashCode {
+    return Object.hash(runtimeType,sectionId,sectionName,categoryName,postCount,topicCount);
+}
 
 @override
 String toString() {
-  return 'CircleSectionDto(sectionId: $sectionId, sectionName: $sectionName, categoryName: $categoryName, postCount: $postCount, topicCount: $topicCount)';
+    return 'CircleSectionDto(sectionId: $sectionId, sectionName: $sectionName, categoryName: $categoryName, postCount: $postCount, topicCount: $topicCount)';
 }
 
 
@@ -936,16 +958,21 @@ $CircleReplyDtoCopyWith<CircleReplyDto> get copyWith => _$CircleReplyDtoCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CircleReplyDto&&(identical(other.postid, postid) || other.postid == postid)&&(identical(other.topicid, topicid) || other.topicid == topicid)&&(identical(other.posttext, posttext) || other.posttext == posttext)&&(identical(other.poster, poster) || other.poster == poster)&&(identical(other.posterLevel, posterLevel) || other.posterLevel == posterLevel)&&(identical(other.posterid, posterid) || other.posterid == posterid)&&(identical(other.avatar, avatar) || other.avatar == avatar)&&(identical(other.avatarUrl, avatarUrl) || other.avatarUrl == avatarUrl)&&(identical(other.likeNum, likeNum) || other.likeNum == likeNum)&&(identical(other.badNum, badNum) || other.badNum == badNum)&&(identical(other.myReaction, myReaction) || other.myReaction == myReaction)&&(identical(other.posttime, posttime) || other.posttime == posttime)&&(identical(other.replypid, replypid) || other.replypid == replypid)&&(identical(other.replyppid, replyppid) || other.replyppid == replyppid)&&(identical(other.depth, depth) || other.depth == depth)&&(identical(other.replyToPoster, replyToPoster) || other.replyToPoster == replyToPoster)&&(identical(other.subject, subject) || other.subject == subject)&&(identical(other.topicTitle, topicTitle) || other.topicTitle == topicTitle)&&(identical(other.attachmentUrl, attachmentUrl) || other.attachmentUrl == attachmentUrl)&&const DeepCollectionEquality().equals(other.attachmentUrls, attachmentUrls));
+  final _this = this as CircleReplyDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CircleReplyDto&&(identical(other.postid, _this.postid) || other.postid == _this.postid)&&(identical(other.topicid, _this.topicid) || other.topicid == _this.topicid)&&(identical(other.posttext, _this.posttext) || other.posttext == _this.posttext)&&(identical(other.poster, _this.poster) || other.poster == _this.poster)&&(identical(other.posterLevel, _this.posterLevel) || other.posterLevel == _this.posterLevel)&&(identical(other.posterid, _this.posterid) || other.posterid == _this.posterid)&&(identical(other.avatar, _this.avatar) || other.avatar == _this.avatar)&&(identical(other.avatarUrl, _this.avatarUrl) || other.avatarUrl == _this.avatarUrl)&&(identical(other.likeNum, _this.likeNum) || other.likeNum == _this.likeNum)&&(identical(other.badNum, _this.badNum) || other.badNum == _this.badNum)&&(identical(other.myReaction, _this.myReaction) || other.myReaction == _this.myReaction)&&(identical(other.posttime, _this.posttime) || other.posttime == _this.posttime)&&(identical(other.replypid, _this.replypid) || other.replypid == _this.replypid)&&(identical(other.replyppid, _this.replyppid) || other.replyppid == _this.replyppid)&&(identical(other.depth, _this.depth) || other.depth == _this.depth)&&(identical(other.replyToPoster, _this.replyToPoster) || other.replyToPoster == _this.replyToPoster)&&(identical(other.subject, _this.subject) || other.subject == _this.subject)&&(identical(other.topicTitle, _this.topicTitle) || other.topicTitle == _this.topicTitle)&&(identical(other.attachmentUrl, _this.attachmentUrl) || other.attachmentUrl == _this.attachmentUrl)&&const DeepCollectionEquality().equals(other.attachmentUrls, _this.attachmentUrls));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hashAll([runtimeType,postid,topicid,posttext,poster,posterLevel,posterid,avatar,avatarUrl,likeNum,badNum,myReaction,posttime,replypid,replyppid,depth,replyToPoster,subject,topicTitle,attachmentUrl,const DeepCollectionEquality().hash(attachmentUrls)]);
+int get hashCode {
+  final _this = this as CircleReplyDto;
+  return Object.hashAll([runtimeType,_this.postid,_this.topicid,_this.posttext,_this.poster,_this.posterLevel,_this.posterid,_this.avatar,_this.avatarUrl,_this.likeNum,_this.badNum,_this.myReaction,_this.posttime,_this.replypid,_this.replyppid,_this.depth,_this.replyToPoster,_this.subject,_this.topicTitle,_this.attachmentUrl,const DeepCollectionEquality().hash(_this.attachmentUrls)]);
+}
 
 @override
 String toString() {
-  return 'CircleReplyDto(postid: $postid, topicid: $topicid, posttext: $posttext, poster: $poster, posterLevel: $posterLevel, posterid: $posterid, avatar: $avatar, avatarUrl: $avatarUrl, likeNum: $likeNum, badNum: $badNum, myReaction: $myReaction, posttime: $posttime, replypid: $replypid, replyppid: $replyppid, depth: $depth, replyToPoster: $replyToPoster, subject: $subject, topicTitle: $topicTitle, attachmentUrl: $attachmentUrl, attachmentUrls: $attachmentUrls)';
+  final _this = this as CircleReplyDto;
+  return 'CircleReplyDto(postid: ${_this.postid}, topicid: ${_this.topicid}, posttext: ${_this.posttext}, poster: ${_this.poster}, posterLevel: ${_this.posterLevel}, posterid: ${_this.posterid}, avatar: ${_this.avatar}, avatarUrl: ${_this.avatarUrl}, likeNum: ${_this.likeNum}, badNum: ${_this.badNum}, myReaction: ${_this.myReaction}, posttime: ${_this.posttime}, replypid: ${_this.replypid}, replyppid: ${_this.replyppid}, depth: ${_this.depth}, replyToPoster: ${_this.replyToPoster}, subject: ${_this.subject}, topicTitle: ${_this.topicTitle}, attachmentUrl: ${_this.attachmentUrl}, attachmentUrls: ${_this.attachmentUrls})';
 }
 
 
@@ -974,7 +1001,7 @@ class _$CircleReplyDtoCopyWithImpl<$Res>
 /// Create a copy of CircleReplyDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? postid = null,Object? topicid = null,Object? posttext = freezed,Object? poster = freezed,Object? posterLevel = freezed,Object? posterid = null,Object? avatar = freezed,Object? avatarUrl = freezed,Object? likeNum = null,Object? badNum = null,Object? myReaction = null,Object? posttime = null,Object? replypid = null,Object? replyppid = null,Object? depth = null,Object? replyToPoster = freezed,Object? subject = freezed,Object? topicTitle = freezed,Object? attachmentUrl = freezed,Object? attachmentUrls = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(CircleReplyDto(
 postid: null == postid ? _self.postid : postid // ignore: cast_nullable_to_non_nullable
 as int,topicid: null == topicid ? _self.topicid : topicid // ignore: cast_nullable_to_non_nullable
 as int,posttext: freezed == posttext ? _self.posttext : posttext // ignore: cast_nullable_to_non_nullable
@@ -1136,7 +1163,7 @@ return $default(_that.postid,_that.topicid,_that.posttext,_that.poster,_that.pos
 @JsonSerializable()
 
 class _CircleReplyDto implements CircleReplyDto {
-  const _CircleReplyDto({this.postid = 0, this.topicid = 0, this.posttext, this.poster, this.posterLevel, this.posterid = 0, this.avatar, this.avatarUrl, this.likeNum = 0, this.badNum = 0, this.myReaction = 0, this.posttime = 0, this.replypid = 0, this.replyppid = 0, this.depth = 0, this.replyToPoster, this.subject, this.topicTitle, this.attachmentUrl, final  List<String>? attachmentUrls}): _attachmentUrls = attachmentUrls;
+  const _CircleReplyDto({this.postid = 0, this.topicid = 0, this.posttext, this.poster, this.posterLevel, this.posterid = 0, this.avatar, this.avatarUrl, this.likeNum = 0, this.badNum = 0, this.myReaction = 0, this.posttime = 0, this.replypid = 0, this.replyppid = 0, this.depth = 0, this.replyToPoster, this.subject, this.topicTitle, this.attachmentUrl,  List<String>? attachmentUrls}): _attachmentUrls = attachmentUrls;
   factory _CircleReplyDto.fromJson(Map<String, dynamic> json) => _$CircleReplyDtoFromJson(json);
 
 @override@JsonKey() final  int postid;
@@ -1181,16 +1208,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CircleReplyDto&&(identical(other.postid, postid) || other.postid == postid)&&(identical(other.topicid, topicid) || other.topicid == topicid)&&(identical(other.posttext, posttext) || other.posttext == posttext)&&(identical(other.poster, poster) || other.poster == poster)&&(identical(other.posterLevel, posterLevel) || other.posterLevel == posterLevel)&&(identical(other.posterid, posterid) || other.posterid == posterid)&&(identical(other.avatar, avatar) || other.avatar == avatar)&&(identical(other.avatarUrl, avatarUrl) || other.avatarUrl == avatarUrl)&&(identical(other.likeNum, likeNum) || other.likeNum == likeNum)&&(identical(other.badNum, badNum) || other.badNum == badNum)&&(identical(other.myReaction, myReaction) || other.myReaction == myReaction)&&(identical(other.posttime, posttime) || other.posttime == posttime)&&(identical(other.replypid, replypid) || other.replypid == replypid)&&(identical(other.replyppid, replyppid) || other.replyppid == replyppid)&&(identical(other.depth, depth) || other.depth == depth)&&(identical(other.replyToPoster, replyToPoster) || other.replyToPoster == replyToPoster)&&(identical(other.subject, subject) || other.subject == subject)&&(identical(other.topicTitle, topicTitle) || other.topicTitle == topicTitle)&&(identical(other.attachmentUrl, attachmentUrl) || other.attachmentUrl == attachmentUrl)&&const DeepCollectionEquality().equals(other._attachmentUrls, _attachmentUrls));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CircleReplyDto&&(identical(other.postid, postid) || other.postid == postid)&&(identical(other.topicid, topicid) || other.topicid == topicid)&&(identical(other.posttext, posttext) || other.posttext == posttext)&&(identical(other.poster, poster) || other.poster == poster)&&(identical(other.posterLevel, posterLevel) || other.posterLevel == posterLevel)&&(identical(other.posterid, posterid) || other.posterid == posterid)&&(identical(other.avatar, avatar) || other.avatar == avatar)&&(identical(other.avatarUrl, avatarUrl) || other.avatarUrl == avatarUrl)&&(identical(other.likeNum, likeNum) || other.likeNum == likeNum)&&(identical(other.badNum, badNum) || other.badNum == badNum)&&(identical(other.myReaction, myReaction) || other.myReaction == myReaction)&&(identical(other.posttime, posttime) || other.posttime == posttime)&&(identical(other.replypid, replypid) || other.replypid == replypid)&&(identical(other.replyppid, replyppid) || other.replyppid == replyppid)&&(identical(other.depth, depth) || other.depth == depth)&&(identical(other.replyToPoster, replyToPoster) || other.replyToPoster == replyToPoster)&&(identical(other.subject, subject) || other.subject == subject)&&(identical(other.topicTitle, topicTitle) || other.topicTitle == topicTitle)&&(identical(other.attachmentUrl, attachmentUrl) || other.attachmentUrl == attachmentUrl)&&const DeepCollectionEquality().equals(other.attachmentUrls, _attachmentUrls));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hashAll([runtimeType,postid,topicid,posttext,poster,posterLevel,posterid,avatar,avatarUrl,likeNum,badNum,myReaction,posttime,replypid,replyppid,depth,replyToPoster,subject,topicTitle,attachmentUrl,const DeepCollectionEquality().hash(_attachmentUrls)]);
+int get hashCode {
+    return Object.hashAll([runtimeType,postid,topicid,posttext,poster,posterLevel,posterid,avatar,avatarUrl,likeNum,badNum,myReaction,posttime,replypid,replyppid,depth,replyToPoster,subject,topicTitle,attachmentUrl,const DeepCollectionEquality().hash(_attachmentUrls)]);
+}
 
 @override
 String toString() {
-  return 'CircleReplyDto(postid: $postid, topicid: $topicid, posttext: $posttext, poster: $poster, posterLevel: $posterLevel, posterid: $posterid, avatar: $avatar, avatarUrl: $avatarUrl, likeNum: $likeNum, badNum: $badNum, myReaction: $myReaction, posttime: $posttime, replypid: $replypid, replyppid: $replyppid, depth: $depth, replyToPoster: $replyToPoster, subject: $subject, topicTitle: $topicTitle, attachmentUrl: $attachmentUrl, attachmentUrls: $attachmentUrls)';
+    return 'CircleReplyDto(postid: $postid, topicid: $topicid, posttext: $posttext, poster: $poster, posterLevel: $posterLevel, posterid: $posterid, avatar: $avatar, avatarUrl: $avatarUrl, likeNum: $likeNum, badNum: $badNum, myReaction: $myReaction, posttime: $posttime, replypid: $replypid, replyppid: $replyppid, depth: $depth, replyToPoster: $replyToPoster, subject: $subject, topicTitle: $topicTitle, attachmentUrl: $attachmentUrl, attachmentUrls: $attachmentUrls)';
 }
 
 
@@ -1264,16 +1293,21 @@ $CircleRepliesDataDtoCopyWith<CircleRepliesDataDto> get copyWith => _$CircleRepl
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CircleRepliesDataDto&&const DeepCollectionEquality().equals(other.list, list)&&(identical(other.pageNum, pageNum) || other.pageNum == pageNum)&&(identical(other.pageSize, pageSize) || other.pageSize == pageSize)&&(identical(other.pages, pages) || other.pages == pages)&&(identical(other.total, total) || other.total == total));
+  final _this = this as CircleRepliesDataDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CircleRepliesDataDto&&const DeepCollectionEquality().equals(other.list, _this.list)&&(identical(other.pageNum, _this.pageNum) || other.pageNum == _this.pageNum)&&(identical(other.pageSize, _this.pageSize) || other.pageSize == _this.pageSize)&&(identical(other.pages, _this.pages) || other.pages == _this.pages)&&(identical(other.total, _this.total) || other.total == _this.total));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(list),pageNum,pageSize,pages,total);
+int get hashCode {
+  final _this = this as CircleRepliesDataDto;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.list),_this.pageNum,_this.pageSize,_this.pages,_this.total);
+}
 
 @override
 String toString() {
-  return 'CircleRepliesDataDto(list: $list, pageNum: $pageNum, pageSize: $pageSize, pages: $pages, total: $total)';
+  final _this = this as CircleRepliesDataDto;
+  return 'CircleRepliesDataDto(list: ${_this.list}, pageNum: ${_this.pageNum}, pageSize: ${_this.pageSize}, pages: ${_this.pages}, total: ${_this.total})';
 }
 
 
@@ -1302,7 +1336,7 @@ class _$CircleRepliesDataDtoCopyWithImpl<$Res>
 /// Create a copy of CircleRepliesDataDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? list = null,Object? pageNum = null,Object? pageSize = null,Object? pages = null,Object? total = null,}) {
-  return _then(_self.copyWith(
+  return _then(CircleRepliesDataDto(
 list: null == list ? _self.list : list // ignore: cast_nullable_to_non_nullable
 as List<CircleReplyDto>,pageNum: null == pageNum ? _self.pageNum : pageNum // ignore: cast_nullable_to_non_nullable
 as int,pageSize: null == pageSize ? _self.pageSize : pageSize // ignore: cast_nullable_to_non_nullable
@@ -1449,7 +1483,7 @@ return $default(_that.list,_that.pageNum,_that.pageSize,_that.pages,_that.total)
 @JsonSerializable()
 
 class _CircleRepliesDataDto implements CircleRepliesDataDto {
-  const _CircleRepliesDataDto({final  List<CircleReplyDto> list = const <CircleReplyDto>[], this.pageNum = 1, this.pageSize = 20, this.pages = 1, this.total = 0}): _list = list;
+  const _CircleRepliesDataDto({ List<CircleReplyDto> list = const <CircleReplyDto>[], this.pageNum = 1, this.pageSize = 20, this.pages = 1, this.total = 0}): _list = list;
   factory _CircleRepliesDataDto.fromJson(Map<String, dynamic> json) => _$CircleRepliesDataDtoFromJson(json);
 
  final  List<CircleReplyDto> _list;
@@ -1477,16 +1511,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CircleRepliesDataDto&&const DeepCollectionEquality().equals(other._list, _list)&&(identical(other.pageNum, pageNum) || other.pageNum == pageNum)&&(identical(other.pageSize, pageSize) || other.pageSize == pageSize)&&(identical(other.pages, pages) || other.pages == pages)&&(identical(other.total, total) || other.total == total));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CircleRepliesDataDto&&const DeepCollectionEquality().equals(other.list, _list)&&(identical(other.pageNum, pageNum) || other.pageNum == pageNum)&&(identical(other.pageSize, pageSize) || other.pageSize == pageSize)&&(identical(other.pages, pages) || other.pages == pages)&&(identical(other.total, total) || other.total == total));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_list),pageNum,pageSize,pages,total);
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_list),pageNum,pageSize,pages,total);
+}
 
 @override
 String toString() {
-  return 'CircleRepliesDataDto(list: $list, pageNum: $pageNum, pageSize: $pageSize, pages: $pages, total: $total)';
+    return 'CircleRepliesDataDto(list: $list, pageNum: $pageNum, pageSize: $pageSize, pages: $pages, total: $total)';
 }
 
 
@@ -1545,16 +1581,21 @@ $CircleReactionDtoCopyWith<CircleReactionDto> get copyWith => _$CircleReactionDt
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CircleReactionDto&&(identical(other.likeNum, likeNum) || other.likeNum == likeNum)&&(identical(other.badNum, badNum) || other.badNum == badNum)&&(identical(other.myReaction, myReaction) || other.myReaction == myReaction)&&(identical(other.type, type) || other.type == type));
+  final _this = this as CircleReactionDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CircleReactionDto&&(identical(other.likeNum, _this.likeNum) || other.likeNum == _this.likeNum)&&(identical(other.badNum, _this.badNum) || other.badNum == _this.badNum)&&(identical(other.myReaction, _this.myReaction) || other.myReaction == _this.myReaction)&&(identical(other.type, _this.type) || other.type == _this.type));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,likeNum,badNum,myReaction,type);
+int get hashCode {
+  final _this = this as CircleReactionDto;
+  return Object.hash(runtimeType,_this.likeNum,_this.badNum,_this.myReaction,_this.type);
+}
 
 @override
 String toString() {
-  return 'CircleReactionDto(likeNum: $likeNum, badNum: $badNum, myReaction: $myReaction, type: $type)';
+  final _this = this as CircleReactionDto;
+  return 'CircleReactionDto(likeNum: ${_this.likeNum}, badNum: ${_this.badNum}, myReaction: ${_this.myReaction}, type: ${_this.type})';
 }
 
 
@@ -1583,7 +1624,7 @@ class _$CircleReactionDtoCopyWithImpl<$Res>
 /// Create a copy of CircleReactionDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? likeNum = null,Object? badNum = null,Object? myReaction = null,Object? type = null,}) {
-  return _then(_self.copyWith(
+  return _then(CircleReactionDto(
 likeNum: null == likeNum ? _self.likeNum : likeNum // ignore: cast_nullable_to_non_nullable
 as int,badNum: null == badNum ? _self.badNum : badNum // ignore: cast_nullable_to_non_nullable
 as int,myReaction: null == myReaction ? _self.myReaction : myReaction // ignore: cast_nullable_to_non_nullable
@@ -1750,16 +1791,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CircleReactionDto&&(identical(other.likeNum, likeNum) || other.likeNum == likeNum)&&(identical(other.badNum, badNum) || other.badNum == badNum)&&(identical(other.myReaction, myReaction) || other.myReaction == myReaction)&&(identical(other.type, type) || other.type == type));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CircleReactionDto&&(identical(other.likeNum, likeNum) || other.likeNum == likeNum)&&(identical(other.badNum, badNum) || other.badNum == badNum)&&(identical(other.myReaction, myReaction) || other.myReaction == myReaction)&&(identical(other.type, type) || other.type == type));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,likeNum,badNum,myReaction,type);
+int get hashCode {
+    return Object.hash(runtimeType,likeNum,badNum,myReaction,type);
+}
 
 @override
 String toString() {
-  return 'CircleReactionDto(likeNum: $likeNum, badNum: $badNum, myReaction: $myReaction, type: $type)';
+    return 'CircleReactionDto(likeNum: $likeNum, badNum: $badNum, myReaction: $myReaction, type: $type)';
 }
 
 

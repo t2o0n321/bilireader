@@ -91,7 +91,7 @@ final class FilterControllerProvider
   }
 }
 
-String _$filterControllerHash() => r'aa757c8df17a66c38a594cb09f64fcf2e97878f0';
+String _$filterControllerHash() => r'71495bd9646311ac0443997cb51604af73831a66';
 
 /// 文庫篩選控制器（doc 09 §10.3）。以 `novel/searchNovel` 帶 `tagNames[]` + 完結/字數/
 /// 排序篩選；repository 對題材做繁→簡 fallback（規範 §5.0）。任一條件變更重載第一頁。

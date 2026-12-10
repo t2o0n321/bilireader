@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'system_dtos.dart';
@@ -9,6 +9,7 @@ part of 'system_dtos.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $SignInResponseDtoCopyWith<SignInResponseDto> get copyWith => _$SignInResponseDt
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SignInResponseDto&&(identical(other.points, points) || other.points == points)&&(identical(other.totalScore, totalScore) || other.totalScore == totalScore));
+  final _this = this as SignInResponseDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SignInResponseDto&&(identical(other.points, _this.points) || other.points == _this.points)&&(identical(other.totalScore, _this.totalScore) || other.totalScore == _this.totalScore));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,points,totalScore);
+int get hashCode {
+  final _this = this as SignInResponseDto;
+  return Object.hash(runtimeType,_this.points,_this.totalScore);
+}
 
 @override
 String toString() {
-  return 'SignInResponseDto(points: $points, totalScore: $totalScore)';
+  final _this = this as SignInResponseDto;
+  return 'SignInResponseDto(points: ${_this.points}, totalScore: ${_this.totalScore})';
 }
 
 
@@ -66,7 +72,7 @@ class _$SignInResponseDtoCopyWithImpl<$Res>
 /// Create a copy of SignInResponseDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? points = null,Object? totalScore = null,}) {
-  return _then(_self.copyWith(
+  return _then(SignInResponseDto(
 points: null == points ? _self.points : points // ignore: cast_nullable_to_non_nullable
 as int,totalScore: null == totalScore ? _self.totalScore : totalScore // ignore: cast_nullable_to_non_nullable
 as int,
@@ -229,16 +235,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SignInResponseDto&&(identical(other.points, points) || other.points == points)&&(identical(other.totalScore, totalScore) || other.totalScore == totalScore));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SignInResponseDto&&(identical(other.points, points) || other.points == points)&&(identical(other.totalScore, totalScore) || other.totalScore == totalScore));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,points,totalScore);
+int get hashCode {
+    return Object.hash(runtimeType,points,totalScore);
+}
 
 @override
 String toString() {
-  return 'SignInResponseDto(points: $points, totalScore: $totalScore)';
+    return 'SignInResponseDto(points: $points, totalScore: $totalScore)';
 }
 
 
@@ -294,16 +302,21 @@ $VersionLogItemDtoCopyWith<VersionLogItemDto> get copyWith => _$VersionLogItemDt
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is VersionLogItemDto&&(identical(other.versionName, versionName) || other.versionName == versionName)&&(identical(other.updateContent, updateContent) || other.updateContent == updateContent)&&(identical(other.current, current) || other.current == current));
+  final _this = this as VersionLogItemDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is VersionLogItemDto&&(identical(other.versionName, _this.versionName) || other.versionName == _this.versionName)&&(identical(other.updateContent, _this.updateContent) || other.updateContent == _this.updateContent)&&(identical(other.current, _this.current) || other.current == _this.current));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,versionName,updateContent,current);
+int get hashCode {
+  final _this = this as VersionLogItemDto;
+  return Object.hash(runtimeType,_this.versionName,_this.updateContent,_this.current);
+}
 
 @override
 String toString() {
-  return 'VersionLogItemDto(versionName: $versionName, updateContent: $updateContent, current: $current)';
+  final _this = this as VersionLogItemDto;
+  return 'VersionLogItemDto(versionName: ${_this.versionName}, updateContent: ${_this.updateContent}, current: ${_this.current})';
 }
 
 
@@ -332,7 +345,7 @@ class _$VersionLogItemDtoCopyWithImpl<$Res>
 /// Create a copy of VersionLogItemDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? versionName = freezed,Object? updateContent = freezed,Object? current = null,}) {
-  return _then(_self.copyWith(
+  return _then(VersionLogItemDto(
 versionName: freezed == versionName ? _self.versionName : versionName // ignore: cast_nullable_to_non_nullable
 as String?,updateContent: freezed == updateContent ? _self.updateContent : updateContent // ignore: cast_nullable_to_non_nullable
 as String?,current: null == current ? _self.current : current // ignore: cast_nullable_to_non_nullable
@@ -497,16 +510,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _VersionLogItemDto&&(identical(other.versionName, versionName) || other.versionName == versionName)&&(identical(other.updateContent, updateContent) || other.updateContent == updateContent)&&(identical(other.current, current) || other.current == current));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _VersionLogItemDto&&(identical(other.versionName, versionName) || other.versionName == versionName)&&(identical(other.updateContent, updateContent) || other.updateContent == updateContent)&&(identical(other.current, current) || other.current == current));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,versionName,updateContent,current);
+int get hashCode {
+    return Object.hash(runtimeType,versionName,updateContent,current);
+}
 
 @override
 String toString() {
-  return 'VersionLogItemDto(versionName: $versionName, updateContent: $updateContent, current: $current)';
+    return 'VersionLogItemDto(versionName: $versionName, updateContent: $updateContent, current: $current)';
 }
 
 
@@ -563,16 +578,21 @@ $AppStartupAnnouncementDtoCopyWith<AppStartupAnnouncementDto> get copyWith => _$
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppStartupAnnouncementDto&&(identical(other.bid, bid) || other.bid == bid)&&(identical(other.title, title) || other.title == title)&&(identical(other.content, content) || other.content == content)&&(identical(other.actionText, actionText) || other.actionText == actionText)&&(identical(other.actionUrl, actionUrl) || other.actionUrl == actionUrl)&&(identical(other.dismissKey, dismissKey) || other.dismissKey == dismissKey)&&(identical(other.description, description) || other.description == description)&&(identical(other.latestVersionName, latestVersionName) || other.latestVersionName == latestVersionName)&&(identical(other.latestVersionCode, latestVersionCode) || other.latestVersionCode == latestVersionCode)&&(identical(other.latestUpdateContent, latestUpdateContent) || other.latestUpdateContent == latestUpdateContent));
+  final _this = this as AppStartupAnnouncementDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppStartupAnnouncementDto&&(identical(other.bid, _this.bid) || other.bid == _this.bid)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.content, _this.content) || other.content == _this.content)&&(identical(other.actionText, _this.actionText) || other.actionText == _this.actionText)&&(identical(other.actionUrl, _this.actionUrl) || other.actionUrl == _this.actionUrl)&&(identical(other.dismissKey, _this.dismissKey) || other.dismissKey == _this.dismissKey)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.latestVersionName, _this.latestVersionName) || other.latestVersionName == _this.latestVersionName)&&(identical(other.latestVersionCode, _this.latestVersionCode) || other.latestVersionCode == _this.latestVersionCode)&&(identical(other.latestUpdateContent, _this.latestUpdateContent) || other.latestUpdateContent == _this.latestUpdateContent));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,bid,title,content,actionText,actionUrl,dismissKey,description,latestVersionName,latestVersionCode,latestUpdateContent);
+int get hashCode {
+  final _this = this as AppStartupAnnouncementDto;
+  return Object.hash(runtimeType,_this.bid,_this.title,_this.content,_this.actionText,_this.actionUrl,_this.dismissKey,_this.description,_this.latestVersionName,_this.latestVersionCode,_this.latestUpdateContent);
+}
 
 @override
 String toString() {
-  return 'AppStartupAnnouncementDto(bid: $bid, title: $title, content: $content, actionText: $actionText, actionUrl: $actionUrl, dismissKey: $dismissKey, description: $description, latestVersionName: $latestVersionName, latestVersionCode: $latestVersionCode, latestUpdateContent: $latestUpdateContent)';
+  final _this = this as AppStartupAnnouncementDto;
+  return 'AppStartupAnnouncementDto(bid: ${_this.bid}, title: ${_this.title}, content: ${_this.content}, actionText: ${_this.actionText}, actionUrl: ${_this.actionUrl}, dismissKey: ${_this.dismissKey}, description: ${_this.description}, latestVersionName: ${_this.latestVersionName}, latestVersionCode: ${_this.latestVersionCode}, latestUpdateContent: ${_this.latestUpdateContent})';
 }
 
 
@@ -601,7 +621,7 @@ class _$AppStartupAnnouncementDtoCopyWithImpl<$Res>
 /// Create a copy of AppStartupAnnouncementDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? bid = freezed,Object? title = freezed,Object? content = freezed,Object? actionText = freezed,Object? actionUrl = freezed,Object? dismissKey = freezed,Object? description = freezed,Object? latestVersionName = freezed,Object? latestVersionCode = freezed,Object? latestUpdateContent = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(AppStartupAnnouncementDto(
 bid: freezed == bid ? _self.bid : bid // ignore: cast_nullable_to_non_nullable
 as int?,title: freezed == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String?,content: freezed == content ? _self.content : content // ignore: cast_nullable_to_non_nullable
@@ -780,16 +800,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AppStartupAnnouncementDto&&(identical(other.bid, bid) || other.bid == bid)&&(identical(other.title, title) || other.title == title)&&(identical(other.content, content) || other.content == content)&&(identical(other.actionText, actionText) || other.actionText == actionText)&&(identical(other.actionUrl, actionUrl) || other.actionUrl == actionUrl)&&(identical(other.dismissKey, dismissKey) || other.dismissKey == dismissKey)&&(identical(other.description, description) || other.description == description)&&(identical(other.latestVersionName, latestVersionName) || other.latestVersionName == latestVersionName)&&(identical(other.latestVersionCode, latestVersionCode) || other.latestVersionCode == latestVersionCode)&&(identical(other.latestUpdateContent, latestUpdateContent) || other.latestUpdateContent == latestUpdateContent));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AppStartupAnnouncementDto&&(identical(other.bid, bid) || other.bid == bid)&&(identical(other.title, title) || other.title == title)&&(identical(other.content, content) || other.content == content)&&(identical(other.actionText, actionText) || other.actionText == actionText)&&(identical(other.actionUrl, actionUrl) || other.actionUrl == actionUrl)&&(identical(other.dismissKey, dismissKey) || other.dismissKey == dismissKey)&&(identical(other.description, description) || other.description == description)&&(identical(other.latestVersionName, latestVersionName) || other.latestVersionName == latestVersionName)&&(identical(other.latestVersionCode, latestVersionCode) || other.latestVersionCode == latestVersionCode)&&(identical(other.latestUpdateContent, latestUpdateContent) || other.latestUpdateContent == latestUpdateContent));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,bid,title,content,actionText,actionUrl,dismissKey,description,latestVersionName,latestVersionCode,latestUpdateContent);
+int get hashCode {
+    return Object.hash(runtimeType,bid,title,content,actionText,actionUrl,dismissKey,description,latestVersionName,latestVersionCode,latestUpdateContent);
+}
 
 @override
 String toString() {
-  return 'AppStartupAnnouncementDto(bid: $bid, title: $title, content: $content, actionText: $actionText, actionUrl: $actionUrl, dismissKey: $dismissKey, description: $description, latestVersionName: $latestVersionName, latestVersionCode: $latestVersionCode, latestUpdateContent: $latestUpdateContent)';
+    return 'AppStartupAnnouncementDto(bid: $bid, title: $title, content: $content, actionText: $actionText, actionUrl: $actionUrl, dismissKey: $dismissKey, description: $description, latestVersionName: $latestVersionName, latestVersionCode: $latestVersionCode, latestUpdateContent: $latestUpdateContent)';
 }
 
 
@@ -853,16 +875,21 @@ $FeedbackSubmitResponseDtoCopyWith<FeedbackSubmitResponseDto> get copyWith => _$
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is FeedbackSubmitResponseDto&&(identical(other.reportId, reportId) || other.reportId == reportId));
+  final _this = this as FeedbackSubmitResponseDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is FeedbackSubmitResponseDto&&(identical(other.reportId, _this.reportId) || other.reportId == _this.reportId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,reportId);
+int get hashCode {
+  final _this = this as FeedbackSubmitResponseDto;
+  return Object.hash(runtimeType,_this.reportId);
+}
 
 @override
 String toString() {
-  return 'FeedbackSubmitResponseDto(reportId: $reportId)';
+  final _this = this as FeedbackSubmitResponseDto;
+  return 'FeedbackSubmitResponseDto(reportId: ${_this.reportId})';
 }
 
 
@@ -891,7 +918,7 @@ class _$FeedbackSubmitResponseDtoCopyWithImpl<$Res>
 /// Create a copy of FeedbackSubmitResponseDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? reportId = null,}) {
-  return _then(_self.copyWith(
+  return _then(FeedbackSubmitResponseDto(
 reportId: null == reportId ? _self.reportId : reportId // ignore: cast_nullable_to_non_nullable
 as int,
   ));
@@ -1052,16 +1079,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _FeedbackSubmitResponseDto&&(identical(other.reportId, reportId) || other.reportId == reportId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _FeedbackSubmitResponseDto&&(identical(other.reportId, reportId) || other.reportId == reportId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,reportId);
+int get hashCode {
+    return Object.hash(runtimeType,reportId);
+}
 
 @override
 String toString() {
-  return 'FeedbackSubmitResponseDto(reportId: $reportId)';
+    return 'FeedbackSubmitResponseDto(reportId: $reportId)';
 }
 
 

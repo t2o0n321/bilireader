@@ -94,7 +94,7 @@ final class ReaderSettingsControllerProvider
 }
 
 String _$readerSettingsControllerHash() =>
-    r'3ff481d40b5eb50533545f91a375f98a61427bef';
+    r'fb961d5f2a56b57a3fa9a55ab5f6d52b252d4b2b';
 
 /// 閱讀器「字體·排版 + 行為」設定（即時更新 + 本機持久化）。變更後 ⑨e 觸發重排。
 

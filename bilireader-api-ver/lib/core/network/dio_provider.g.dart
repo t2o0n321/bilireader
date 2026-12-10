@@ -8,16 +8,19 @@ part of 'dio_provider.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// 全域 Dio（規範 §7.1）。掛上 session、強制更新與 401/666 集中處理的回呼。
+/// 全域 Dio（規範 §7.1）。掛上 session、自適應版本刷新與 401/666 集中處理的回呼。
+/// 501 不再阻擋 App，改為「刷新版本情報＋重試一次」（定案）。
 
 @ProviderFor(dio)
 final dioProvider = DioProvider._();
 
-/// 全域 Dio（規範 §7.1）。掛上 session、強制更新與 401/666 集中處理的回呼。
+/// 全域 Dio（規範 §7.1）。掛上 session、自適應版本刷新與 401/666 集中處理的回呼。
+/// 501 不再阻擋 App，改為「刷新版本情報＋重試一次」（定案）。
 
 final class DioProvider extends $FunctionalProvider<Dio, Dio, Dio>
     with $Provider<Dio> {
-  /// 全域 Dio（規範 §7.1）。掛上 session、強制更新與 401/666 集中處理的回呼。
+  /// 全域 Dio（規範 §7.1）。掛上 session、自適應版本刷新與 401/666 集中處理的回呼。
+  /// 501 不再阻擋 App，改為「刷新版本情報＋重試一次」（定案）。
   DioProvider._()
     : super(
         from: null,
@@ -51,4 +54,4 @@ final class DioProvider extends $FunctionalProvider<Dio, Dio, Dio>
   }
 }
 
-String _$dioHash() => r'c586ccc1027cca675b606d3fb838d595867c648b';
+String _$dioHash() => r'c6d1512a26bc47f78a75a0fe63c316558b4366d0';

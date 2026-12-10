@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'chapter_data.dart';
@@ -9,6 +9,7 @@ part of 'chapter_data.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $ChapterDataCopyWith<ChapterData> get copyWith => _$ChapterDataCopyWithImpl<Chap
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ChapterData&&(identical(other.articleid, articleid) || other.articleid == articleid)&&(identical(other.articlename, articlename) || other.articlename == articlename)&&const DeepCollectionEquality().equals(other.chapters, chapters));
+  final _this = this as ChapterData;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ChapterData&&(identical(other.articleid, _this.articleid) || other.articleid == _this.articleid)&&(identical(other.articlename, _this.articlename) || other.articlename == _this.articlename)&&const DeepCollectionEquality().equals(other.chapters, _this.chapters));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,articleid,articlename,const DeepCollectionEquality().hash(chapters));
+int get hashCode {
+  final _this = this as ChapterData;
+  return Object.hash(runtimeType,_this.articleid,_this.articlename,const DeepCollectionEquality().hash(_this.chapters));
+}
 
 @override
 String toString() {
-  return 'ChapterData(articleid: $articleid, articlename: $articlename, chapters: $chapters)';
+  final _this = this as ChapterData;
+  return 'ChapterData(articleid: ${_this.articleid}, articlename: ${_this.articlename}, chapters: ${_this.chapters})';
 }
 
 
@@ -66,7 +72,7 @@ class _$ChapterDataCopyWithImpl<$Res>
 /// Create a copy of ChapterData
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? articleid = null,Object? articlename = freezed,Object? chapters = null,}) {
-  return _then(_self.copyWith(
+  return _then(ChapterData(
 articleid: null == articleid ? _self.articleid : articleid // ignore: cast_nullable_to_non_nullable
 as int,articlename: freezed == articlename ? _self.articlename : articlename // ignore: cast_nullable_to_non_nullable
 as String?,chapters: null == chapters ? _self.chapters : chapters // ignore: cast_nullable_to_non_nullable
@@ -211,7 +217,7 @@ return $default(_that.articleid,_that.articlename,_that.chapters);case _:
 @JsonSerializable()
 
 class _ChapterData implements ChapterData {
-  const _ChapterData({this.articleid = 0, this.articlename, final  List<ChapterRequestEntity> chapters = const <ChapterRequestEntity>[]}): _chapters = chapters;
+  const _ChapterData({this.articleid = 0, this.articlename,  List<ChapterRequestEntity> chapters = const <ChapterRequestEntity>[]}): _chapters = chapters;
   factory _ChapterData.fromJson(Map<String, dynamic> json) => _$ChapterDataFromJson(json);
 
 @override@JsonKey() final  int articleid;
@@ -237,16 +243,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ChapterData&&(identical(other.articleid, articleid) || other.articleid == articleid)&&(identical(other.articlename, articlename) || other.articlename == articlename)&&const DeepCollectionEquality().equals(other._chapters, _chapters));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ChapterData&&(identical(other.articleid, articleid) || other.articleid == articleid)&&(identical(other.articlename, articlename) || other.articlename == articlename)&&const DeepCollectionEquality().equals(other.chapters, _chapters));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,articleid,articlename,const DeepCollectionEquality().hash(_chapters));
+int get hashCode {
+    return Object.hash(runtimeType,articleid,articlename,const DeepCollectionEquality().hash(_chapters));
+}
 
 @override
 String toString() {
-  return 'ChapterData(articleid: $articleid, articlename: $articlename, chapters: $chapters)';
+    return 'ChapterData(articleid: $articleid, articlename: $articlename, chapters: $chapters)';
 }
 
 
@@ -303,16 +311,21 @@ $ChapterRequestEntityCopyWith<ChapterRequestEntity> get copyWith => _$ChapterReq
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ChapterRequestEntity&&(identical(other.articleid, articleid) || other.articleid == articleid)&&(identical(other.chapterid, chapterid) || other.chapterid == chapterid)&&(identical(other.chaptername, chaptername) || other.chaptername == chaptername)&&(identical(other.chaptertype, chaptertype) || other.chaptertype == chaptertype)&&(identical(other.words, words) || other.words == words)&&(identical(other.cover, cover) || other.cover == cover)&&const DeepCollectionEquality().equals(other.chapterList, chapterList));
+  final _this = this as ChapterRequestEntity;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ChapterRequestEntity&&(identical(other.articleid, _this.articleid) || other.articleid == _this.articleid)&&(identical(other.chapterid, _this.chapterid) || other.chapterid == _this.chapterid)&&(identical(other.chaptername, _this.chaptername) || other.chaptername == _this.chaptername)&&(identical(other.chaptertype, _this.chaptertype) || other.chaptertype == _this.chaptertype)&&(identical(other.words, _this.words) || other.words == _this.words)&&(identical(other.cover, _this.cover) || other.cover == _this.cover)&&const DeepCollectionEquality().equals(other.chapterList, _this.chapterList));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,articleid,chapterid,chaptername,chaptertype,words,cover,const DeepCollectionEquality().hash(chapterList));
+int get hashCode {
+  final _this = this as ChapterRequestEntity;
+  return Object.hash(runtimeType,_this.articleid,_this.chapterid,_this.chaptername,_this.chaptertype,_this.words,_this.cover,const DeepCollectionEquality().hash(_this.chapterList));
+}
 
 @override
 String toString() {
-  return 'ChapterRequestEntity(articleid: $articleid, chapterid: $chapterid, chaptername: $chaptername, chaptertype: $chaptertype, words: $words, cover: $cover, chapterList: $chapterList)';
+  final _this = this as ChapterRequestEntity;
+  return 'ChapterRequestEntity(articleid: ${_this.articleid}, chapterid: ${_this.chapterid}, chaptername: ${_this.chaptername}, chaptertype: ${_this.chaptertype}, words: ${_this.words}, cover: ${_this.cover}, chapterList: ${_this.chapterList})';
 }
 
 
@@ -341,7 +354,7 @@ class _$ChapterRequestEntityCopyWithImpl<$Res>
 /// Create a copy of ChapterRequestEntity
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? articleid = null,Object? chapterid = null,Object? chaptername = freezed,Object? chaptertype = null,Object? words = null,Object? cover = freezed,Object? chapterList = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(ChapterRequestEntity(
 articleid: null == articleid ? _self.articleid : articleid // ignore: cast_nullable_to_non_nullable
 as int,chapterid: null == chapterid ? _self.chapterid : chapterid // ignore: cast_nullable_to_non_nullable
 as int,chaptername: freezed == chaptername ? _self.chaptername : chaptername // ignore: cast_nullable_to_non_nullable
@@ -490,7 +503,7 @@ return $default(_that.articleid,_that.chapterid,_that.chaptername,_that.chaptert
 @JsonSerializable()
 
 class _ChapterRequestEntity extends ChapterRequestEntity {
-  const _ChapterRequestEntity({this.articleid = 0, this.chapterid = 0, this.chaptername, this.chaptertype = 0, this.words = 0, this.cover, final  List<ChapterRequestEntity>? chapterList}): _chapterList = chapterList,super._();
+  const _ChapterRequestEntity({this.articleid = 0, this.chapterid = 0, this.chaptername, this.chaptertype = 0, this.words = 0, this.cover,  List<ChapterRequestEntity>? chapterList}): _chapterList = chapterList,super._();
   factory _ChapterRequestEntity.fromJson(Map<String, dynamic> json) => _$ChapterRequestEntityFromJson(json);
 
 @override@JsonKey() final  int articleid;
@@ -522,16 +535,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ChapterRequestEntity&&(identical(other.articleid, articleid) || other.articleid == articleid)&&(identical(other.chapterid, chapterid) || other.chapterid == chapterid)&&(identical(other.chaptername, chaptername) || other.chaptername == chaptername)&&(identical(other.chaptertype, chaptertype) || other.chaptertype == chaptertype)&&(identical(other.words, words) || other.words == words)&&(identical(other.cover, cover) || other.cover == cover)&&const DeepCollectionEquality().equals(other._chapterList, _chapterList));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ChapterRequestEntity&&(identical(other.articleid, articleid) || other.articleid == articleid)&&(identical(other.chapterid, chapterid) || other.chapterid == chapterid)&&(identical(other.chaptername, chaptername) || other.chaptername == chaptername)&&(identical(other.chaptertype, chaptertype) || other.chaptertype == chaptertype)&&(identical(other.words, words) || other.words == words)&&(identical(other.cover, cover) || other.cover == cover)&&const DeepCollectionEquality().equals(other.chapterList, _chapterList));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,articleid,chapterid,chaptername,chaptertype,words,cover,const DeepCollectionEquality().hash(_chapterList));
+int get hashCode {
+    return Object.hash(runtimeType,articleid,chapterid,chaptername,chaptertype,words,cover,const DeepCollectionEquality().hash(_chapterList));
+}
 
 @override
 String toString() {
-  return 'ChapterRequestEntity(articleid: $articleid, chapterid: $chapterid, chaptername: $chaptername, chaptertype: $chaptertype, words: $words, cover: $cover, chapterList: $chapterList)';
+    return 'ChapterRequestEntity(articleid: $articleid, chapterid: $chapterid, chaptername: $chaptername, chaptertype: $chaptertype, words: $words, cover: $cover, chapterList: $chapterList)';
 }
 
 

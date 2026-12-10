@@ -13,7 +13,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
 
     await tester.pumpWidget(
-      wrapAppForTest(BiliReaderApp(dictReady: Future<void>.value())),
+      await wrapAppForTest(BiliReaderApp(dictReady: Future<void>.value())),
     );
     await tester.pumpAndSettle();
   }

@@ -3299,7 +3299,16 @@ class $$ChapterContentsTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$ChapterContentsTable, ChapterContentRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $ChapterContentsTable,
+                    ChapterContentRow
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -3482,7 +3491,16 @@ class $$ChapterCatalogsTableTableManager
                 updatedAt: updatedAt,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$ChapterCatalogsTable, ChapterCatalogRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $ChapterCatalogsTable,
+                    ChapterCatalogRow
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -3886,7 +3904,16 @@ class $$PrivateMessagesTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$PrivateMessagesTable, PrivateMessageRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $PrivateMessagesTable,
+                    PrivateMessageRow
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -4059,7 +4086,18 @@ class $$ConversationSyncsTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$ConversationSyncsTable, ConversationSyncRow>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $ConversationSyncsTable,
+                    ConversationSyncRow
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -4398,7 +4436,16 @@ class $$BookmarkRowsTableTableManager
                 updatedAt: updatedAt,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$BookmarkRowsTable, BookmarkRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $BookmarkRowsTable,
+                    BookmarkRow
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -4713,7 +4760,18 @@ class $$ReadingProgressRowsTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$ReadingProgressRowsTable, ReadingProgressRow>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $ReadingProgressRowsTable,
+                    ReadingProgressRow
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),

@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'reader_anchor.dart';
@@ -9,6 +9,7 @@ part of 'reader_anchor.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -36,16 +37,21 @@ $ReaderAnchorCopyWith<ReaderAnchor> get copyWith => _$ReaderAnchorCopyWithImpl<R
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ReaderAnchor&&(identical(other.articleId, articleId) || other.articleId == articleId)&&(identical(other.chapterId, chapterId) || other.chapterId == chapterId)&&(identical(other.chapterName, chapterName) || other.chapterName == chapterName)&&(identical(other.sourceTextOffset, sourceTextOffset) || other.sourceTextOffset == sourceTextOffset)&&(identical(other.visibleTextOffset, visibleTextOffset) || other.visibleTextOffset == visibleTextOffset)&&(identical(other.blockIndex, blockIndex) || other.blockIndex == blockIndex)&&(identical(other.blockType, blockType) || other.blockType == blockType)&&(identical(other.imageIndex, imageIndex) || other.imageIndex == imageIndex)&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl)&&(identical(other.textQuote, textQuote) || other.textQuote == textQuote)&&(identical(other.progressInChapter, progressInChapter) || other.progressInChapter == progressInChapter)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+  final _this = this as ReaderAnchor;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ReaderAnchor&&(identical(other.articleId, _this.articleId) || other.articleId == _this.articleId)&&(identical(other.chapterId, _this.chapterId) || other.chapterId == _this.chapterId)&&(identical(other.chapterName, _this.chapterName) || other.chapterName == _this.chapterName)&&(identical(other.sourceTextOffset, _this.sourceTextOffset) || other.sourceTextOffset == _this.sourceTextOffset)&&(identical(other.visibleTextOffset, _this.visibleTextOffset) || other.visibleTextOffset == _this.visibleTextOffset)&&(identical(other.blockIndex, _this.blockIndex) || other.blockIndex == _this.blockIndex)&&(identical(other.blockType, _this.blockType) || other.blockType == _this.blockType)&&(identical(other.imageIndex, _this.imageIndex) || other.imageIndex == _this.imageIndex)&&(identical(other.imageUrl, _this.imageUrl) || other.imageUrl == _this.imageUrl)&&(identical(other.textQuote, _this.textQuote) || other.textQuote == _this.textQuote)&&(identical(other.progressInChapter, _this.progressInChapter) || other.progressInChapter == _this.progressInChapter)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,articleId,chapterId,chapterName,sourceTextOffset,visibleTextOffset,blockIndex,blockType,imageIndex,imageUrl,textQuote,progressInChapter,createdAt,updatedAt);
+int get hashCode {
+  final _this = this as ReaderAnchor;
+  return Object.hash(runtimeType,_this.articleId,_this.chapterId,_this.chapterName,_this.sourceTextOffset,_this.visibleTextOffset,_this.blockIndex,_this.blockType,_this.imageIndex,_this.imageUrl,_this.textQuote,_this.progressInChapter,_this.createdAt,_this.updatedAt);
+}
 
 @override
 String toString() {
-  return 'ReaderAnchor(articleId: $articleId, chapterId: $chapterId, chapterName: $chapterName, sourceTextOffset: $sourceTextOffset, visibleTextOffset: $visibleTextOffset, blockIndex: $blockIndex, blockType: $blockType, imageIndex: $imageIndex, imageUrl: $imageUrl, textQuote: $textQuote, progressInChapter: $progressInChapter, createdAt: $createdAt, updatedAt: $updatedAt)';
+  final _this = this as ReaderAnchor;
+  return 'ReaderAnchor(articleId: ${_this.articleId}, chapterId: ${_this.chapterId}, chapterName: ${_this.chapterName}, sourceTextOffset: ${_this.sourceTextOffset}, visibleTextOffset: ${_this.visibleTextOffset}, blockIndex: ${_this.blockIndex}, blockType: ${_this.blockType}, imageIndex: ${_this.imageIndex}, imageUrl: ${_this.imageUrl}, textQuote: ${_this.textQuote}, progressInChapter: ${_this.progressInChapter}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt})';
 }
 
 
@@ -74,7 +80,7 @@ class _$ReaderAnchorCopyWithImpl<$Res>
 /// Create a copy of ReaderAnchor
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? articleId = null,Object? chapterId = null,Object? chapterName = null,Object? sourceTextOffset = null,Object? visibleTextOffset = null,Object? blockIndex = null,Object? blockType = null,Object? imageIndex = freezed,Object? imageUrl = freezed,Object? textQuote = null,Object? progressInChapter = null,Object? createdAt = null,Object? updatedAt = null,}) {
-  return _then(_self.copyWith(
+  return _then(ReaderAnchor(
 articleId: null == articleId ? _self.articleId : articleId // ignore: cast_nullable_to_non_nullable
 as int,chapterId: null == chapterId ? _self.chapterId : chapterId // ignore: cast_nullable_to_non_nullable
 as int,chapterName: null == chapterName ? _self.chapterName : chapterName // ignore: cast_nullable_to_non_nullable
@@ -267,16 +273,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ReaderAnchor&&(identical(other.articleId, articleId) || other.articleId == articleId)&&(identical(other.chapterId, chapterId) || other.chapterId == chapterId)&&(identical(other.chapterName, chapterName) || other.chapterName == chapterName)&&(identical(other.sourceTextOffset, sourceTextOffset) || other.sourceTextOffset == sourceTextOffset)&&(identical(other.visibleTextOffset, visibleTextOffset) || other.visibleTextOffset == visibleTextOffset)&&(identical(other.blockIndex, blockIndex) || other.blockIndex == blockIndex)&&(identical(other.blockType, blockType) || other.blockType == blockType)&&(identical(other.imageIndex, imageIndex) || other.imageIndex == imageIndex)&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl)&&(identical(other.textQuote, textQuote) || other.textQuote == textQuote)&&(identical(other.progressInChapter, progressInChapter) || other.progressInChapter == progressInChapter)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ReaderAnchor&&(identical(other.articleId, articleId) || other.articleId == articleId)&&(identical(other.chapterId, chapterId) || other.chapterId == chapterId)&&(identical(other.chapterName, chapterName) || other.chapterName == chapterName)&&(identical(other.sourceTextOffset, sourceTextOffset) || other.sourceTextOffset == sourceTextOffset)&&(identical(other.visibleTextOffset, visibleTextOffset) || other.visibleTextOffset == visibleTextOffset)&&(identical(other.blockIndex, blockIndex) || other.blockIndex == blockIndex)&&(identical(other.blockType, blockType) || other.blockType == blockType)&&(identical(other.imageIndex, imageIndex) || other.imageIndex == imageIndex)&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl)&&(identical(other.textQuote, textQuote) || other.textQuote == textQuote)&&(identical(other.progressInChapter, progressInChapter) || other.progressInChapter == progressInChapter)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,articleId,chapterId,chapterName,sourceTextOffset,visibleTextOffset,blockIndex,blockType,imageIndex,imageUrl,textQuote,progressInChapter,createdAt,updatedAt);
+int get hashCode {
+    return Object.hash(runtimeType,articleId,chapterId,chapterName,sourceTextOffset,visibleTextOffset,blockIndex,blockType,imageIndex,imageUrl,textQuote,progressInChapter,createdAt,updatedAt);
+}
 
 @override
 String toString() {
-  return 'ReaderAnchor(articleId: $articleId, chapterId: $chapterId, chapterName: $chapterName, sourceTextOffset: $sourceTextOffset, visibleTextOffset: $visibleTextOffset, blockIndex: $blockIndex, blockType: $blockType, imageIndex: $imageIndex, imageUrl: $imageUrl, textQuote: $textQuote, progressInChapter: $progressInChapter, createdAt: $createdAt, updatedAt: $updatedAt)';
+    return 'ReaderAnchor(articleId: $articleId, chapterId: $chapterId, chapterName: $chapterName, sourceTextOffset: $sourceTextOffset, visibleTextOffset: $visibleTextOffset, blockIndex: $blockIndex, blockType: $blockType, imageIndex: $imageIndex, imageUrl: $imageUrl, textQuote: $textQuote, progressInChapter: $progressInChapter, createdAt: $createdAt, updatedAt: $updatedAt)';
 }
 
 

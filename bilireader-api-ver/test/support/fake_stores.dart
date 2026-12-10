@@ -1,6 +1,7 @@
 import 'package:bilireader/core/network/api_result.dart';
 import 'package:bilireader/core/storage/session_store.dart';
 import 'package:bilireader/core/storage/token_store.dart';
+import 'package:bilireader/core/version/domain/version_source.dart';
 import 'package:bilireader/features/system/domain/feedback_options.dart';
 import 'package:bilireader/features/system/domain/system_entities.dart';
 import 'package:bilireader/features/system/domain/system_repository.dart';
@@ -49,6 +50,26 @@ class FakeSessionStore implements SessionStore {
   Future<void> clear() async {
     uid = null;
     groupId = null;
+  }
+}
+
+/// 記憶體版 VersionSource：回傳指定版本名稱並累計呼叫次數；[transportFailures]
+/// 指定前 N 次呼叫擲傳輸層錯誤（模擬 CDN 連線失敗）。
+class FakeVersionSource implements VersionSource {
+  FakeVersionSource({this.name, this.transportFailures = 0});
+
+  String? name;
+  int transportFailures;
+  int calls = 0;
+
+  @override
+  Future<String?> fetchLatestVersionName() async {
+    calls++;
+    if (transportFailures > 0) {
+      transportFailures--;
+      throw Exception('cdn transport failure');
+    }
+    return name;
   }
 }
 

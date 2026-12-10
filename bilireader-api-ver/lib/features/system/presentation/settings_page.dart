@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../core/constants/api_constants.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../core/router/auth_controller.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
+import '../../../core/version/version_providers.dart';
 import '../../auth/data/auth_providers.dart';
 import '../../auth/presentation/current_user_provider.dart';
 
@@ -38,7 +38,7 @@ class SettingsPage extends ConsumerWidget {
           _SettingsRow(
             icon: Icons.info_outline,
             label: '版本',
-            value: 'v${ApiConstants.appVersionName}',
+            value: 'v${ref.watch(appVersionStoreProvider).current.name}',
             onTap: () => context.pushNamed(AppRoutes.changelogName),
           ),
           Padding(

@@ -16,7 +16,7 @@ class AppWebSocket {
   AppWebSocket({
     required this.url,
     required this.tokenProvider,
-    this.extraHeaders = const <String, String>{},
+    this.extraHeaders = _noExtraHeaders,
     this.pingInterval = const Duration(seconds: 25),
     IOWebSocketChannel Function(
       Uri url,
@@ -31,9 +31,12 @@ class AppWebSocket {
   /// 目前 token 來源（AuthSessionManager.currentToken）；null/空 → 不連線。
   final String? Function() tokenProvider;
 
-  /// 額外 header（App-Version-Name / X-Device-Model / X-OS-Version）。
-  final Map<String, String> extraHeaders;
+  /// 額外 header 來源（App-Version-*）。每次實際連線（含自動重連）現取，
+  /// 因此版本刷新後的新連線即用新值、既有連線不強制斷線（定案）。
+  final Map<String, String> Function() extraHeaders;
   final Duration pingInterval;
+
+  static Map<String, String> _noExtraHeaders() => const <String, String>{};
 
   final IOWebSocketChannel Function(Uri, Map<String, dynamic>, Duration)
   _connector;
@@ -87,7 +90,7 @@ class AppWebSocket {
     try {
       final IOWebSocketChannel channel = _connector(
         Uri.parse(url),
-        <String, dynamic>{'Authorization': token, ...extraHeaders},
+        <String, dynamic>{'Authorization': token, ...extraHeaders()},
         pingInterval,
       );
       _channel = channel;

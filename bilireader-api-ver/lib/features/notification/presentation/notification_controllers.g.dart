@@ -118,7 +118,7 @@ final class NotificationListControllerProvider
 }
 
 String _$notificationListControllerHash() =>
-    r'515d4da6896ef41fa42859c3cb6572df6cfd001d';
+    r'5986fd1b5dbb0ed8b87f835acfecf316cbad9578';
 
 /// 通知列表（依分類）。連上 notice WebSocket；收到新通知/未讀變更即刷新（doc 08）。
 

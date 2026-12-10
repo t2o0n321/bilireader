@@ -52,18 +52,21 @@ final class ChangelogProvider
 
 String _$changelogHash() => r'a22aefbd7256552ff65fc7a51b3967cd0d6a4b41';
 
-/// App 啟動流程協調（版本檢查 / 啟動公告去重 / 每日自動簽到）+ 開啟外部連結。
-/// 皆比照原 App `MainActivity` / `AutoSignInManager` 行為（§11 ⑧）。
+/// App 啟動流程協調（啟動公告去重 / 每日自動簽到）+ 開啟外部連結。
+/// 皆比照原 App `MainActivity` / `AutoSignInManager` 行為（§11 ⑧）；版本檢查閘門
+/// 已隨強制升級擋路移除（定案）。
 
 @ProviderFor(SystemStartup)
 final systemStartupProvider = SystemStartupProvider._();
 
-/// App 啟動流程協調（版本檢查 / 啟動公告去重 / 每日自動簽到）+ 開啟外部連結。
-/// 皆比照原 App `MainActivity` / `AutoSignInManager` 行為（§11 ⑧）。
+/// App 啟動流程協調（啟動公告去重 / 每日自動簽到）+ 開啟外部連結。
+/// 皆比照原 App `MainActivity` / `AutoSignInManager` 行為（§11 ⑧）；版本檢查閘門
+/// 已隨強制升級擋路移除（定案）。
 final class SystemStartupProvider
     extends $NotifierProvider<SystemStartup, void> {
-  /// App 啟動流程協調（版本檢查 / 啟動公告去重 / 每日自動簽到）+ 開啟外部連結。
-  /// 皆比照原 App `MainActivity` / `AutoSignInManager` 行為（§11 ⑧）。
+  /// App 啟動流程協調（啟動公告去重 / 每日自動簽到）+ 開啟外部連結。
+  /// 皆比照原 App `MainActivity` / `AutoSignInManager` 行為（§11 ⑧）；版本檢查閘門
+  /// 已隨強制升級擋路移除（定案）。
   SystemStartupProvider._()
     : super(
         from: null,
@@ -91,10 +94,11 @@ final class SystemStartupProvider
   }
 }
 
-String _$systemStartupHash() => r'35c4566e4ed88c2fea5facf57252252abc2e9fb6';
+String _$systemStartupHash() => r'2649a104d657f42acf33fc463fd6b3d5d5884bf9';
 
-/// App 啟動流程協調（版本檢查 / 啟動公告去重 / 每日自動簽到）+ 開啟外部連結。
-/// 皆比照原 App `MainActivity` / `AutoSignInManager` 行為（§11 ⑧）。
+/// App 啟動流程協調（啟動公告去重 / 每日自動簽到）+ 開啟外部連結。
+/// 皆比照原 App `MainActivity` / `AutoSignInManager` 行為（§11 ⑧）；版本檢查閘門
+/// 已隨強制升級擋路移除（定案）。
 
 abstract class _$SystemStartup extends $Notifier<void> {
   void build();

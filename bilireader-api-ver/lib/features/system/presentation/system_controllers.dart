@@ -9,6 +9,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../core/di/infra_providers.dart';
 import '../../../core/network/api_result.dart';
 import '../../../core/router/auth_controller.dart';
+import '../../../core/version/version_providers.dart';
 import '../../reader/reading_progress_providers.dart'
     show currentOwnerUidProvider;
 import '../data/system_providers.dart';
@@ -48,6 +49,10 @@ class SystemStartup extends _$SystemStartup {
   }
 
   /// 取得「應顯示」的啟動公告（以 identityKey 為 key、內容簽章比對）；無或已看過回 null。
+  ///
+  /// 順帶處理版本情報來源①（定案）：公告回應的 latestVersionCode /
+  /// latestVersionName 非空就回寫版本 store（既有請求、零新增請求；公告即使已看過
+  /// 或無內容也回寫，之後 REST 與 WS 版頭即用新值）。
   Future<StartupAnnouncement?> announcementIfNew() async {
     final ApiResult<StartupAnnouncement?> res = await ref
         .read(systemRepositoryProvider)
@@ -55,6 +60,14 @@ class SystemStartup extends _$SystemStartup {
     final StartupAnnouncement? ann = res is ApiSuccess<StartupAnnouncement?>
         ? res.data
         : null;
+    if (ann != null) {
+      await ref
+          .read(versionRefresherProvider)
+          .applyAnnouncementVersion(
+            versionName: ann.latestVersionName,
+            versionCode: ann.latestVersionCode,
+          );
+    }
     if (ann == null || !ann.hasContent) {
       return null;
     }

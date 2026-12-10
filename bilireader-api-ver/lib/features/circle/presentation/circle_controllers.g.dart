@@ -131,7 +131,7 @@ final class CircleFeedControllerProvider
 }
 
 String _$circleFeedControllerHash() =>
-    r'9fd020e6d57ab3a4aa175e14ab3e4337752637dc';
+    r'b72bfde35e3545a3777ba2b47fa92d7bc8bccab5';
 
 abstract class _$CircleFeedController extends $AsyncNotifier<CircleFeedState> {
   FutureOr<CircleFeedState> build();
@@ -282,7 +282,7 @@ final class CircleRepliesControllerProvider
 }
 
 String _$circleRepliesControllerHash() =>
-    r'577db43e5feb577b73b38d24657802aa754e505f';
+    r'fc4817536bfbb147d516cbc5a65d8fd71213617a';
 
 /// 貼文回覆（`circle/replies`，分頁累積）。
 

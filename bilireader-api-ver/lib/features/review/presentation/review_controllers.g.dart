@@ -108,7 +108,7 @@ final class ReviewListControllerProvider
 }
 
 String _$reviewListControllerHash() =>
-    r'99f75ae476ebd8a16ceb89ba30540d4682e956b7';
+    r'2bf9f456ad3cac5dc0ba22d6041846fc7fbd5d5d';
 
 final class ReviewListControllerFamily extends $Family
     with

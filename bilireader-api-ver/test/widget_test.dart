@@ -11,7 +11,7 @@ void main() {
   testWidgets('App 啟動並顯示書城分頁（smoke test）', (WidgetTester tester) async {
     // dictReady 傳已完成 Future → splash gate 立即進入路由 App。
     await tester.pumpWidget(
-      wrapAppForTest(BiliReaderApp(dictReady: Future<void>.value())),
+      await wrapAppForTest(BiliReaderApp(dictReady: Future<void>.value())),
     );
     await tester.pumpAndSettle();
 
@@ -23,7 +23,7 @@ void main() {
   testWidgets('字典未就緒時顯示 splash，就緒後進入書城', (WidgetTester tester) async {
     final Completer<void> gate = Completer<void>();
     await tester.pumpWidget(
-      wrapAppForTest(BiliReaderApp(dictReady: gate.future)),
+      await wrapAppForTest(BiliReaderApp(dictReady: gate.future)),
     );
     await tester.pump();
     // 字典載入中 → splash（品牌字 + 尚無書城分頁）。

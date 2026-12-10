@@ -52,18 +52,24 @@ final class HotSearchKeywordsProvider
 
 String _$hotSearchKeywordsHash() => r'ed33434170ad0d5ffe163b3560c6333e788a8d91';
 
-/// 本機搜尋歷史（規範：搜尋歷史為本機 SharedPreferences，非 API）。
 /// 以繁體保存使用者輸入；最多 [_maxHistory] 筆，最新在前。
+///
+/// 改以 JSON 保存 `updatedAt` 時間戳（供日後「最近優先」以外的整理）；state 仍暴露
+/// 查詢字串清單（UI 視覺零變化）。舊版 `List<String>` 自動遷移（updatedAt 補 0）。
 
 @ProviderFor(SearchHistory)
 final searchHistoryProvider = SearchHistoryProvider._();
 
-/// 本機搜尋歷史（規範：搜尋歷史為本機 SharedPreferences，非 API）。
 /// 以繁體保存使用者輸入；最多 [_maxHistory] 筆，最新在前。
+///
+/// 改以 JSON 保存 `updatedAt` 時間戳（供日後「最近優先」以外的整理）；state 仍暴露
+/// 查詢字串清單（UI 視覺零變化）。舊版 `List<String>` 自動遷移（updatedAt 補 0）。
 final class SearchHistoryProvider
     extends $NotifierProvider<SearchHistory, List<String>> {
-  /// 本機搜尋歷史（規範：搜尋歷史為本機 SharedPreferences，非 API）。
   /// 以繁體保存使用者輸入；最多 [_maxHistory] 筆，最新在前。
+  ///
+  /// 改以 JSON 保存 `updatedAt` 時間戳（供日後「最近優先」以外的整理）；state 仍暴露
+  /// 查詢字串清單（UI 視覺零變化）。舊版 `List<String>` 自動遷移（updatedAt 補 0）。
   SearchHistoryProvider._()
     : super(
         from: null,
@@ -91,10 +97,12 @@ final class SearchHistoryProvider
   }
 }
 
-String _$searchHistoryHash() => r'aea987a56212eac7aec7b5598fbc609c5b738fe7';
+String _$searchHistoryHash() => r'343e08238bf1caa8192ee0fd49ed996e2c51ffbb';
 
-/// 本機搜尋歷史（規範：搜尋歷史為本機 SharedPreferences，非 API）。
 /// 以繁體保存使用者輸入；最多 [_maxHistory] 筆，最新在前。
+///
+/// 改以 JSON 保存 `updatedAt` 時間戳（供日後「最近優先」以外的整理）；state 仍暴露
+/// 查詢字串清單（UI 視覺零變化）。舊版 `List<String>` 自動遷移（updatedAt 補 0）。
 
 abstract class _$SearchHistory extends $Notifier<List<String>> {
   List<String> build();
@@ -167,7 +175,7 @@ final class SearchResultsControllerProvider
 }
 
 String _$searchResultsControllerHash() =>
-    r'94163808bd4a3aa8ba9239280377cf9b03f5b966';
+    r'1fe30a5d3695136236219197e29081bd269a21c5';
 
 /// 搜尋結果控制器：`submit` 打第一頁（含繁→簡 fallback），`loadMore` 沿用 variant。
 ///

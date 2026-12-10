@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'review_dtos.dart';
@@ -9,6 +9,7 @@ part of 'review_dtos.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $BookReviewItemDtoCopyWith<BookReviewItemDto> get copyWith => _$BookReviewItemDt
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BookReviewItemDto&&(identical(other.topicid, topicid) || other.topicid == topicid)&&(identical(other.articleid, articleid) || other.articleid == articleid)&&(identical(other.avatar, avatar) || other.avatar == avatar)&&(identical(other.avatarUrl, avatarUrl) || other.avatarUrl == avatarUrl)&&(identical(other.poster, poster) || other.poster == poster)&&(identical(other.posterLevel, posterLevel) || other.posterLevel == posterLevel)&&(identical(other.title, title) || other.title == title)&&(identical(other.content, content) || other.content == content)&&(identical(other.likeNum, likeNum) || other.likeNum == likeNum)&&(identical(other.badNum, badNum) || other.badNum == badNum)&&(identical(other.myReaction, myReaction) || other.myReaction == myReaction)&&(identical(other.replies, replies) || other.replies == replies)&&(identical(other.posttime, posttime) || other.posttime == posttime)&&(identical(other.ispoiler, ispoiler) || other.ispoiler == ispoiler)&&(identical(other.isgood, isgood) || other.isgood == isgood)&&(identical(other.istop, istop) || other.istop == istop)&&(identical(other.views, views) || other.views == views));
+  final _this = this as BookReviewItemDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BookReviewItemDto&&(identical(other.topicid, _this.topicid) || other.topicid == _this.topicid)&&(identical(other.articleid, _this.articleid) || other.articleid == _this.articleid)&&(identical(other.avatar, _this.avatar) || other.avatar == _this.avatar)&&(identical(other.avatarUrl, _this.avatarUrl) || other.avatarUrl == _this.avatarUrl)&&(identical(other.poster, _this.poster) || other.poster == _this.poster)&&(identical(other.posterLevel, _this.posterLevel) || other.posterLevel == _this.posterLevel)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.content, _this.content) || other.content == _this.content)&&(identical(other.likeNum, _this.likeNum) || other.likeNum == _this.likeNum)&&(identical(other.badNum, _this.badNum) || other.badNum == _this.badNum)&&(identical(other.myReaction, _this.myReaction) || other.myReaction == _this.myReaction)&&(identical(other.replies, _this.replies) || other.replies == _this.replies)&&(identical(other.posttime, _this.posttime) || other.posttime == _this.posttime)&&(identical(other.ispoiler, _this.ispoiler) || other.ispoiler == _this.ispoiler)&&(identical(other.isgood, _this.isgood) || other.isgood == _this.isgood)&&(identical(other.istop, _this.istop) || other.istop == _this.istop)&&(identical(other.views, _this.views) || other.views == _this.views));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,topicid,articleid,avatar,avatarUrl,poster,posterLevel,title,content,likeNum,badNum,myReaction,replies,posttime,ispoiler,isgood,istop,views);
+int get hashCode {
+  final _this = this as BookReviewItemDto;
+  return Object.hash(runtimeType,_this.topicid,_this.articleid,_this.avatar,_this.avatarUrl,_this.poster,_this.posterLevel,_this.title,_this.content,_this.likeNum,_this.badNum,_this.myReaction,_this.replies,_this.posttime,_this.ispoiler,_this.isgood,_this.istop,_this.views);
+}
 
 @override
 String toString() {
-  return 'BookReviewItemDto(topicid: $topicid, articleid: $articleid, avatar: $avatar, avatarUrl: $avatarUrl, poster: $poster, posterLevel: $posterLevel, title: $title, content: $content, likeNum: $likeNum, badNum: $badNum, myReaction: $myReaction, replies: $replies, posttime: $posttime, ispoiler: $ispoiler, isgood: $isgood, istop: $istop, views: $views)';
+  final _this = this as BookReviewItemDto;
+  return 'BookReviewItemDto(topicid: ${_this.topicid}, articleid: ${_this.articleid}, avatar: ${_this.avatar}, avatarUrl: ${_this.avatarUrl}, poster: ${_this.poster}, posterLevel: ${_this.posterLevel}, title: ${_this.title}, content: ${_this.content}, likeNum: ${_this.likeNum}, badNum: ${_this.badNum}, myReaction: ${_this.myReaction}, replies: ${_this.replies}, posttime: ${_this.posttime}, ispoiler: ${_this.ispoiler}, isgood: ${_this.isgood}, istop: ${_this.istop}, views: ${_this.views})';
 }
 
 
@@ -66,7 +72,7 @@ class _$BookReviewItemDtoCopyWithImpl<$Res>
 /// Create a copy of BookReviewItemDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? topicid = null,Object? articleid = null,Object? avatar = freezed,Object? avatarUrl = freezed,Object? poster = freezed,Object? posterLevel = freezed,Object? title = freezed,Object? content = freezed,Object? likeNum = null,Object? badNum = null,Object? myReaction = null,Object? replies = null,Object? posttime = null,Object? ispoiler = null,Object? isgood = null,Object? istop = null,Object? views = null,}) {
-  return _then(_self.copyWith(
+  return _then(BookReviewItemDto(
 topicid: null == topicid ? _self.topicid : topicid // ignore: cast_nullable_to_non_nullable
 as int,articleid: null == articleid ? _self.articleid : articleid // ignore: cast_nullable_to_non_nullable
 as int,avatar: freezed == avatar ? _self.avatar : avatar // ignore: cast_nullable_to_non_nullable
@@ -259,16 +265,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _BookReviewItemDto&&(identical(other.topicid, topicid) || other.topicid == topicid)&&(identical(other.articleid, articleid) || other.articleid == articleid)&&(identical(other.avatar, avatar) || other.avatar == avatar)&&(identical(other.avatarUrl, avatarUrl) || other.avatarUrl == avatarUrl)&&(identical(other.poster, poster) || other.poster == poster)&&(identical(other.posterLevel, posterLevel) || other.posterLevel == posterLevel)&&(identical(other.title, title) || other.title == title)&&(identical(other.content, content) || other.content == content)&&(identical(other.likeNum, likeNum) || other.likeNum == likeNum)&&(identical(other.badNum, badNum) || other.badNum == badNum)&&(identical(other.myReaction, myReaction) || other.myReaction == myReaction)&&(identical(other.replies, replies) || other.replies == replies)&&(identical(other.posttime, posttime) || other.posttime == posttime)&&(identical(other.ispoiler, ispoiler) || other.ispoiler == ispoiler)&&(identical(other.isgood, isgood) || other.isgood == isgood)&&(identical(other.istop, istop) || other.istop == istop)&&(identical(other.views, views) || other.views == views));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BookReviewItemDto&&(identical(other.topicid, topicid) || other.topicid == topicid)&&(identical(other.articleid, articleid) || other.articleid == articleid)&&(identical(other.avatar, avatar) || other.avatar == avatar)&&(identical(other.avatarUrl, avatarUrl) || other.avatarUrl == avatarUrl)&&(identical(other.poster, poster) || other.poster == poster)&&(identical(other.posterLevel, posterLevel) || other.posterLevel == posterLevel)&&(identical(other.title, title) || other.title == title)&&(identical(other.content, content) || other.content == content)&&(identical(other.likeNum, likeNum) || other.likeNum == likeNum)&&(identical(other.badNum, badNum) || other.badNum == badNum)&&(identical(other.myReaction, myReaction) || other.myReaction == myReaction)&&(identical(other.replies, replies) || other.replies == replies)&&(identical(other.posttime, posttime) || other.posttime == posttime)&&(identical(other.ispoiler, ispoiler) || other.ispoiler == ispoiler)&&(identical(other.isgood, isgood) || other.isgood == isgood)&&(identical(other.istop, istop) || other.istop == istop)&&(identical(other.views, views) || other.views == views));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,topicid,articleid,avatar,avatarUrl,poster,posterLevel,title,content,likeNum,badNum,myReaction,replies,posttime,ispoiler,isgood,istop,views);
+int get hashCode {
+    return Object.hash(runtimeType,topicid,articleid,avatar,avatarUrl,poster,posterLevel,title,content,likeNum,badNum,myReaction,replies,posttime,ispoiler,isgood,istop,views);
+}
 
 @override
 String toString() {
-  return 'BookReviewItemDto(topicid: $topicid, articleid: $articleid, avatar: $avatar, avatarUrl: $avatarUrl, poster: $poster, posterLevel: $posterLevel, title: $title, content: $content, likeNum: $likeNum, badNum: $badNum, myReaction: $myReaction, replies: $replies, posttime: $posttime, ispoiler: $ispoiler, isgood: $isgood, istop: $istop, views: $views)';
+    return 'BookReviewItemDto(topicid: $topicid, articleid: $articleid, avatar: $avatar, avatarUrl: $avatarUrl, poster: $poster, posterLevel: $posterLevel, title: $title, content: $content, likeNum: $likeNum, badNum: $badNum, myReaction: $myReaction, replies: $replies, posttime: $posttime, ispoiler: $ispoiler, isgood: $isgood, istop: $istop, views: $views)';
 }
 
 
@@ -339,16 +347,21 @@ $BookReplyItemDtoCopyWith<BookReplyItemDto> get copyWith => _$BookReplyItemDtoCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BookReplyItemDto&&(identical(other.postid, postid) || other.postid == postid)&&(identical(other.avatar, avatar) || other.avatar == avatar)&&(identical(other.avatarUrl, avatarUrl) || other.avatarUrl == avatarUrl)&&(identical(other.poster, poster) || other.poster == poster)&&(identical(other.posterLevel, posterLevel) || other.posterLevel == posterLevel)&&(identical(other.posttext, posttext) || other.posttext == posttext)&&(identical(other.likeNum, likeNum) || other.likeNum == likeNum)&&(identical(other.badNum, badNum) || other.badNum == badNum)&&(identical(other.myReaction, myReaction) || other.myReaction == myReaction)&&(identical(other.posttime, posttime) || other.posttime == posttime)&&(identical(other.replyToPoster, replyToPoster) || other.replyToPoster == replyToPoster)&&(identical(other.topicid, topicid) || other.topicid == topicid));
+  final _this = this as BookReplyItemDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BookReplyItemDto&&(identical(other.postid, _this.postid) || other.postid == _this.postid)&&(identical(other.avatar, _this.avatar) || other.avatar == _this.avatar)&&(identical(other.avatarUrl, _this.avatarUrl) || other.avatarUrl == _this.avatarUrl)&&(identical(other.poster, _this.poster) || other.poster == _this.poster)&&(identical(other.posterLevel, _this.posterLevel) || other.posterLevel == _this.posterLevel)&&(identical(other.posttext, _this.posttext) || other.posttext == _this.posttext)&&(identical(other.likeNum, _this.likeNum) || other.likeNum == _this.likeNum)&&(identical(other.badNum, _this.badNum) || other.badNum == _this.badNum)&&(identical(other.myReaction, _this.myReaction) || other.myReaction == _this.myReaction)&&(identical(other.posttime, _this.posttime) || other.posttime == _this.posttime)&&(identical(other.replyToPoster, _this.replyToPoster) || other.replyToPoster == _this.replyToPoster)&&(identical(other.topicid, _this.topicid) || other.topicid == _this.topicid));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,postid,avatar,avatarUrl,poster,posterLevel,posttext,likeNum,badNum,myReaction,posttime,replyToPoster,topicid);
+int get hashCode {
+  final _this = this as BookReplyItemDto;
+  return Object.hash(runtimeType,_this.postid,_this.avatar,_this.avatarUrl,_this.poster,_this.posterLevel,_this.posttext,_this.likeNum,_this.badNum,_this.myReaction,_this.posttime,_this.replyToPoster,_this.topicid);
+}
 
 @override
 String toString() {
-  return 'BookReplyItemDto(postid: $postid, avatar: $avatar, avatarUrl: $avatarUrl, poster: $poster, posterLevel: $posterLevel, posttext: $posttext, likeNum: $likeNum, badNum: $badNum, myReaction: $myReaction, posttime: $posttime, replyToPoster: $replyToPoster, topicid: $topicid)';
+  final _this = this as BookReplyItemDto;
+  return 'BookReplyItemDto(postid: ${_this.postid}, avatar: ${_this.avatar}, avatarUrl: ${_this.avatarUrl}, poster: ${_this.poster}, posterLevel: ${_this.posterLevel}, posttext: ${_this.posttext}, likeNum: ${_this.likeNum}, badNum: ${_this.badNum}, myReaction: ${_this.myReaction}, posttime: ${_this.posttime}, replyToPoster: ${_this.replyToPoster}, topicid: ${_this.topicid})';
 }
 
 
@@ -377,7 +390,7 @@ class _$BookReplyItemDtoCopyWithImpl<$Res>
 /// Create a copy of BookReplyItemDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? postid = null,Object? avatar = freezed,Object? avatarUrl = freezed,Object? poster = freezed,Object? posterLevel = freezed,Object? posttext = freezed,Object? likeNum = null,Object? badNum = null,Object? myReaction = null,Object? posttime = null,Object? replyToPoster = freezed,Object? topicid = null,}) {
-  return _then(_self.copyWith(
+  return _then(BookReplyItemDto(
 postid: null == postid ? _self.postid : postid // ignore: cast_nullable_to_non_nullable
 as int,avatar: freezed == avatar ? _self.avatar : avatar // ignore: cast_nullable_to_non_nullable
 as int?,avatarUrl: freezed == avatarUrl ? _self.avatarUrl : avatarUrl // ignore: cast_nullable_to_non_nullable
@@ -560,16 +573,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _BookReplyItemDto&&(identical(other.postid, postid) || other.postid == postid)&&(identical(other.avatar, avatar) || other.avatar == avatar)&&(identical(other.avatarUrl, avatarUrl) || other.avatarUrl == avatarUrl)&&(identical(other.poster, poster) || other.poster == poster)&&(identical(other.posterLevel, posterLevel) || other.posterLevel == posterLevel)&&(identical(other.posttext, posttext) || other.posttext == posttext)&&(identical(other.likeNum, likeNum) || other.likeNum == likeNum)&&(identical(other.badNum, badNum) || other.badNum == badNum)&&(identical(other.myReaction, myReaction) || other.myReaction == myReaction)&&(identical(other.posttime, posttime) || other.posttime == posttime)&&(identical(other.replyToPoster, replyToPoster) || other.replyToPoster == replyToPoster)&&(identical(other.topicid, topicid) || other.topicid == topicid));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BookReplyItemDto&&(identical(other.postid, postid) || other.postid == postid)&&(identical(other.avatar, avatar) || other.avatar == avatar)&&(identical(other.avatarUrl, avatarUrl) || other.avatarUrl == avatarUrl)&&(identical(other.poster, poster) || other.poster == poster)&&(identical(other.posterLevel, posterLevel) || other.posterLevel == posterLevel)&&(identical(other.posttext, posttext) || other.posttext == posttext)&&(identical(other.likeNum, likeNum) || other.likeNum == likeNum)&&(identical(other.badNum, badNum) || other.badNum == badNum)&&(identical(other.myReaction, myReaction) || other.myReaction == myReaction)&&(identical(other.posttime, posttime) || other.posttime == posttime)&&(identical(other.replyToPoster, replyToPoster) || other.replyToPoster == replyToPoster)&&(identical(other.topicid, topicid) || other.topicid == topicid));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,postid,avatar,avatarUrl,poster,posterLevel,posttext,likeNum,badNum,myReaction,posttime,replyToPoster,topicid);
+int get hashCode {
+    return Object.hash(runtimeType,postid,avatar,avatarUrl,poster,posterLevel,posttext,likeNum,badNum,myReaction,posttime,replyToPoster,topicid);
+}
 
 @override
 String toString() {
-  return 'BookReplyItemDto(postid: $postid, avatar: $avatar, avatarUrl: $avatarUrl, poster: $poster, posterLevel: $posterLevel, posttext: $posttext, likeNum: $likeNum, badNum: $badNum, myReaction: $myReaction, posttime: $posttime, replyToPoster: $replyToPoster, topicid: $topicid)';
+    return 'BookReplyItemDto(postid: $postid, avatar: $avatar, avatarUrl: $avatarUrl, poster: $poster, posterLevel: $posterLevel, posttext: $posttext, likeNum: $likeNum, badNum: $badNum, myReaction: $myReaction, posttime: $posttime, replyToPoster: $replyToPoster, topicid: $topicid)';
 }
 
 
@@ -635,16 +650,21 @@ $BookReviewListDataDtoCopyWith<BookReviewListDataDto> get copyWith => _$BookRevi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BookReviewListDataDto&&const DeepCollectionEquality().equals(other.list, list)&&(identical(other.pageNum, pageNum) || other.pageNum == pageNum)&&(identical(other.pageSize, pageSize) || other.pageSize == pageSize)&&(identical(other.pages, pages) || other.pages == pages)&&(identical(other.total, total) || other.total == total));
+  final _this = this as BookReviewListDataDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BookReviewListDataDto&&const DeepCollectionEquality().equals(other.list, _this.list)&&(identical(other.pageNum, _this.pageNum) || other.pageNum == _this.pageNum)&&(identical(other.pageSize, _this.pageSize) || other.pageSize == _this.pageSize)&&(identical(other.pages, _this.pages) || other.pages == _this.pages)&&(identical(other.total, _this.total) || other.total == _this.total));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(list),pageNum,pageSize,pages,total);
+int get hashCode {
+  final _this = this as BookReviewListDataDto;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.list),_this.pageNum,_this.pageSize,_this.pages,_this.total);
+}
 
 @override
 String toString() {
-  return 'BookReviewListDataDto(list: $list, pageNum: $pageNum, pageSize: $pageSize, pages: $pages, total: $total)';
+  final _this = this as BookReviewListDataDto;
+  return 'BookReviewListDataDto(list: ${_this.list}, pageNum: ${_this.pageNum}, pageSize: ${_this.pageSize}, pages: ${_this.pages}, total: ${_this.total})';
 }
 
 
@@ -673,7 +693,7 @@ class _$BookReviewListDataDtoCopyWithImpl<$Res>
 /// Create a copy of BookReviewListDataDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? list = null,Object? pageNum = null,Object? pageSize = null,Object? pages = null,Object? total = null,}) {
-  return _then(_self.copyWith(
+  return _then(BookReviewListDataDto(
 list: null == list ? _self.list : list // ignore: cast_nullable_to_non_nullable
 as List<BookReviewItemDto>,pageNum: null == pageNum ? _self.pageNum : pageNum // ignore: cast_nullable_to_non_nullable
 as int,pageSize: null == pageSize ? _self.pageSize : pageSize // ignore: cast_nullable_to_non_nullable
@@ -820,7 +840,7 @@ return $default(_that.list,_that.pageNum,_that.pageSize,_that.pages,_that.total)
 @JsonSerializable()
 
 class _BookReviewListDataDto implements BookReviewListDataDto {
-  const _BookReviewListDataDto({final  List<BookReviewItemDto> list = const <BookReviewItemDto>[], this.pageNum = 1, this.pageSize = 20, this.pages = 1, this.total = 0}): _list = list;
+  const _BookReviewListDataDto({ List<BookReviewItemDto> list = const <BookReviewItemDto>[], this.pageNum = 1, this.pageSize = 20, this.pages = 1, this.total = 0}): _list = list;
   factory _BookReviewListDataDto.fromJson(Map<String, dynamic> json) => _$BookReviewListDataDtoFromJson(json);
 
  final  List<BookReviewItemDto> _list;
@@ -848,16 +868,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _BookReviewListDataDto&&const DeepCollectionEquality().equals(other._list, _list)&&(identical(other.pageNum, pageNum) || other.pageNum == pageNum)&&(identical(other.pageSize, pageSize) || other.pageSize == pageSize)&&(identical(other.pages, pages) || other.pages == pages)&&(identical(other.total, total) || other.total == total));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BookReviewListDataDto&&const DeepCollectionEquality().equals(other.list, _list)&&(identical(other.pageNum, pageNum) || other.pageNum == pageNum)&&(identical(other.pageSize, pageSize) || other.pageSize == pageSize)&&(identical(other.pages, pages) || other.pages == pages)&&(identical(other.total, total) || other.total == total));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_list),pageNum,pageSize,pages,total);
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_list),pageNum,pageSize,pages,total);
+}
 
 @override
 String toString() {
-  return 'BookReviewListDataDto(list: $list, pageNum: $pageNum, pageSize: $pageSize, pages: $pages, total: $total)';
+    return 'BookReviewListDataDto(list: $list, pageNum: $pageNum, pageSize: $pageSize, pages: $pages, total: $total)';
 }
 
 
@@ -916,16 +938,21 @@ $BookReviewRepliesDataDtoCopyWith<BookReviewRepliesDataDto> get copyWith => _$Bo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BookReviewRepliesDataDto&&const DeepCollectionEquality().equals(other.list, list)&&(identical(other.pageNum, pageNum) || other.pageNum == pageNum)&&(identical(other.pageSize, pageSize) || other.pageSize == pageSize)&&(identical(other.pages, pages) || other.pages == pages)&&(identical(other.total, total) || other.total == total));
+  final _this = this as BookReviewRepliesDataDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BookReviewRepliesDataDto&&const DeepCollectionEquality().equals(other.list, _this.list)&&(identical(other.pageNum, _this.pageNum) || other.pageNum == _this.pageNum)&&(identical(other.pageSize, _this.pageSize) || other.pageSize == _this.pageSize)&&(identical(other.pages, _this.pages) || other.pages == _this.pages)&&(identical(other.total, _this.total) || other.total == _this.total));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(list),pageNum,pageSize,pages,total);
+int get hashCode {
+  final _this = this as BookReviewRepliesDataDto;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.list),_this.pageNum,_this.pageSize,_this.pages,_this.total);
+}
 
 @override
 String toString() {
-  return 'BookReviewRepliesDataDto(list: $list, pageNum: $pageNum, pageSize: $pageSize, pages: $pages, total: $total)';
+  final _this = this as BookReviewRepliesDataDto;
+  return 'BookReviewRepliesDataDto(list: ${_this.list}, pageNum: ${_this.pageNum}, pageSize: ${_this.pageSize}, pages: ${_this.pages}, total: ${_this.total})';
 }
 
 
@@ -954,7 +981,7 @@ class _$BookReviewRepliesDataDtoCopyWithImpl<$Res>
 /// Create a copy of BookReviewRepliesDataDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? list = null,Object? pageNum = null,Object? pageSize = null,Object? pages = null,Object? total = null,}) {
-  return _then(_self.copyWith(
+  return _then(BookReviewRepliesDataDto(
 list: null == list ? _self.list : list // ignore: cast_nullable_to_non_nullable
 as List<BookReplyItemDto>,pageNum: null == pageNum ? _self.pageNum : pageNum // ignore: cast_nullable_to_non_nullable
 as int,pageSize: null == pageSize ? _self.pageSize : pageSize // ignore: cast_nullable_to_non_nullable
@@ -1101,7 +1128,7 @@ return $default(_that.list,_that.pageNum,_that.pageSize,_that.pages,_that.total)
 @JsonSerializable()
 
 class _BookReviewRepliesDataDto implements BookReviewRepliesDataDto {
-  const _BookReviewRepliesDataDto({final  List<BookReplyItemDto> list = const <BookReplyItemDto>[], this.pageNum = 1, this.pageSize = 20, this.pages = 1, this.total = 0}): _list = list;
+  const _BookReviewRepliesDataDto({ List<BookReplyItemDto> list = const <BookReplyItemDto>[], this.pageNum = 1, this.pageSize = 20, this.pages = 1, this.total = 0}): _list = list;
   factory _BookReviewRepliesDataDto.fromJson(Map<String, dynamic> json) => _$BookReviewRepliesDataDtoFromJson(json);
 
  final  List<BookReplyItemDto> _list;
@@ -1129,16 +1156,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _BookReviewRepliesDataDto&&const DeepCollectionEquality().equals(other._list, _list)&&(identical(other.pageNum, pageNum) || other.pageNum == pageNum)&&(identical(other.pageSize, pageSize) || other.pageSize == pageSize)&&(identical(other.pages, pages) || other.pages == pages)&&(identical(other.total, total) || other.total == total));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BookReviewRepliesDataDto&&const DeepCollectionEquality().equals(other.list, _list)&&(identical(other.pageNum, pageNum) || other.pageNum == pageNum)&&(identical(other.pageSize, pageSize) || other.pageSize == pageSize)&&(identical(other.pages, pages) || other.pages == pages)&&(identical(other.total, total) || other.total == total));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_list),pageNum,pageSize,pages,total);
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_list),pageNum,pageSize,pages,total);
+}
 
 @override
 String toString() {
-  return 'BookReviewRepliesDataDto(list: $list, pageNum: $pageNum, pageSize: $pageSize, pages: $pages, total: $total)';
+    return 'BookReviewRepliesDataDto(list: $list, pageNum: $pageNum, pageSize: $pageSize, pages: $pages, total: $total)';
 }
 
 
@@ -1197,16 +1226,21 @@ $ReviewReactionDtoCopyWith<ReviewReactionDto> get copyWith => _$ReviewReactionDt
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ReviewReactionDto&&(identical(other.likeNum, likeNum) || other.likeNum == likeNum)&&(identical(other.badNum, badNum) || other.badNum == badNum)&&(identical(other.myReaction, myReaction) || other.myReaction == myReaction)&&(identical(other.type, type) || other.type == type));
+  final _this = this as ReviewReactionDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ReviewReactionDto&&(identical(other.likeNum, _this.likeNum) || other.likeNum == _this.likeNum)&&(identical(other.badNum, _this.badNum) || other.badNum == _this.badNum)&&(identical(other.myReaction, _this.myReaction) || other.myReaction == _this.myReaction)&&(identical(other.type, _this.type) || other.type == _this.type));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,likeNum,badNum,myReaction,type);
+int get hashCode {
+  final _this = this as ReviewReactionDto;
+  return Object.hash(runtimeType,_this.likeNum,_this.badNum,_this.myReaction,_this.type);
+}
 
 @override
 String toString() {
-  return 'ReviewReactionDto(likeNum: $likeNum, badNum: $badNum, myReaction: $myReaction, type: $type)';
+  final _this = this as ReviewReactionDto;
+  return 'ReviewReactionDto(likeNum: ${_this.likeNum}, badNum: ${_this.badNum}, myReaction: ${_this.myReaction}, type: ${_this.type})';
 }
 
 
@@ -1235,7 +1269,7 @@ class _$ReviewReactionDtoCopyWithImpl<$Res>
 /// Create a copy of ReviewReactionDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? likeNum = null,Object? badNum = null,Object? myReaction = null,Object? type = null,}) {
-  return _then(_self.copyWith(
+  return _then(ReviewReactionDto(
 likeNum: null == likeNum ? _self.likeNum : likeNum // ignore: cast_nullable_to_non_nullable
 as int,badNum: null == badNum ? _self.badNum : badNum // ignore: cast_nullable_to_non_nullable
 as int,myReaction: null == myReaction ? _self.myReaction : myReaction // ignore: cast_nullable_to_non_nullable
@@ -1402,16 +1436,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ReviewReactionDto&&(identical(other.likeNum, likeNum) || other.likeNum == likeNum)&&(identical(other.badNum, badNum) || other.badNum == badNum)&&(identical(other.myReaction, myReaction) || other.myReaction == myReaction)&&(identical(other.type, type) || other.type == type));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ReviewReactionDto&&(identical(other.likeNum, likeNum) || other.likeNum == likeNum)&&(identical(other.badNum, badNum) || other.badNum == badNum)&&(identical(other.myReaction, myReaction) || other.myReaction == myReaction)&&(identical(other.type, type) || other.type == type));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,likeNum,badNum,myReaction,type);
+int get hashCode {
+    return Object.hash(runtimeType,likeNum,badNum,myReaction,type);
+}
 
 @override
 String toString() {
-  return 'ReviewReactionDto(likeNum: $likeNum, badNum: $badNum, myReaction: $myReaction, type: $type)';
+    return 'ReviewReactionDto(likeNum: $likeNum, badNum: $badNum, myReaction: $myReaction, type: $type)';
 }
 
 

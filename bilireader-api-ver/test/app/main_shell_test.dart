@@ -7,7 +7,7 @@ import '../support/app_harness.dart';
 void main() {
   testWidgets('底部四分頁切換並保留分頁狀態', (WidgetTester tester) async {
     await tester.pumpWidget(
-      wrapAppForTest(BiliReaderApp(dictReady: Future<void>.value())),
+      await wrapAppForTest(BiliReaderApp(dictReady: Future<void>.value())),
     );
     await tester.pumpAndSettle();
 
@@ -35,7 +35,7 @@ void main() {
 
   testWidgets('點擊前往登入導向登入佔位頁', (WidgetTester tester) async {
     await tester.pumpWidget(
-      wrapAppForTest(BiliReaderApp(dictReady: Future<void>.value())),
+      await wrapAppForTest(BiliReaderApp(dictReady: Future<void>.value())),
     );
     await tester.pumpAndSettle();
 

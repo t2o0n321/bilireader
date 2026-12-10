@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'bookmark.dart';
@@ -9,6 +9,7 @@ part of 'bookmark.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -29,16 +30,21 @@ $BookmarkCopyWith<Bookmark> get copyWith => _$BookmarkCopyWithImpl<Bookmark>(thi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Bookmark&&(identical(other.ownerUid, ownerUid) || other.ownerUid == ownerUid)&&(identical(other.anchor, anchor) || other.anchor == anchor)&&(identical(other.articleName, articleName) || other.articleName == articleName)&&(identical(other.poster, poster) || other.poster == poster)&&(identical(other.id, id) || other.id == id));
+  final _this = this as Bookmark;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Bookmark&&(identical(other.ownerUid, _this.ownerUid) || other.ownerUid == _this.ownerUid)&&(identical(other.anchor, _this.anchor) || other.anchor == _this.anchor)&&(identical(other.articleName, _this.articleName) || other.articleName == _this.articleName)&&(identical(other.poster, _this.poster) || other.poster == _this.poster)&&(identical(other.id, _this.id) || other.id == _this.id));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,ownerUid,anchor,articleName,poster,id);
+int get hashCode {
+  final _this = this as Bookmark;
+  return Object.hash(runtimeType,_this.ownerUid,_this.anchor,_this.articleName,_this.poster,_this.id);
+}
 
 @override
 String toString() {
-  return 'Bookmark(ownerUid: $ownerUid, anchor: $anchor, articleName: $articleName, poster: $poster, id: $id)';
+  final _this = this as Bookmark;
+  return 'Bookmark(ownerUid: ${_this.ownerUid}, anchor: ${_this.anchor}, articleName: ${_this.articleName}, poster: ${_this.poster}, id: ${_this.id})';
 }
 
 
@@ -67,7 +73,7 @@ class _$BookmarkCopyWithImpl<$Res>
 /// Create a copy of Bookmark
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? ownerUid = null,Object? anchor = null,Object? articleName = null,Object? poster = null,Object? id = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(Bookmark(
 ownerUid: null == ownerUid ? _self.ownerUid : ownerUid // ignore: cast_nullable_to_non_nullable
 as int,anchor: null == anchor ? _self.anchor : anchor // ignore: cast_nullable_to_non_nullable
 as ReaderAnchor,articleName: null == articleName ? _self.articleName : articleName // ignore: cast_nullable_to_non_nullable
@@ -246,16 +252,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Bookmark&&(identical(other.ownerUid, ownerUid) || other.ownerUid == ownerUid)&&(identical(other.anchor, anchor) || other.anchor == anchor)&&(identical(other.articleName, articleName) || other.articleName == articleName)&&(identical(other.poster, poster) || other.poster == poster)&&(identical(other.id, id) || other.id == id));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Bookmark&&(identical(other.ownerUid, ownerUid) || other.ownerUid == ownerUid)&&(identical(other.anchor, anchor) || other.anchor == anchor)&&(identical(other.articleName, articleName) || other.articleName == articleName)&&(identical(other.poster, poster) || other.poster == poster)&&(identical(other.id, id) || other.id == id));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,ownerUid,anchor,articleName,poster,id);
+int get hashCode {
+    return Object.hash(runtimeType,ownerUid,anchor,articleName,poster,id);
+}
 
 @override
 String toString() {
-  return 'Bookmark(ownerUid: $ownerUid, anchor: $anchor, articleName: $articleName, poster: $poster, id: $id)';
+    return 'Bookmark(ownerUid: $ownerUid, anchor: $anchor, articleName: $articleName, poster: $poster, id: $id)';
 }
 
 

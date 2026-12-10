@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'bookshelf_item.dart';
@@ -9,6 +9,7 @@ part of 'bookshelf_item.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $BookshelfItemCopyWith<BookshelfItem> get copyWith => _$BookshelfItemCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BookshelfItem&&(identical(other.caseid, caseid) || other.caseid == caseid)&&(identical(other.articleid, articleid) || other.articleid == articleid)&&(identical(other.articlename, articlename) || other.articlename == articlename)&&(identical(other.author, author) || other.author == author)&&(identical(other.poster, poster) || other.poster == poster)&&(identical(other.classid, classid) || other.classid == classid)&&(identical(other.chapterid, chapterid) || other.chapterid == chapterid)&&(identical(other.chaptername, chaptername) || other.chaptername == chaptername)&&(identical(other.chapterorder, chapterorder) || other.chapterorder == chapterorder)&&(identical(other.pageid, pageid) || other.pageid == pageid)&&(identical(other.progress, progress) || other.progress == progress)&&(identical(other.joindate, joindate) || other.joindate == joindate)&&(identical(other.lastupdate, lastupdate) || other.lastupdate == lastupdate)&&(identical(other.lastvisit, lastvisit) || other.lastvisit == lastvisit)&&(identical(other.lastchapter, lastchapter) || other.lastchapter == lastchapter)&&(identical(other.lastchapterid, lastchapterid) || other.lastchapterid == lastchapterid)&&(identical(other.words, words) || other.words == words)&&(identical(other.allvote, allvote) || other.allvote == allvote)&&(identical(other.goodnum, goodnum) || other.goodnum == goodnum)&&(identical(other.intro, intro) || other.intro == intro));
+  final _this = this as BookshelfItem;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BookshelfItem&&(identical(other.caseid, _this.caseid) || other.caseid == _this.caseid)&&(identical(other.articleid, _this.articleid) || other.articleid == _this.articleid)&&(identical(other.articlename, _this.articlename) || other.articlename == _this.articlename)&&(identical(other.author, _this.author) || other.author == _this.author)&&(identical(other.poster, _this.poster) || other.poster == _this.poster)&&(identical(other.classid, _this.classid) || other.classid == _this.classid)&&(identical(other.chapterid, _this.chapterid) || other.chapterid == _this.chapterid)&&(identical(other.chaptername, _this.chaptername) || other.chaptername == _this.chaptername)&&(identical(other.chapterorder, _this.chapterorder) || other.chapterorder == _this.chapterorder)&&(identical(other.pageid, _this.pageid) || other.pageid == _this.pageid)&&(identical(other.progress, _this.progress) || other.progress == _this.progress)&&(identical(other.joindate, _this.joindate) || other.joindate == _this.joindate)&&(identical(other.lastupdate, _this.lastupdate) || other.lastupdate == _this.lastupdate)&&(identical(other.lastvisit, _this.lastvisit) || other.lastvisit == _this.lastvisit)&&(identical(other.lastchapter, _this.lastchapter) || other.lastchapter == _this.lastchapter)&&(identical(other.lastchapterid, _this.lastchapterid) || other.lastchapterid == _this.lastchapterid)&&(identical(other.words, _this.words) || other.words == _this.words)&&(identical(other.allvote, _this.allvote) || other.allvote == _this.allvote)&&(identical(other.goodnum, _this.goodnum) || other.goodnum == _this.goodnum)&&(identical(other.intro, _this.intro) || other.intro == _this.intro));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hashAll([runtimeType,caseid,articleid,articlename,author,poster,classid,chapterid,chaptername,chapterorder,pageid,progress,joindate,lastupdate,lastvisit,lastchapter,lastchapterid,words,allvote,goodnum,intro]);
+int get hashCode {
+  final _this = this as BookshelfItem;
+  return Object.hashAll([runtimeType,_this.caseid,_this.articleid,_this.articlename,_this.author,_this.poster,_this.classid,_this.chapterid,_this.chaptername,_this.chapterorder,_this.pageid,_this.progress,_this.joindate,_this.lastupdate,_this.lastvisit,_this.lastchapter,_this.lastchapterid,_this.words,_this.allvote,_this.goodnum,_this.intro]);
+}
 
 @override
 String toString() {
-  return 'BookshelfItem(caseid: $caseid, articleid: $articleid, articlename: $articlename, author: $author, poster: $poster, classid: $classid, chapterid: $chapterid, chaptername: $chaptername, chapterorder: $chapterorder, pageid: $pageid, progress: $progress, joindate: $joindate, lastupdate: $lastupdate, lastvisit: $lastvisit, lastchapter: $lastchapter, lastchapterid: $lastchapterid, words: $words, allvote: $allvote, goodnum: $goodnum, intro: $intro)';
+  final _this = this as BookshelfItem;
+  return 'BookshelfItem(caseid: ${_this.caseid}, articleid: ${_this.articleid}, articlename: ${_this.articlename}, author: ${_this.author}, poster: ${_this.poster}, classid: ${_this.classid}, chapterid: ${_this.chapterid}, chaptername: ${_this.chaptername}, chapterorder: ${_this.chapterorder}, pageid: ${_this.pageid}, progress: ${_this.progress}, joindate: ${_this.joindate}, lastupdate: ${_this.lastupdate}, lastvisit: ${_this.lastvisit}, lastchapter: ${_this.lastchapter}, lastchapterid: ${_this.lastchapterid}, words: ${_this.words}, allvote: ${_this.allvote}, goodnum: ${_this.goodnum}, intro: ${_this.intro})';
 }
 
 
@@ -66,7 +72,7 @@ class _$BookshelfItemCopyWithImpl<$Res>
 /// Create a copy of BookshelfItem
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? caseid = null,Object? articleid = null,Object? articlename = freezed,Object? author = freezed,Object? poster = freezed,Object? classid = null,Object? chapterid = null,Object? chaptername = freezed,Object? chapterorder = null,Object? pageid = null,Object? progress = null,Object? joindate = null,Object? lastupdate = null,Object? lastvisit = null,Object? lastchapter = freezed,Object? lastchapterid = null,Object? words = null,Object? allvote = null,Object? goodnum = null,Object? intro = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(BookshelfItem(
 caseid: null == caseid ? _self.caseid : caseid // ignore: cast_nullable_to_non_nullable
 as int,articleid: null == articleid ? _self.articleid : articleid // ignore: cast_nullable_to_non_nullable
 as int,articlename: freezed == articlename ? _self.articlename : articlename // ignore: cast_nullable_to_non_nullable
@@ -265,16 +271,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _BookshelfItem&&(identical(other.caseid, caseid) || other.caseid == caseid)&&(identical(other.articleid, articleid) || other.articleid == articleid)&&(identical(other.articlename, articlename) || other.articlename == articlename)&&(identical(other.author, author) || other.author == author)&&(identical(other.poster, poster) || other.poster == poster)&&(identical(other.classid, classid) || other.classid == classid)&&(identical(other.chapterid, chapterid) || other.chapterid == chapterid)&&(identical(other.chaptername, chaptername) || other.chaptername == chaptername)&&(identical(other.chapterorder, chapterorder) || other.chapterorder == chapterorder)&&(identical(other.pageid, pageid) || other.pageid == pageid)&&(identical(other.progress, progress) || other.progress == progress)&&(identical(other.joindate, joindate) || other.joindate == joindate)&&(identical(other.lastupdate, lastupdate) || other.lastupdate == lastupdate)&&(identical(other.lastvisit, lastvisit) || other.lastvisit == lastvisit)&&(identical(other.lastchapter, lastchapter) || other.lastchapter == lastchapter)&&(identical(other.lastchapterid, lastchapterid) || other.lastchapterid == lastchapterid)&&(identical(other.words, words) || other.words == words)&&(identical(other.allvote, allvote) || other.allvote == allvote)&&(identical(other.goodnum, goodnum) || other.goodnum == goodnum)&&(identical(other.intro, intro) || other.intro == intro));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BookshelfItem&&(identical(other.caseid, caseid) || other.caseid == caseid)&&(identical(other.articleid, articleid) || other.articleid == articleid)&&(identical(other.articlename, articlename) || other.articlename == articlename)&&(identical(other.author, author) || other.author == author)&&(identical(other.poster, poster) || other.poster == poster)&&(identical(other.classid, classid) || other.classid == classid)&&(identical(other.chapterid, chapterid) || other.chapterid == chapterid)&&(identical(other.chaptername, chaptername) || other.chaptername == chaptername)&&(identical(other.chapterorder, chapterorder) || other.chapterorder == chapterorder)&&(identical(other.pageid, pageid) || other.pageid == pageid)&&(identical(other.progress, progress) || other.progress == progress)&&(identical(other.joindate, joindate) || other.joindate == joindate)&&(identical(other.lastupdate, lastupdate) || other.lastupdate == lastupdate)&&(identical(other.lastvisit, lastvisit) || other.lastvisit == lastvisit)&&(identical(other.lastchapter, lastchapter) || other.lastchapter == lastchapter)&&(identical(other.lastchapterid, lastchapterid) || other.lastchapterid == lastchapterid)&&(identical(other.words, words) || other.words == words)&&(identical(other.allvote, allvote) || other.allvote == allvote)&&(identical(other.goodnum, goodnum) || other.goodnum == goodnum)&&(identical(other.intro, intro) || other.intro == intro));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hashAll([runtimeType,caseid,articleid,articlename,author,poster,classid,chapterid,chaptername,chapterorder,pageid,progress,joindate,lastupdate,lastvisit,lastchapter,lastchapterid,words,allvote,goodnum,intro]);
+int get hashCode {
+    return Object.hashAll([runtimeType,caseid,articleid,articlename,author,poster,classid,chapterid,chaptername,chapterorder,pageid,progress,joindate,lastupdate,lastvisit,lastchapter,lastchapterid,words,allvote,goodnum,intro]);
+}
 
 @override
 String toString() {
-  return 'BookshelfItem(caseid: $caseid, articleid: $articleid, articlename: $articlename, author: $author, poster: $poster, classid: $classid, chapterid: $chapterid, chaptername: $chaptername, chapterorder: $chapterorder, pageid: $pageid, progress: $progress, joindate: $joindate, lastupdate: $lastupdate, lastvisit: $lastvisit, lastchapter: $lastchapter, lastchapterid: $lastchapterid, words: $words, allvote: $allvote, goodnum: $goodnum, intro: $intro)';
+    return 'BookshelfItem(caseid: $caseid, articleid: $articleid, articlename: $articlename, author: $author, poster: $poster, classid: $classid, chapterid: $chapterid, chaptername: $chaptername, chapterorder: $chapterorder, pageid: $pageid, progress: $progress, joindate: $joindate, lastupdate: $lastupdate, lastvisit: $lastvisit, lastchapter: $lastchapter, lastchapterid: $lastchapterid, words: $words, allvote: $allvote, goodnum: $goodnum, intro: $intro)';
 }
 
 

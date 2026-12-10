@@ -52,7 +52,7 @@ final class NoticeSocketProvider
   }
 }
 
-String _$noticeSocketHash() => r'c019bc24306d44881c6cbb24124f6c6543fe4082';
+String _$noticeSocketHash() => r'3aba3684bccd2a68f41eb27006214afd208db6ea';
 
 /// 私訊通道（`wss://.../chat`）。keepAlive。
 
@@ -98,4 +98,4 @@ final class ChatSocketProvider
   }
 }
 
-String _$chatSocketHash() => r'7a341df70db68e5564568860d4826388f2e8695b';
+String _$chatSocketHash() => r'ad257754d86398be7bfb6c6e1cbe1eb73884e5dd';

@@ -4,9 +4,32 @@ abstract final class ApiConstants {
   /// Base URL，結尾 slash 必須保留。
   static const String baseUrl = 'https://api.readpai.com/phone/api/';
 
-  // 版本 header（VersionInterceptor）。App-Version-Code 硬編字串 "39"。
-  static const String appVersionCode = '39';
-  static const String appVersionName = '1.74.1';
+  // 版本 header：預設值與自適應偽裝用常數。實際送出值由 core/version 的
+  // AppVersionStore 持有（啟動公告 / CDN 刷新可更新）；這裡只留常數。
+  static const int defaultVersionCode = 39;
+  static const String defaultVersionName = '1.74.1';
+
+  /// 內建最新已知版本：CDN 抓不到／解析失敗的退路（第三來源），以及映射表
+  /// 查不到新版名稱時的版本碼。來源：本地 APK 實測＋APKPure 發布頁。
+  static const int fallbackVersionCode = 79;
+  static const String fallbackVersionName = '1.9.6';
+
+  /// 版本名稱 → 版本碼映射（CDN 只公開名稱；查證紀錄另存，
+  /// 本地 APK 實測＋APKPure 發布頁）。
+  static const Map<String, int> versionCodeByName = <String, int>{
+    '1.74.1': 39,
+    '1.77.5': 61,
+    '1.8.1': 65,
+    '1.9.6': 79,
+  };
+
+  /// 版本情報第二來源：官方 APK 下載頁（檔名含版本名稱，無版本碼）。
+  static const String versionCdnUrl = 'https://cdn.a.ln.yodu.app/tw/';
+  static const Duration versionCdnTimeout = Duration(seconds: 5);
+  static const int versionCdnMaxBytes = 256 * 1024;
+
+  /// 501 觸發刷新的節流窗（搭配 VersionRefresher 單一飛躍：併發 501 只打一次 CDN）。
+  static const Duration versionRefreshDebounce = Duration(seconds: 60);
 
   // 通用 header 名稱。
   static const String headerVersionCode = 'App-Version-Code';

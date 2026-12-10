@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'text_request_entity.dart';
@@ -9,6 +9,7 @@ part of 'text_request_entity.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $TextRequestEntityCopyWith<TextRequestEntity> get copyWith => _$TextRequestEntit
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TextRequestEntity&&(identical(other.articleId, articleId) || other.articleId == articleId)&&(identical(other.chapterId, chapterId) || other.chapterId == chapterId)&&(identical(other.chapterName, chapterName) || other.chapterName == chapterName)&&(identical(other.text, text) || other.text == text)&&const DeepCollectionEquality().equals(other.images, images)&&(identical(other.isImage, isImage) || other.isImage == isImage)&&(identical(other.isbody, isbody) || other.isbody == isbody));
+  final _this = this as TextRequestEntity;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TextRequestEntity&&(identical(other.articleId, _this.articleId) || other.articleId == _this.articleId)&&(identical(other.chapterId, _this.chapterId) || other.chapterId == _this.chapterId)&&(identical(other.chapterName, _this.chapterName) || other.chapterName == _this.chapterName)&&(identical(other.text, _this.text) || other.text == _this.text)&&const DeepCollectionEquality().equals(other.images, _this.images)&&(identical(other.isImage, _this.isImage) || other.isImage == _this.isImage)&&(identical(other.isbody, _this.isbody) || other.isbody == _this.isbody));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,articleId,chapterId,chapterName,text,const DeepCollectionEquality().hash(images),isImage,isbody);
+int get hashCode {
+  final _this = this as TextRequestEntity;
+  return Object.hash(runtimeType,_this.articleId,_this.chapterId,_this.chapterName,_this.text,const DeepCollectionEquality().hash(_this.images),_this.isImage,_this.isbody);
+}
 
 @override
 String toString() {
-  return 'TextRequestEntity(articleId: $articleId, chapterId: $chapterId, chapterName: $chapterName, text: $text, images: $images, isImage: $isImage, isbody: $isbody)';
+  final _this = this as TextRequestEntity;
+  return 'TextRequestEntity(articleId: ${_this.articleId}, chapterId: ${_this.chapterId}, chapterName: ${_this.chapterName}, text: ${_this.text}, images: ${_this.images}, isImage: ${_this.isImage}, isbody: ${_this.isbody})';
 }
 
 
@@ -66,7 +72,7 @@ class _$TextRequestEntityCopyWithImpl<$Res>
 /// Create a copy of TextRequestEntity
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? articleId = null,Object? chapterId = null,Object? chapterName = freezed,Object? text = freezed,Object? images = null,Object? isImage = null,Object? isbody = null,}) {
-  return _then(_self.copyWith(
+  return _then(TextRequestEntity(
 articleId: null == articleId ? _self.articleId : articleId // ignore: cast_nullable_to_non_nullable
 as int,chapterId: null == chapterId ? _self.chapterId : chapterId // ignore: cast_nullable_to_non_nullable
 as int,chapterName: freezed == chapterName ? _self.chapterName : chapterName // ignore: cast_nullable_to_non_nullable
@@ -215,7 +221,7 @@ return $default(_that.articleId,_that.chapterId,_that.chapterName,_that.text,_th
 @JsonSerializable()
 
 class _TextRequestEntity implements TextRequestEntity {
-  const _TextRequestEntity({@JsonKey(name: 'articleid') this.articleId = 0, @JsonKey(name: 'chapterid') this.chapterId = 0, @JsonKey(name: 'chaptername') this.chapterName, this.text, final  List<ChapterImageDto> images = const <ChapterImageDto>[], this.isImage = false, this.isbody = 0}): _images = images;
+  const _TextRequestEntity({@JsonKey(name: 'articleid') this.articleId = 0, @JsonKey(name: 'chapterid') this.chapterId = 0, @JsonKey(name: 'chaptername') this.chapterName, this.text,  List<ChapterImageDto> images = const <ChapterImageDto>[], this.isImage = false, this.isbody = 0}): _images = images;
   factory _TextRequestEntity.fromJson(Map<String, dynamic> json) => _$TextRequestEntityFromJson(json);
 
 @override@JsonKey(name: 'articleid') final  int articleId;
@@ -245,16 +251,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TextRequestEntity&&(identical(other.articleId, articleId) || other.articleId == articleId)&&(identical(other.chapterId, chapterId) || other.chapterId == chapterId)&&(identical(other.chapterName, chapterName) || other.chapterName == chapterName)&&(identical(other.text, text) || other.text == text)&&const DeepCollectionEquality().equals(other._images, _images)&&(identical(other.isImage, isImage) || other.isImage == isImage)&&(identical(other.isbody, isbody) || other.isbody == isbody));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TextRequestEntity&&(identical(other.articleId, articleId) || other.articleId == articleId)&&(identical(other.chapterId, chapterId) || other.chapterId == chapterId)&&(identical(other.chapterName, chapterName) || other.chapterName == chapterName)&&(identical(other.text, text) || other.text == text)&&const DeepCollectionEquality().equals(other.images, _images)&&(identical(other.isImage, isImage) || other.isImage == isImage)&&(identical(other.isbody, isbody) || other.isbody == isbody));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,articleId,chapterId,chapterName,text,const DeepCollectionEquality().hash(_images),isImage,isbody);
+int get hashCode {
+    return Object.hash(runtimeType,articleId,chapterId,chapterName,text,const DeepCollectionEquality().hash(_images),isImage,isbody);
+}
 
 @override
 String toString() {
-  return 'TextRequestEntity(articleId: $articleId, chapterId: $chapterId, chapterName: $chapterName, text: $text, images: $images, isImage: $isImage, isbody: $isbody)';
+    return 'TextRequestEntity(articleId: $articleId, chapterId: $chapterId, chapterName: $chapterName, text: $text, images: $images, isImage: $isImage, isbody: $isbody)';
 }
 
 
@@ -315,16 +323,21 @@ $ChapterImageDtoCopyWith<ChapterImageDto> get copyWith => _$ChapterImageDtoCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ChapterImageDto&&(identical(other.path, path) || other.path == path)&&(identical(other.aspectRatio, aspectRatio) || other.aspectRatio == aspectRatio));
+  final _this = this as ChapterImageDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ChapterImageDto&&(identical(other.path, _this.path) || other.path == _this.path)&&(identical(other.aspectRatio, _this.aspectRatio) || other.aspectRatio == _this.aspectRatio));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,path,aspectRatio);
+int get hashCode {
+  final _this = this as ChapterImageDto;
+  return Object.hash(runtimeType,_this.path,_this.aspectRatio);
+}
 
 @override
 String toString() {
-  return 'ChapterImageDto(path: $path, aspectRatio: $aspectRatio)';
+  final _this = this as ChapterImageDto;
+  return 'ChapterImageDto(path: ${_this.path}, aspectRatio: ${_this.aspectRatio})';
 }
 
 
@@ -353,7 +366,7 @@ class _$ChapterImageDtoCopyWithImpl<$Res>
 /// Create a copy of ChapterImageDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? path = freezed,Object? aspectRatio = null,}) {
-  return _then(_self.copyWith(
+  return _then(ChapterImageDto(
 path: freezed == path ? _self.path : path // ignore: cast_nullable_to_non_nullable
 as String?,aspectRatio: null == aspectRatio ? _self.aspectRatio : aspectRatio // ignore: cast_nullable_to_non_nullable
 as double,
@@ -516,16 +529,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ChapterImageDto&&(identical(other.path, path) || other.path == path)&&(identical(other.aspectRatio, aspectRatio) || other.aspectRatio == aspectRatio));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ChapterImageDto&&(identical(other.path, path) || other.path == path)&&(identical(other.aspectRatio, aspectRatio) || other.aspectRatio == aspectRatio));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,path,aspectRatio);
+int get hashCode {
+    return Object.hash(runtimeType,path,aspectRatio);
+}
 
 @override
 String toString() {
-  return 'ChapterImageDto(path: $path, aspectRatio: $aspectRatio)';
+    return 'ChapterImageDto(path: $path, aspectRatio: $aspectRatio)';
 }
 
 

@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'message_dtos.dart';
@@ -9,6 +9,7 @@ part of 'message_dtos.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $PrivateConversationDtoCopyWith<PrivateConversationDto> get copyWith => _$Privat
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PrivateConversationDto&&(identical(other.peerId, peerId) || other.peerId == peerId)&&(identical(other.peerName, peerName) || other.peerName == peerName)&&(identical(other.peerAvatar, peerAvatar) || other.peerAvatar == peerAvatar)&&(identical(other.peerAvatarUrl, peerAvatarUrl) || other.peerAvatarUrl == peerAvatarUrl)&&(identical(other.lastContent, lastContent) || other.lastContent == lastContent)&&(identical(other.lastFromId, lastFromId) || other.lastFromId == lastFromId)&&(identical(other.lastFromName, lastFromName) || other.lastFromName == lastFromName)&&(identical(other.lastMessageId, lastMessageId) || other.lastMessageId == lastMessageId)&&(identical(other.lastPostdate, lastPostdate) || other.lastPostdate == lastPostdate)&&(identical(other.unreadCount, unreadCount) || other.unreadCount == unreadCount));
+  final _this = this as PrivateConversationDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PrivateConversationDto&&(identical(other.peerId, _this.peerId) || other.peerId == _this.peerId)&&(identical(other.peerName, _this.peerName) || other.peerName == _this.peerName)&&(identical(other.peerAvatar, _this.peerAvatar) || other.peerAvatar == _this.peerAvatar)&&(identical(other.peerAvatarUrl, _this.peerAvatarUrl) || other.peerAvatarUrl == _this.peerAvatarUrl)&&(identical(other.lastContent, _this.lastContent) || other.lastContent == _this.lastContent)&&(identical(other.lastFromId, _this.lastFromId) || other.lastFromId == _this.lastFromId)&&(identical(other.lastFromName, _this.lastFromName) || other.lastFromName == _this.lastFromName)&&(identical(other.lastMessageId, _this.lastMessageId) || other.lastMessageId == _this.lastMessageId)&&(identical(other.lastPostdate, _this.lastPostdate) || other.lastPostdate == _this.lastPostdate)&&(identical(other.unreadCount, _this.unreadCount) || other.unreadCount == _this.unreadCount));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,peerId,peerName,peerAvatar,peerAvatarUrl,lastContent,lastFromId,lastFromName,lastMessageId,lastPostdate,unreadCount);
+int get hashCode {
+  final _this = this as PrivateConversationDto;
+  return Object.hash(runtimeType,_this.peerId,_this.peerName,_this.peerAvatar,_this.peerAvatarUrl,_this.lastContent,_this.lastFromId,_this.lastFromName,_this.lastMessageId,_this.lastPostdate,_this.unreadCount);
+}
 
 @override
 String toString() {
-  return 'PrivateConversationDto(peerId: $peerId, peerName: $peerName, peerAvatar: $peerAvatar, peerAvatarUrl: $peerAvatarUrl, lastContent: $lastContent, lastFromId: $lastFromId, lastFromName: $lastFromName, lastMessageId: $lastMessageId, lastPostdate: $lastPostdate, unreadCount: $unreadCount)';
+  final _this = this as PrivateConversationDto;
+  return 'PrivateConversationDto(peerId: ${_this.peerId}, peerName: ${_this.peerName}, peerAvatar: ${_this.peerAvatar}, peerAvatarUrl: ${_this.peerAvatarUrl}, lastContent: ${_this.lastContent}, lastFromId: ${_this.lastFromId}, lastFromName: ${_this.lastFromName}, lastMessageId: ${_this.lastMessageId}, lastPostdate: ${_this.lastPostdate}, unreadCount: ${_this.unreadCount})';
 }
 
 
@@ -66,7 +72,7 @@ class _$PrivateConversationDtoCopyWithImpl<$Res>
 /// Create a copy of PrivateConversationDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? peerId = null,Object? peerName = freezed,Object? peerAvatar = freezed,Object? peerAvatarUrl = freezed,Object? lastContent = freezed,Object? lastFromId = null,Object? lastFromName = freezed,Object? lastMessageId = null,Object? lastPostdate = null,Object? unreadCount = null,}) {
-  return _then(_self.copyWith(
+  return _then(PrivateConversationDto(
 peerId: null == peerId ? _self.peerId : peerId // ignore: cast_nullable_to_non_nullable
 as int,peerName: freezed == peerName ? _self.peerName : peerName // ignore: cast_nullable_to_non_nullable
 as String?,peerAvatar: freezed == peerAvatar ? _self.peerAvatar : peerAvatar // ignore: cast_nullable_to_non_nullable
@@ -245,16 +251,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PrivateConversationDto&&(identical(other.peerId, peerId) || other.peerId == peerId)&&(identical(other.peerName, peerName) || other.peerName == peerName)&&(identical(other.peerAvatar, peerAvatar) || other.peerAvatar == peerAvatar)&&(identical(other.peerAvatarUrl, peerAvatarUrl) || other.peerAvatarUrl == peerAvatarUrl)&&(identical(other.lastContent, lastContent) || other.lastContent == lastContent)&&(identical(other.lastFromId, lastFromId) || other.lastFromId == lastFromId)&&(identical(other.lastFromName, lastFromName) || other.lastFromName == lastFromName)&&(identical(other.lastMessageId, lastMessageId) || other.lastMessageId == lastMessageId)&&(identical(other.lastPostdate, lastPostdate) || other.lastPostdate == lastPostdate)&&(identical(other.unreadCount, unreadCount) || other.unreadCount == unreadCount));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PrivateConversationDto&&(identical(other.peerId, peerId) || other.peerId == peerId)&&(identical(other.peerName, peerName) || other.peerName == peerName)&&(identical(other.peerAvatar, peerAvatar) || other.peerAvatar == peerAvatar)&&(identical(other.peerAvatarUrl, peerAvatarUrl) || other.peerAvatarUrl == peerAvatarUrl)&&(identical(other.lastContent, lastContent) || other.lastContent == lastContent)&&(identical(other.lastFromId, lastFromId) || other.lastFromId == lastFromId)&&(identical(other.lastFromName, lastFromName) || other.lastFromName == lastFromName)&&(identical(other.lastMessageId, lastMessageId) || other.lastMessageId == lastMessageId)&&(identical(other.lastPostdate, lastPostdate) || other.lastPostdate == lastPostdate)&&(identical(other.unreadCount, unreadCount) || other.unreadCount == unreadCount));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,peerId,peerName,peerAvatar,peerAvatarUrl,lastContent,lastFromId,lastFromName,lastMessageId,lastPostdate,unreadCount);
+int get hashCode {
+    return Object.hash(runtimeType,peerId,peerName,peerAvatar,peerAvatarUrl,lastContent,lastFromId,lastFromName,lastMessageId,lastPostdate,unreadCount);
+}
 
 @override
 String toString() {
-  return 'PrivateConversationDto(peerId: $peerId, peerName: $peerName, peerAvatar: $peerAvatar, peerAvatarUrl: $peerAvatarUrl, lastContent: $lastContent, lastFromId: $lastFromId, lastFromName: $lastFromName, lastMessageId: $lastMessageId, lastPostdate: $lastPostdate, unreadCount: $unreadCount)';
+    return 'PrivateConversationDto(peerId: $peerId, peerName: $peerName, peerAvatar: $peerAvatar, peerAvatarUrl: $peerAvatarUrl, lastContent: $lastContent, lastFromId: $lastFromId, lastFromName: $lastFromName, lastMessageId: $lastMessageId, lastPostdate: $lastPostdate, unreadCount: $unreadCount)';
 }
 
 
@@ -318,16 +326,21 @@ $PrivateMessageDtoCopyWith<PrivateMessageDto> get copyWith => _$PrivateMessageDt
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PrivateMessageDto&&(identical(other.messageid, messageid) || other.messageid == messageid)&&(identical(other.fromid, fromid) || other.fromid == fromid)&&(identical(other.fromname, fromname) || other.fromname == fromname)&&(identical(other.toid, toid) || other.toid == toid)&&(identical(other.toname, toname) || other.toname == toname)&&(identical(other.content, content) || other.content == content)&&(identical(other.postdate, postdate) || other.postdate == postdate)&&(identical(other.isread, isread) || other.isread == isread)&&(identical(other.title, title) || other.title == title)&&(identical(other.quoteMessageId, quoteMessageId) || other.quoteMessageId == quoteMessageId)&&(identical(other.quoteFromid, quoteFromid) || other.quoteFromid == quoteFromid)&&(identical(other.quoteFromname, quoteFromname) || other.quoteFromname == quoteFromname)&&(identical(other.quoteContent, quoteContent) || other.quoteContent == quoteContent));
+  final _this = this as PrivateMessageDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PrivateMessageDto&&(identical(other.messageid, _this.messageid) || other.messageid == _this.messageid)&&(identical(other.fromid, _this.fromid) || other.fromid == _this.fromid)&&(identical(other.fromname, _this.fromname) || other.fromname == _this.fromname)&&(identical(other.toid, _this.toid) || other.toid == _this.toid)&&(identical(other.toname, _this.toname) || other.toname == _this.toname)&&(identical(other.content, _this.content) || other.content == _this.content)&&(identical(other.postdate, _this.postdate) || other.postdate == _this.postdate)&&(identical(other.isread, _this.isread) || other.isread == _this.isread)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.quoteMessageId, _this.quoteMessageId) || other.quoteMessageId == _this.quoteMessageId)&&(identical(other.quoteFromid, _this.quoteFromid) || other.quoteFromid == _this.quoteFromid)&&(identical(other.quoteFromname, _this.quoteFromname) || other.quoteFromname == _this.quoteFromname)&&(identical(other.quoteContent, _this.quoteContent) || other.quoteContent == _this.quoteContent));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,messageid,fromid,fromname,toid,toname,content,postdate,isread,title,quoteMessageId,quoteFromid,quoteFromname,quoteContent);
+int get hashCode {
+  final _this = this as PrivateMessageDto;
+  return Object.hash(runtimeType,_this.messageid,_this.fromid,_this.fromname,_this.toid,_this.toname,_this.content,_this.postdate,_this.isread,_this.title,_this.quoteMessageId,_this.quoteFromid,_this.quoteFromname,_this.quoteContent);
+}
 
 @override
 String toString() {
-  return 'PrivateMessageDto(messageid: $messageid, fromid: $fromid, fromname: $fromname, toid: $toid, toname: $toname, content: $content, postdate: $postdate, isread: $isread, title: $title, quoteMessageId: $quoteMessageId, quoteFromid: $quoteFromid, quoteFromname: $quoteFromname, quoteContent: $quoteContent)';
+  final _this = this as PrivateMessageDto;
+  return 'PrivateMessageDto(messageid: ${_this.messageid}, fromid: ${_this.fromid}, fromname: ${_this.fromname}, toid: ${_this.toid}, toname: ${_this.toname}, content: ${_this.content}, postdate: ${_this.postdate}, isread: ${_this.isread}, title: ${_this.title}, quoteMessageId: ${_this.quoteMessageId}, quoteFromid: ${_this.quoteFromid}, quoteFromname: ${_this.quoteFromname}, quoteContent: ${_this.quoteContent})';
 }
 
 
@@ -356,7 +369,7 @@ class _$PrivateMessageDtoCopyWithImpl<$Res>
 /// Create a copy of PrivateMessageDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? messageid = null,Object? fromid = null,Object? fromname = freezed,Object? toid = null,Object? toname = freezed,Object? content = freezed,Object? postdate = null,Object? isread = null,Object? title = freezed,Object? quoteMessageId = null,Object? quoteFromid = null,Object? quoteFromname = freezed,Object? quoteContent = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(PrivateMessageDto(
 messageid: null == messageid ? _self.messageid : messageid // ignore: cast_nullable_to_non_nullable
 as int,fromid: null == fromid ? _self.fromid : fromid // ignore: cast_nullable_to_non_nullable
 as int,fromname: freezed == fromname ? _self.fromname : fromname // ignore: cast_nullable_to_non_nullable
@@ -541,16 +554,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PrivateMessageDto&&(identical(other.messageid, messageid) || other.messageid == messageid)&&(identical(other.fromid, fromid) || other.fromid == fromid)&&(identical(other.fromname, fromname) || other.fromname == fromname)&&(identical(other.toid, toid) || other.toid == toid)&&(identical(other.toname, toname) || other.toname == toname)&&(identical(other.content, content) || other.content == content)&&(identical(other.postdate, postdate) || other.postdate == postdate)&&(identical(other.isread, isread) || other.isread == isread)&&(identical(other.title, title) || other.title == title)&&(identical(other.quoteMessageId, quoteMessageId) || other.quoteMessageId == quoteMessageId)&&(identical(other.quoteFromid, quoteFromid) || other.quoteFromid == quoteFromid)&&(identical(other.quoteFromname, quoteFromname) || other.quoteFromname == quoteFromname)&&(identical(other.quoteContent, quoteContent) || other.quoteContent == quoteContent));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PrivateMessageDto&&(identical(other.messageid, messageid) || other.messageid == messageid)&&(identical(other.fromid, fromid) || other.fromid == fromid)&&(identical(other.fromname, fromname) || other.fromname == fromname)&&(identical(other.toid, toid) || other.toid == toid)&&(identical(other.toname, toname) || other.toname == toname)&&(identical(other.content, content) || other.content == content)&&(identical(other.postdate, postdate) || other.postdate == postdate)&&(identical(other.isread, isread) || other.isread == isread)&&(identical(other.title, title) || other.title == title)&&(identical(other.quoteMessageId, quoteMessageId) || other.quoteMessageId == quoteMessageId)&&(identical(other.quoteFromid, quoteFromid) || other.quoteFromid == quoteFromid)&&(identical(other.quoteFromname, quoteFromname) || other.quoteFromname == quoteFromname)&&(identical(other.quoteContent, quoteContent) || other.quoteContent == quoteContent));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,messageid,fromid,fromname,toid,toname,content,postdate,isread,title,quoteMessageId,quoteFromid,quoteFromname,quoteContent);
+int get hashCode {
+    return Object.hash(runtimeType,messageid,fromid,fromname,toid,toname,content,postdate,isread,title,quoteMessageId,quoteFromid,quoteFromname,quoteContent);
+}
 
 @override
 String toString() {
-  return 'PrivateMessageDto(messageid: $messageid, fromid: $fromid, fromname: $fromname, toid: $toid, toname: $toname, content: $content, postdate: $postdate, isread: $isread, title: $title, quoteMessageId: $quoteMessageId, quoteFromid: $quoteFromid, quoteFromname: $quoteFromname, quoteContent: $quoteContent)';
+    return 'PrivateMessageDto(messageid: $messageid, fromid: $fromid, fromname: $fromname, toid: $toid, toname: $toname, content: $content, postdate: $postdate, isread: $isread, title: $title, quoteMessageId: $quoteMessageId, quoteFromid: $quoteFromid, quoteFromname: $quoteFromname, quoteContent: $quoteContent)';
 }
 
 
@@ -617,16 +632,21 @@ $PrivateConversationListDataDtoCopyWith<PrivateConversationListDataDto> get copy
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PrivateConversationListDataDto&&const DeepCollectionEquality().equals(other.list, list)&&(identical(other.pageNum, pageNum) || other.pageNum == pageNum)&&(identical(other.pageSize, pageSize) || other.pageSize == pageSize)&&(identical(other.unread, unread) || other.unread == unread));
+  final _this = this as PrivateConversationListDataDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PrivateConversationListDataDto&&const DeepCollectionEquality().equals(other.list, _this.list)&&(identical(other.pageNum, _this.pageNum) || other.pageNum == _this.pageNum)&&(identical(other.pageSize, _this.pageSize) || other.pageSize == _this.pageSize)&&(identical(other.unread, _this.unread) || other.unread == _this.unread));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(list),pageNum,pageSize,unread);
+int get hashCode {
+  final _this = this as PrivateConversationListDataDto;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.list),_this.pageNum,_this.pageSize,_this.unread);
+}
 
 @override
 String toString() {
-  return 'PrivateConversationListDataDto(list: $list, pageNum: $pageNum, pageSize: $pageSize, unread: $unread)';
+  final _this = this as PrivateConversationListDataDto;
+  return 'PrivateConversationListDataDto(list: ${_this.list}, pageNum: ${_this.pageNum}, pageSize: ${_this.pageSize}, unread: ${_this.unread})';
 }
 
 
@@ -655,7 +675,7 @@ class _$PrivateConversationListDataDtoCopyWithImpl<$Res>
 /// Create a copy of PrivateConversationListDataDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? list = null,Object? pageNum = null,Object? pageSize = null,Object? unread = null,}) {
-  return _then(_self.copyWith(
+  return _then(PrivateConversationListDataDto(
 list: null == list ? _self.list : list // ignore: cast_nullable_to_non_nullable
 as List<PrivateConversationDto>,pageNum: null == pageNum ? _self.pageNum : pageNum // ignore: cast_nullable_to_non_nullable
 as int,pageSize: null == pageSize ? _self.pageSize : pageSize // ignore: cast_nullable_to_non_nullable
@@ -801,7 +821,7 @@ return $default(_that.list,_that.pageNum,_that.pageSize,_that.unread);case _:
 @JsonSerializable()
 
 class _PrivateConversationListDataDto implements PrivateConversationListDataDto {
-  const _PrivateConversationListDataDto({final  List<PrivateConversationDto> list = const <PrivateConversationDto>[], this.pageNum = 1, this.pageSize = 20, this.unread = 0}): _list = list;
+  const _PrivateConversationListDataDto({ List<PrivateConversationDto> list = const <PrivateConversationDto>[], this.pageNum = 1, this.pageSize = 20, this.unread = 0}): _list = list;
   factory _PrivateConversationListDataDto.fromJson(Map<String, dynamic> json) => _$PrivateConversationListDataDtoFromJson(json);
 
  final  List<PrivateConversationDto> _list;
@@ -828,16 +848,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PrivateConversationListDataDto&&const DeepCollectionEquality().equals(other._list, _list)&&(identical(other.pageNum, pageNum) || other.pageNum == pageNum)&&(identical(other.pageSize, pageSize) || other.pageSize == pageSize)&&(identical(other.unread, unread) || other.unread == unread));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PrivateConversationListDataDto&&const DeepCollectionEquality().equals(other.list, _list)&&(identical(other.pageNum, pageNum) || other.pageNum == pageNum)&&(identical(other.pageSize, pageSize) || other.pageSize == pageSize)&&(identical(other.unread, unread) || other.unread == unread));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_list),pageNum,pageSize,unread);
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_list),pageNum,pageSize,unread);
+}
 
 @override
 String toString() {
-  return 'PrivateConversationListDataDto(list: $list, pageNum: $pageNum, pageSize: $pageSize, unread: $unread)';
+    return 'PrivateConversationListDataDto(list: $list, pageNum: $pageNum, pageSize: $pageSize, unread: $unread)';
 }
 
 
@@ -895,16 +917,21 @@ $PrivateMessageHistoryDataDtoCopyWith<PrivateMessageHistoryDataDto> get copyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PrivateMessageHistoryDataDto&&const DeepCollectionEquality().equals(other.list, list)&&(identical(other.pageNum, pageNum) || other.pageNum == pageNum)&&(identical(other.pageSize, pageSize) || other.pageSize == pageSize)&&(identical(other.unread, unread) || other.unread == unread));
+  final _this = this as PrivateMessageHistoryDataDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PrivateMessageHistoryDataDto&&const DeepCollectionEquality().equals(other.list, _this.list)&&(identical(other.pageNum, _this.pageNum) || other.pageNum == _this.pageNum)&&(identical(other.pageSize, _this.pageSize) || other.pageSize == _this.pageSize)&&(identical(other.unread, _this.unread) || other.unread == _this.unread));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(list),pageNum,pageSize,unread);
+int get hashCode {
+  final _this = this as PrivateMessageHistoryDataDto;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.list),_this.pageNum,_this.pageSize,_this.unread);
+}
 
 @override
 String toString() {
-  return 'PrivateMessageHistoryDataDto(list: $list, pageNum: $pageNum, pageSize: $pageSize, unread: $unread)';
+  final _this = this as PrivateMessageHistoryDataDto;
+  return 'PrivateMessageHistoryDataDto(list: ${_this.list}, pageNum: ${_this.pageNum}, pageSize: ${_this.pageSize}, unread: ${_this.unread})';
 }
 
 
@@ -933,7 +960,7 @@ class _$PrivateMessageHistoryDataDtoCopyWithImpl<$Res>
 /// Create a copy of PrivateMessageHistoryDataDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? list = null,Object? pageNum = null,Object? pageSize = null,Object? unread = null,}) {
-  return _then(_self.copyWith(
+  return _then(PrivateMessageHistoryDataDto(
 list: null == list ? _self.list : list // ignore: cast_nullable_to_non_nullable
 as List<PrivateMessageDto>,pageNum: null == pageNum ? _self.pageNum : pageNum // ignore: cast_nullable_to_non_nullable
 as int,pageSize: null == pageSize ? _self.pageSize : pageSize // ignore: cast_nullable_to_non_nullable
@@ -1079,7 +1106,7 @@ return $default(_that.list,_that.pageNum,_that.pageSize,_that.unread);case _:
 @JsonSerializable()
 
 class _PrivateMessageHistoryDataDto implements PrivateMessageHistoryDataDto {
-  const _PrivateMessageHistoryDataDto({final  List<PrivateMessageDto> list = const <PrivateMessageDto>[], this.pageNum = 1, this.pageSize = 30, this.unread = 0}): _list = list;
+  const _PrivateMessageHistoryDataDto({ List<PrivateMessageDto> list = const <PrivateMessageDto>[], this.pageNum = 1, this.pageSize = 30, this.unread = 0}): _list = list;
   factory _PrivateMessageHistoryDataDto.fromJson(Map<String, dynamic> json) => _$PrivateMessageHistoryDataDtoFromJson(json);
 
  final  List<PrivateMessageDto> _list;
@@ -1106,16 +1133,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PrivateMessageHistoryDataDto&&const DeepCollectionEquality().equals(other._list, _list)&&(identical(other.pageNum, pageNum) || other.pageNum == pageNum)&&(identical(other.pageSize, pageSize) || other.pageSize == pageSize)&&(identical(other.unread, unread) || other.unread == unread));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PrivateMessageHistoryDataDto&&const DeepCollectionEquality().equals(other.list, _list)&&(identical(other.pageNum, pageNum) || other.pageNum == pageNum)&&(identical(other.pageSize, pageSize) || other.pageSize == pageSize)&&(identical(other.unread, unread) || other.unread == unread));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_list),pageNum,pageSize,unread);
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_list),pageNum,pageSize,unread);
+}
 
 @override
 String toString() {
-  return 'PrivateMessageHistoryDataDto(list: $list, pageNum: $pageNum, pageSize: $pageSize, unread: $unread)';
+    return 'PrivateMessageHistoryDataDto(list: $list, pageNum: $pageNum, pageSize: $pageSize, unread: $unread)';
 }
 
 

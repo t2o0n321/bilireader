@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'author_dtos.dart';
@@ -9,6 +9,7 @@ part of 'author_dtos.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $AuthorNovelListDataDtoCopyWith<AuthorNovelListDataDto> get copyWith => _$Author
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthorNovelListDataDto&&const DeepCollectionEquality().equals(other.list, list)&&(identical(other.total, total) || other.total == total));
+  final _this = this as AuthorNovelListDataDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthorNovelListDataDto&&const DeepCollectionEquality().equals(other.list, _this.list)&&(identical(other.total, _this.total) || other.total == _this.total));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(list),total);
+int get hashCode {
+  final _this = this as AuthorNovelListDataDto;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.list),_this.total);
+}
 
 @override
 String toString() {
-  return 'AuthorNovelListDataDto(list: $list, total: $total)';
+  final _this = this as AuthorNovelListDataDto;
+  return 'AuthorNovelListDataDto(list: ${_this.list}, total: ${_this.total})';
 }
 
 
@@ -66,7 +72,7 @@ class _$AuthorNovelListDataDtoCopyWithImpl<$Res>
 /// Create a copy of AuthorNovelListDataDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? list = null,Object? total = null,}) {
-  return _then(_self.copyWith(
+  return _then(AuthorNovelListDataDto(
 list: null == list ? _self.list : list // ignore: cast_nullable_to_non_nullable
 as List<NovelResponseEntity>,total: null == total ? _self.total : total // ignore: cast_nullable_to_non_nullable
 as int,
@@ -210,7 +216,7 @@ return $default(_that.list,_that.total);case _:
 @JsonSerializable()
 
 class _AuthorNovelListDataDto implements AuthorNovelListDataDto {
-  const _AuthorNovelListDataDto({final  List<NovelResponseEntity> list = const <NovelResponseEntity>[], this.total = 0}): _list = list;
+  const _AuthorNovelListDataDto({ List<NovelResponseEntity> list = const <NovelResponseEntity>[], this.total = 0}): _list = list;
   factory _AuthorNovelListDataDto.fromJson(Map<String, dynamic> json) => _$AuthorNovelListDataDtoFromJson(json);
 
  final  List<NovelResponseEntity> _list;
@@ -235,16 +241,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthorNovelListDataDto&&const DeepCollectionEquality().equals(other._list, _list)&&(identical(other.total, total) || other.total == total));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthorNovelListDataDto&&const DeepCollectionEquality().equals(other.list, _list)&&(identical(other.total, total) || other.total == total));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_list),total);
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_list),total);
+}
 
 @override
 String toString() {
-  return 'AuthorNovelListDataDto(list: $list, total: $total)';
+    return 'AuthorNovelListDataDto(list: $list, total: $total)';
 }
 
 
@@ -300,16 +308,21 @@ $AuthorChapterRowDtoCopyWith<AuthorChapterRowDto> get copyWith => _$AuthorChapte
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthorChapterRowDto&&(identical(other.chapterid, chapterid) || other.chapterid == chapterid)&&(identical(other.articleid, articleid) || other.articleid == articleid)&&(identical(other.volumeid, volumeid) || other.volumeid == volumeid)&&(identical(other.chaptername, chaptername) || other.chaptername == chaptername)&&(identical(other.chapterorder, chapterorder) || other.chapterorder == chapterorder)&&(identical(other.chaptertype, chaptertype) || other.chaptertype == chaptertype)&&(identical(other.words, words) || other.words == words));
+  final _this = this as AuthorChapterRowDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthorChapterRowDto&&(identical(other.chapterid, _this.chapterid) || other.chapterid == _this.chapterid)&&(identical(other.articleid, _this.articleid) || other.articleid == _this.articleid)&&(identical(other.volumeid, _this.volumeid) || other.volumeid == _this.volumeid)&&(identical(other.chaptername, _this.chaptername) || other.chaptername == _this.chaptername)&&(identical(other.chapterorder, _this.chapterorder) || other.chapterorder == _this.chapterorder)&&(identical(other.chaptertype, _this.chaptertype) || other.chaptertype == _this.chaptertype)&&(identical(other.words, _this.words) || other.words == _this.words));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,chapterid,articleid,volumeid,chaptername,chapterorder,chaptertype,words);
+int get hashCode {
+  final _this = this as AuthorChapterRowDto;
+  return Object.hash(runtimeType,_this.chapterid,_this.articleid,_this.volumeid,_this.chaptername,_this.chapterorder,_this.chaptertype,_this.words);
+}
 
 @override
 String toString() {
-  return 'AuthorChapterRowDto(chapterid: $chapterid, articleid: $articleid, volumeid: $volumeid, chaptername: $chaptername, chapterorder: $chapterorder, chaptertype: $chaptertype, words: $words)';
+  final _this = this as AuthorChapterRowDto;
+  return 'AuthorChapterRowDto(chapterid: ${_this.chapterid}, articleid: ${_this.articleid}, volumeid: ${_this.volumeid}, chaptername: ${_this.chaptername}, chapterorder: ${_this.chapterorder}, chaptertype: ${_this.chaptertype}, words: ${_this.words})';
 }
 
 
@@ -338,7 +351,7 @@ class _$AuthorChapterRowDtoCopyWithImpl<$Res>
 /// Create a copy of AuthorChapterRowDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? chapterid = null,Object? articleid = null,Object? volumeid = null,Object? chaptername = freezed,Object? chapterorder = null,Object? chaptertype = null,Object? words = null,}) {
-  return _then(_self.copyWith(
+  return _then(AuthorChapterRowDto(
 chapterid: null == chapterid ? _self.chapterid : chapterid // ignore: cast_nullable_to_non_nullable
 as int,articleid: null == articleid ? _self.articleid : articleid // ignore: cast_nullable_to_non_nullable
 as int,volumeid: null == volumeid ? _self.volumeid : volumeid // ignore: cast_nullable_to_non_nullable
@@ -511,16 +524,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthorChapterRowDto&&(identical(other.chapterid, chapterid) || other.chapterid == chapterid)&&(identical(other.articleid, articleid) || other.articleid == articleid)&&(identical(other.volumeid, volumeid) || other.volumeid == volumeid)&&(identical(other.chaptername, chaptername) || other.chaptername == chaptername)&&(identical(other.chapterorder, chapterorder) || other.chapterorder == chapterorder)&&(identical(other.chaptertype, chaptertype) || other.chaptertype == chaptertype)&&(identical(other.words, words) || other.words == words));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthorChapterRowDto&&(identical(other.chapterid, chapterid) || other.chapterid == chapterid)&&(identical(other.articleid, articleid) || other.articleid == articleid)&&(identical(other.volumeid, volumeid) || other.volumeid == volumeid)&&(identical(other.chaptername, chaptername) || other.chaptername == chaptername)&&(identical(other.chapterorder, chapterorder) || other.chapterorder == chapterorder)&&(identical(other.chaptertype, chaptertype) || other.chaptertype == chaptertype)&&(identical(other.words, words) || other.words == words));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,chapterid,articleid,volumeid,chaptername,chapterorder,chaptertype,words);
+int get hashCode {
+    return Object.hash(runtimeType,chapterid,articleid,volumeid,chaptername,chapterorder,chaptertype,words);
+}
 
 @override
 String toString() {
-  return 'AuthorChapterRowDto(chapterid: $chapterid, articleid: $articleid, volumeid: $volumeid, chaptername: $chaptername, chapterorder: $chapterorder, chaptertype: $chaptertype, words: $words)';
+    return 'AuthorChapterRowDto(chapterid: $chapterid, articleid: $articleid, volumeid: $volumeid, chaptername: $chaptername, chapterorder: $chapterorder, chaptertype: $chaptertype, words: $words)';
 }
 
 
@@ -581,16 +596,21 @@ $AuthorVolumeDtoCopyWith<AuthorVolumeDto> get copyWith => _$AuthorVolumeDtoCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthorVolumeDto&&(identical(other.chapterid, chapterid) || other.chapterid == chapterid)&&(identical(other.chaptername, chaptername) || other.chaptername == chaptername));
+  final _this = this as AuthorVolumeDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthorVolumeDto&&(identical(other.chapterid, _this.chapterid) || other.chapterid == _this.chapterid)&&(identical(other.chaptername, _this.chaptername) || other.chaptername == _this.chaptername));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,chapterid,chaptername);
+int get hashCode {
+  final _this = this as AuthorVolumeDto;
+  return Object.hash(runtimeType,_this.chapterid,_this.chaptername);
+}
 
 @override
 String toString() {
-  return 'AuthorVolumeDto(chapterid: $chapterid, chaptername: $chaptername)';
+  final _this = this as AuthorVolumeDto;
+  return 'AuthorVolumeDto(chapterid: ${_this.chapterid}, chaptername: ${_this.chaptername})';
 }
 
 
@@ -619,7 +639,7 @@ class _$AuthorVolumeDtoCopyWithImpl<$Res>
 /// Create a copy of AuthorVolumeDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? chapterid = null,Object? chaptername = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(AuthorVolumeDto(
 chapterid: null == chapterid ? _self.chapterid : chapterid // ignore: cast_nullable_to_non_nullable
 as int,chaptername: freezed == chaptername ? _self.chaptername : chaptername // ignore: cast_nullable_to_non_nullable
 as String?,
@@ -782,16 +802,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthorVolumeDto&&(identical(other.chapterid, chapterid) || other.chapterid == chapterid)&&(identical(other.chaptername, chaptername) || other.chaptername == chaptername));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthorVolumeDto&&(identical(other.chapterid, chapterid) || other.chapterid == chapterid)&&(identical(other.chaptername, chaptername) || other.chaptername == chaptername));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,chapterid,chaptername);
+int get hashCode {
+    return Object.hash(runtimeType,chapterid,chaptername);
+}
 
 @override
 String toString() {
-  return 'AuthorVolumeDto(chapterid: $chapterid, chaptername: $chaptername)';
+    return 'AuthorVolumeDto(chapterid: $chapterid, chaptername: $chaptername)';
 }
 
 
@@ -847,16 +869,21 @@ $AuthorChapterTreeDataDtoCopyWith<AuthorChapterTreeDataDto> get copyWith => _$Au
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthorChapterTreeDataDto&&(identical(other.articleid, articleid) || other.articleid == articleid)&&(identical(other.articlename, articlename) || other.articlename == articlename)&&const DeepCollectionEquality().equals(other.volumes, volumes)&&const DeepCollectionEquality().equals(other.flat, flat));
+  final _this = this as AuthorChapterTreeDataDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthorChapterTreeDataDto&&(identical(other.articleid, _this.articleid) || other.articleid == _this.articleid)&&(identical(other.articlename, _this.articlename) || other.articlename == _this.articlename)&&const DeepCollectionEquality().equals(other.volumes, _this.volumes)&&const DeepCollectionEquality().equals(other.flat, _this.flat));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,articleid,articlename,const DeepCollectionEquality().hash(volumes),const DeepCollectionEquality().hash(flat));
+int get hashCode {
+  final _this = this as AuthorChapterTreeDataDto;
+  return Object.hash(runtimeType,_this.articleid,_this.articlename,const DeepCollectionEquality().hash(_this.volumes),const DeepCollectionEquality().hash(_this.flat));
+}
 
 @override
 String toString() {
-  return 'AuthorChapterTreeDataDto(articleid: $articleid, articlename: $articlename, volumes: $volumes, flat: $flat)';
+  final _this = this as AuthorChapterTreeDataDto;
+  return 'AuthorChapterTreeDataDto(articleid: ${_this.articleid}, articlename: ${_this.articlename}, volumes: ${_this.volumes}, flat: ${_this.flat})';
 }
 
 
@@ -885,7 +912,7 @@ class _$AuthorChapterTreeDataDtoCopyWithImpl<$Res>
 /// Create a copy of AuthorChapterTreeDataDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? articleid = null,Object? articlename = freezed,Object? volumes = null,Object? flat = null,}) {
-  return _then(_self.copyWith(
+  return _then(AuthorChapterTreeDataDto(
 articleid: null == articleid ? _self.articleid : articleid // ignore: cast_nullable_to_non_nullable
 as int,articlename: freezed == articlename ? _self.articlename : articlename // ignore: cast_nullable_to_non_nullable
 as String?,volumes: null == volumes ? _self.volumes : volumes // ignore: cast_nullable_to_non_nullable
@@ -1031,7 +1058,7 @@ return $default(_that.articleid,_that.articlename,_that.volumes,_that.flat);case
 @JsonSerializable()
 
 class _AuthorChapterTreeDataDto implements AuthorChapterTreeDataDto {
-  const _AuthorChapterTreeDataDto({this.articleid = 0, this.articlename, final  List<AuthorVolumeDto> volumes = const <AuthorVolumeDto>[], final  List<AuthorChapterRowDto> flat = const <AuthorChapterRowDto>[]}): _volumes = volumes,_flat = flat;
+  const _AuthorChapterTreeDataDto({this.articleid = 0, this.articlename,  List<AuthorVolumeDto> volumes = const <AuthorVolumeDto>[],  List<AuthorChapterRowDto> flat = const <AuthorChapterRowDto>[]}): _volumes = volumes,_flat = flat;
   factory _AuthorChapterTreeDataDto.fromJson(Map<String, dynamic> json) => _$AuthorChapterTreeDataDtoFromJson(json);
 
 @override@JsonKey() final  int articleid;
@@ -1064,16 +1091,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthorChapterTreeDataDto&&(identical(other.articleid, articleid) || other.articleid == articleid)&&(identical(other.articlename, articlename) || other.articlename == articlename)&&const DeepCollectionEquality().equals(other._volumes, _volumes)&&const DeepCollectionEquality().equals(other._flat, _flat));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthorChapterTreeDataDto&&(identical(other.articleid, articleid) || other.articleid == articleid)&&(identical(other.articlename, articlename) || other.articlename == articlename)&&const DeepCollectionEquality().equals(other.volumes, _volumes)&&const DeepCollectionEquality().equals(other.flat, _flat));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,articleid,articlename,const DeepCollectionEquality().hash(_volumes),const DeepCollectionEquality().hash(_flat));
+int get hashCode {
+    return Object.hash(runtimeType,articleid,articlename,const DeepCollectionEquality().hash(_volumes),const DeepCollectionEquality().hash(_flat));
+}
 
 @override
 String toString() {
-  return 'AuthorChapterTreeDataDto(articleid: $articleid, articlename: $articlename, volumes: $volumes, flat: $flat)';
+    return 'AuthorChapterTreeDataDto(articleid: $articleid, articlename: $articlename, volumes: $volumes, flat: $flat)';
 }
 
 
@@ -1131,16 +1160,21 @@ $AuthorChapterTextDataDtoCopyWith<AuthorChapterTextDataDto> get copyWith => _$Au
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthorChapterTextDataDto&&(identical(other.articleid, articleid) || other.articleid == articleid)&&(identical(other.chapterid, chapterid) || other.chapterid == chapterid)&&(identical(other.chaptername, chaptername) || other.chaptername == chaptername)&&(identical(other.isbody, isbody) || other.isbody == isbody)&&(identical(other.text, text) || other.text == text));
+  final _this = this as AuthorChapterTextDataDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthorChapterTextDataDto&&(identical(other.articleid, _this.articleid) || other.articleid == _this.articleid)&&(identical(other.chapterid, _this.chapterid) || other.chapterid == _this.chapterid)&&(identical(other.chaptername, _this.chaptername) || other.chaptername == _this.chaptername)&&(identical(other.isbody, _this.isbody) || other.isbody == _this.isbody)&&(identical(other.text, _this.text) || other.text == _this.text));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,articleid,chapterid,chaptername,isbody,text);
+int get hashCode {
+  final _this = this as AuthorChapterTextDataDto;
+  return Object.hash(runtimeType,_this.articleid,_this.chapterid,_this.chaptername,_this.isbody,_this.text);
+}
 
 @override
 String toString() {
-  return 'AuthorChapterTextDataDto(articleid: $articleid, chapterid: $chapterid, chaptername: $chaptername, isbody: $isbody, text: $text)';
+  final _this = this as AuthorChapterTextDataDto;
+  return 'AuthorChapterTextDataDto(articleid: ${_this.articleid}, chapterid: ${_this.chapterid}, chaptername: ${_this.chaptername}, isbody: ${_this.isbody}, text: ${_this.text})';
 }
 
 
@@ -1169,7 +1203,7 @@ class _$AuthorChapterTextDataDtoCopyWithImpl<$Res>
 /// Create a copy of AuthorChapterTextDataDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? articleid = null,Object? chapterid = null,Object? chaptername = freezed,Object? isbody = null,Object? text = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(AuthorChapterTextDataDto(
 articleid: null == articleid ? _self.articleid : articleid // ignore: cast_nullable_to_non_nullable
 as int,chapterid: null == chapterid ? _self.chapterid : chapterid // ignore: cast_nullable_to_non_nullable
 as int,chaptername: freezed == chaptername ? _self.chaptername : chaptername // ignore: cast_nullable_to_non_nullable
@@ -1338,16 +1372,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthorChapterTextDataDto&&(identical(other.articleid, articleid) || other.articleid == articleid)&&(identical(other.chapterid, chapterid) || other.chapterid == chapterid)&&(identical(other.chaptername, chaptername) || other.chaptername == chaptername)&&(identical(other.isbody, isbody) || other.isbody == isbody)&&(identical(other.text, text) || other.text == text));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthorChapterTextDataDto&&(identical(other.articleid, articleid) || other.articleid == articleid)&&(identical(other.chapterid, chapterid) || other.chapterid == chapterid)&&(identical(other.chaptername, chaptername) || other.chaptername == chaptername)&&(identical(other.isbody, isbody) || other.isbody == isbody)&&(identical(other.text, text) || other.text == text));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,articleid,chapterid,chaptername,isbody,text);
+int get hashCode {
+    return Object.hash(runtimeType,articleid,chapterid,chaptername,isbody,text);
+}
 
 @override
 String toString() {
-  return 'AuthorChapterTextDataDto(articleid: $articleid, chapterid: $chapterid, chaptername: $chaptername, isbody: $isbody, text: $text)';
+    return 'AuthorChapterTextDataDto(articleid: $articleid, chapterid: $chapterid, chaptername: $chaptername, isbody: $isbody, text: $text)';
 }
 
 
@@ -1406,16 +1442,21 @@ $AuthorDraftItemDtoCopyWith<AuthorDraftItemDto> get copyWith => _$AuthorDraftIte
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthorDraftItemDto&&(identical(other.draftid, draftid) || other.draftid == draftid)&&(identical(other.articleid, articleid) || other.articleid == articleid)&&(identical(other.volumeid, volumeid) || other.volumeid == volumeid)&&(identical(other.chaptername, chaptername) || other.chaptername == chaptername)&&(identical(other.chaptercontent, chaptercontent) || other.chaptercontent == chaptercontent)&&(identical(other.words, words) || other.words == words)&&(identical(other.lastupdate, lastupdate) || other.lastupdate == lastupdate)&&(identical(other.ispub, ispub) || other.ispub == ispub)&&(identical(other.isbody, isbody) || other.isbody == isbody));
+  final _this = this as AuthorDraftItemDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthorDraftItemDto&&(identical(other.draftid, _this.draftid) || other.draftid == _this.draftid)&&(identical(other.articleid, _this.articleid) || other.articleid == _this.articleid)&&(identical(other.volumeid, _this.volumeid) || other.volumeid == _this.volumeid)&&(identical(other.chaptername, _this.chaptername) || other.chaptername == _this.chaptername)&&(identical(other.chaptercontent, _this.chaptercontent) || other.chaptercontent == _this.chaptercontent)&&(identical(other.words, _this.words) || other.words == _this.words)&&(identical(other.lastupdate, _this.lastupdate) || other.lastupdate == _this.lastupdate)&&(identical(other.ispub, _this.ispub) || other.ispub == _this.ispub)&&(identical(other.isbody, _this.isbody) || other.isbody == _this.isbody));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,draftid,articleid,volumeid,chaptername,chaptercontent,words,lastupdate,ispub,isbody);
+int get hashCode {
+  final _this = this as AuthorDraftItemDto;
+  return Object.hash(runtimeType,_this.draftid,_this.articleid,_this.volumeid,_this.chaptername,_this.chaptercontent,_this.words,_this.lastupdate,_this.ispub,_this.isbody);
+}
 
 @override
 String toString() {
-  return 'AuthorDraftItemDto(draftid: $draftid, articleid: $articleid, volumeid: $volumeid, chaptername: $chaptername, chaptercontent: $chaptercontent, words: $words, lastupdate: $lastupdate, ispub: $ispub, isbody: $isbody)';
+  final _this = this as AuthorDraftItemDto;
+  return 'AuthorDraftItemDto(draftid: ${_this.draftid}, articleid: ${_this.articleid}, volumeid: ${_this.volumeid}, chaptername: ${_this.chaptername}, chaptercontent: ${_this.chaptercontent}, words: ${_this.words}, lastupdate: ${_this.lastupdate}, ispub: ${_this.ispub}, isbody: ${_this.isbody})';
 }
 
 
@@ -1444,7 +1485,7 @@ class _$AuthorDraftItemDtoCopyWithImpl<$Res>
 /// Create a copy of AuthorDraftItemDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? draftid = null,Object? articleid = null,Object? volumeid = null,Object? chaptername = freezed,Object? chaptercontent = freezed,Object? words = null,Object? lastupdate = null,Object? ispub = null,Object? isbody = null,}) {
-  return _then(_self.copyWith(
+  return _then(AuthorDraftItemDto(
 draftid: null == draftid ? _self.draftid : draftid // ignore: cast_nullable_to_non_nullable
 as int,articleid: null == articleid ? _self.articleid : articleid // ignore: cast_nullable_to_non_nullable
 as int,volumeid: null == volumeid ? _self.volumeid : volumeid // ignore: cast_nullable_to_non_nullable
@@ -1621,16 +1662,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthorDraftItemDto&&(identical(other.draftid, draftid) || other.draftid == draftid)&&(identical(other.articleid, articleid) || other.articleid == articleid)&&(identical(other.volumeid, volumeid) || other.volumeid == volumeid)&&(identical(other.chaptername, chaptername) || other.chaptername == chaptername)&&(identical(other.chaptercontent, chaptercontent) || other.chaptercontent == chaptercontent)&&(identical(other.words, words) || other.words == words)&&(identical(other.lastupdate, lastupdate) || other.lastupdate == lastupdate)&&(identical(other.ispub, ispub) || other.ispub == ispub)&&(identical(other.isbody, isbody) || other.isbody == isbody));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthorDraftItemDto&&(identical(other.draftid, draftid) || other.draftid == draftid)&&(identical(other.articleid, articleid) || other.articleid == articleid)&&(identical(other.volumeid, volumeid) || other.volumeid == volumeid)&&(identical(other.chaptername, chaptername) || other.chaptername == chaptername)&&(identical(other.chaptercontent, chaptercontent) || other.chaptercontent == chaptercontent)&&(identical(other.words, words) || other.words == words)&&(identical(other.lastupdate, lastupdate) || other.lastupdate == lastupdate)&&(identical(other.ispub, ispub) || other.ispub == ispub)&&(identical(other.isbody, isbody) || other.isbody == isbody));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,draftid,articleid,volumeid,chaptername,chaptercontent,words,lastupdate,ispub,isbody);
+int get hashCode {
+    return Object.hash(runtimeType,draftid,articleid,volumeid,chaptername,chaptercontent,words,lastupdate,ispub,isbody);
+}
 
 @override
 String toString() {
-  return 'AuthorDraftItemDto(draftid: $draftid, articleid: $articleid, volumeid: $volumeid, chaptername: $chaptername, chaptercontent: $chaptercontent, words: $words, lastupdate: $lastupdate, ispub: $ispub, isbody: $isbody)';
+    return 'AuthorDraftItemDto(draftid: $draftid, articleid: $articleid, volumeid: $volumeid, chaptername: $chaptername, chaptercontent: $chaptercontent, words: $words, lastupdate: $lastupdate, ispub: $ispub, isbody: $isbody)';
 }
 
 
@@ -1693,16 +1736,21 @@ $ChapterAttachUploadDataDtoCopyWith<ChapterAttachUploadDataDto> get copyWith => 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ChapterAttachUploadDataDto&&(identical(other.attachId, attachId) || other.attachId == attachId)&&(identical(other.previewUrl, previewUrl) || other.previewUrl == previewUrl)&&(identical(other.insertHtml, insertHtml) || other.insertHtml == insertHtml)&&(identical(other.insertToken, insertToken) || other.insertToken == insertToken)&&(identical(other.fileName, fileName) || other.fileName == fileName)&&(identical(other.size, size) || other.size == size));
+  final _this = this as ChapterAttachUploadDataDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ChapterAttachUploadDataDto&&(identical(other.attachId, _this.attachId) || other.attachId == _this.attachId)&&(identical(other.previewUrl, _this.previewUrl) || other.previewUrl == _this.previewUrl)&&(identical(other.insertHtml, _this.insertHtml) || other.insertHtml == _this.insertHtml)&&(identical(other.insertToken, _this.insertToken) || other.insertToken == _this.insertToken)&&(identical(other.fileName, _this.fileName) || other.fileName == _this.fileName)&&(identical(other.size, _this.size) || other.size == _this.size));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,attachId,previewUrl,insertHtml,insertToken,fileName,size);
+int get hashCode {
+  final _this = this as ChapterAttachUploadDataDto;
+  return Object.hash(runtimeType,_this.attachId,_this.previewUrl,_this.insertHtml,_this.insertToken,_this.fileName,_this.size);
+}
 
 @override
 String toString() {
-  return 'ChapterAttachUploadDataDto(attachId: $attachId, previewUrl: $previewUrl, insertHtml: $insertHtml, insertToken: $insertToken, fileName: $fileName, size: $size)';
+  final _this = this as ChapterAttachUploadDataDto;
+  return 'ChapterAttachUploadDataDto(attachId: ${_this.attachId}, previewUrl: ${_this.previewUrl}, insertHtml: ${_this.insertHtml}, insertToken: ${_this.insertToken}, fileName: ${_this.fileName}, size: ${_this.size})';
 }
 
 
@@ -1731,7 +1779,7 @@ class _$ChapterAttachUploadDataDtoCopyWithImpl<$Res>
 /// Create a copy of ChapterAttachUploadDataDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? attachId = null,Object? previewUrl = freezed,Object? insertHtml = freezed,Object? insertToken = freezed,Object? fileName = freezed,Object? size = null,}) {
-  return _then(_self.copyWith(
+  return _then(ChapterAttachUploadDataDto(
 attachId: null == attachId ? _self.attachId : attachId // ignore: cast_nullable_to_non_nullable
 as int,previewUrl: freezed == previewUrl ? _self.previewUrl : previewUrl // ignore: cast_nullable_to_non_nullable
 as String?,insertHtml: freezed == insertHtml ? _self.insertHtml : insertHtml // ignore: cast_nullable_to_non_nullable
@@ -1902,16 +1950,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ChapterAttachUploadDataDto&&(identical(other.attachId, attachId) || other.attachId == attachId)&&(identical(other.previewUrl, previewUrl) || other.previewUrl == previewUrl)&&(identical(other.insertHtml, insertHtml) || other.insertHtml == insertHtml)&&(identical(other.insertToken, insertToken) || other.insertToken == insertToken)&&(identical(other.fileName, fileName) || other.fileName == fileName)&&(identical(other.size, size) || other.size == size));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ChapterAttachUploadDataDto&&(identical(other.attachId, attachId) || other.attachId == attachId)&&(identical(other.previewUrl, previewUrl) || other.previewUrl == previewUrl)&&(identical(other.insertHtml, insertHtml) || other.insertHtml == insertHtml)&&(identical(other.insertToken, insertToken) || other.insertToken == insertToken)&&(identical(other.fileName, fileName) || other.fileName == fileName)&&(identical(other.size, size) || other.size == size));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,attachId,previewUrl,insertHtml,insertToken,fileName,size);
+int get hashCode {
+    return Object.hash(runtimeType,attachId,previewUrl,insertHtml,insertToken,fileName,size);
+}
 
 @override
 String toString() {
-  return 'ChapterAttachUploadDataDto(attachId: $attachId, previewUrl: $previewUrl, insertHtml: $insertHtml, insertToken: $insertToken, fileName: $fileName, size: $size)';
+    return 'ChapterAttachUploadDataDto(attachId: $attachId, previewUrl: $previewUrl, insertHtml: $insertHtml, insertToken: $insertToken, fileName: $fileName, size: $size)';
 }
 
 

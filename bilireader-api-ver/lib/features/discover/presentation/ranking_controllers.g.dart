@@ -47,7 +47,7 @@ final class RankingControllerProvider
   }
 }
 
-String _$rankingControllerHash() => r'44e929d5f1ed1ee166aad380823da9b4e3da40b7';
+String _$rankingControllerHash() => r'b38b7742b63c91bdd5421342340bed3f0b30e455';
 
 /// 榜單控制器（doc 09 §10.2）。切換型別 / 週期 / 排序會重載第一頁；
 /// 只在對應型別送出 period（type∈{1,4,6}）或 sort（type==2），其餘不送（doc 11 §5.2）。

@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'interaction_dtos.dart';
@@ -9,6 +9,7 @@ part of 'interaction_dtos.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $NovelVotesDtoCopyWith<NovelVotesDto> get copyWith => _$NovelVotesDtoCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is NovelVotesDto&&(identical(other.allVote, allVote) || other.allVote == allVote)&&(identical(other.articleid, articleid) || other.articleid == articleid)&&(identical(other.dayVote, dayVote) || other.dayVote == dayVote)&&(identical(other.monthVote, monthVote) || other.monthVote == monthVote)&&(identical(other.todayVoted, todayVoted) || other.todayVoted == todayVoted)&&(identical(other.userVoted, userVoted) || other.userVoted == userVoted)&&(identical(other.weekVote, weekVote) || other.weekVote == weekVote));
+  final _this = this as NovelVotesDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is NovelVotesDto&&(identical(other.allVote, _this.allVote) || other.allVote == _this.allVote)&&(identical(other.articleid, _this.articleid) || other.articleid == _this.articleid)&&(identical(other.dayVote, _this.dayVote) || other.dayVote == _this.dayVote)&&(identical(other.monthVote, _this.monthVote) || other.monthVote == _this.monthVote)&&(identical(other.todayVoted, _this.todayVoted) || other.todayVoted == _this.todayVoted)&&(identical(other.userVoted, _this.userVoted) || other.userVoted == _this.userVoted)&&(identical(other.weekVote, _this.weekVote) || other.weekVote == _this.weekVote));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,allVote,articleid,dayVote,monthVote,todayVoted,userVoted,weekVote);
+int get hashCode {
+  final _this = this as NovelVotesDto;
+  return Object.hash(runtimeType,_this.allVote,_this.articleid,_this.dayVote,_this.monthVote,_this.todayVoted,_this.userVoted,_this.weekVote);
+}
 
 @override
 String toString() {
-  return 'NovelVotesDto(allVote: $allVote, articleid: $articleid, dayVote: $dayVote, monthVote: $monthVote, todayVoted: $todayVoted, userVoted: $userVoted, weekVote: $weekVote)';
+  final _this = this as NovelVotesDto;
+  return 'NovelVotesDto(allVote: ${_this.allVote}, articleid: ${_this.articleid}, dayVote: ${_this.dayVote}, monthVote: ${_this.monthVote}, todayVoted: ${_this.todayVoted}, userVoted: ${_this.userVoted}, weekVote: ${_this.weekVote})';
 }
 
 
@@ -66,7 +72,7 @@ class _$NovelVotesDtoCopyWithImpl<$Res>
 /// Create a copy of NovelVotesDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? allVote = null,Object? articleid = null,Object? dayVote = null,Object? monthVote = null,Object? todayVoted = null,Object? userVoted = null,Object? weekVote = null,}) {
-  return _then(_self.copyWith(
+  return _then(NovelVotesDto(
 allVote: null == allVote ? _self.allVote : allVote // ignore: cast_nullable_to_non_nullable
 as int,articleid: null == articleid ? _self.articleid : articleid // ignore: cast_nullable_to_non_nullable
 as int,dayVote: null == dayVote ? _self.dayVote : dayVote // ignore: cast_nullable_to_non_nullable
@@ -239,16 +245,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _NovelVotesDto&&(identical(other.allVote, allVote) || other.allVote == allVote)&&(identical(other.articleid, articleid) || other.articleid == articleid)&&(identical(other.dayVote, dayVote) || other.dayVote == dayVote)&&(identical(other.monthVote, monthVote) || other.monthVote == monthVote)&&(identical(other.todayVoted, todayVoted) || other.todayVoted == todayVoted)&&(identical(other.userVoted, userVoted) || other.userVoted == userVoted)&&(identical(other.weekVote, weekVote) || other.weekVote == weekVote));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _NovelVotesDto&&(identical(other.allVote, allVote) || other.allVote == allVote)&&(identical(other.articleid, articleid) || other.articleid == articleid)&&(identical(other.dayVote, dayVote) || other.dayVote == dayVote)&&(identical(other.monthVote, monthVote) || other.monthVote == monthVote)&&(identical(other.todayVoted, todayVoted) || other.todayVoted == todayVoted)&&(identical(other.userVoted, userVoted) || other.userVoted == userVoted)&&(identical(other.weekVote, weekVote) || other.weekVote == weekVote));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,allVote,articleid,dayVote,monthVote,todayVoted,userVoted,weekVote);
+int get hashCode {
+    return Object.hash(runtimeType,allVote,articleid,dayVote,monthVote,todayVoted,userVoted,weekVote);
+}
 
 @override
 String toString() {
-  return 'NovelVotesDto(allVote: $allVote, articleid: $articleid, dayVote: $dayVote, monthVote: $monthVote, todayVoted: $todayVoted, userVoted: $userVoted, weekVote: $weekVote)';
+    return 'NovelVotesDto(allVote: $allVote, articleid: $articleid, dayVote: $dayVote, monthVote: $monthVote, todayVoted: $todayVoted, userVoted: $userVoted, weekVote: $weekVote)';
 }
 
 
@@ -309,16 +317,21 @@ $GiftBalanceDtoCopyWith<GiftBalanceDto> get copyWith => _$GiftBalanceDtoCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GiftBalanceDto&&(identical(other.egold, egold) || other.egold == egold)&&(identical(other.flowerStock, flowerStock) || other.flowerStock == flowerStock)&&(identical(other.flowerUnitPrice, flowerUnitPrice) || other.flowerUnitPrice == flowerUnitPrice)&&(identical(other.score, score) || other.score == score));
+  final _this = this as GiftBalanceDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GiftBalanceDto&&(identical(other.egold, _this.egold) || other.egold == _this.egold)&&(identical(other.flowerStock, _this.flowerStock) || other.flowerStock == _this.flowerStock)&&(identical(other.flowerUnitPrice, _this.flowerUnitPrice) || other.flowerUnitPrice == _this.flowerUnitPrice)&&(identical(other.score, _this.score) || other.score == _this.score));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,egold,flowerStock,flowerUnitPrice,score);
+int get hashCode {
+  final _this = this as GiftBalanceDto;
+  return Object.hash(runtimeType,_this.egold,_this.flowerStock,_this.flowerUnitPrice,_this.score);
+}
 
 @override
 String toString() {
-  return 'GiftBalanceDto(egold: $egold, flowerStock: $flowerStock, flowerUnitPrice: $flowerUnitPrice, score: $score)';
+  final _this = this as GiftBalanceDto;
+  return 'GiftBalanceDto(egold: ${_this.egold}, flowerStock: ${_this.flowerStock}, flowerUnitPrice: ${_this.flowerUnitPrice}, score: ${_this.score})';
 }
 
 
@@ -347,7 +360,7 @@ class _$GiftBalanceDtoCopyWithImpl<$Res>
 /// Create a copy of GiftBalanceDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? egold = null,Object? flowerStock = null,Object? flowerUnitPrice = null,Object? score = null,}) {
-  return _then(_self.copyWith(
+  return _then(GiftBalanceDto(
 egold: null == egold ? _self.egold : egold // ignore: cast_nullable_to_non_nullable
 as int,flowerStock: null == flowerStock ? _self.flowerStock : flowerStock // ignore: cast_nullable_to_non_nullable
 as int,flowerUnitPrice: null == flowerUnitPrice ? _self.flowerUnitPrice : flowerUnitPrice // ignore: cast_nullable_to_non_nullable
@@ -514,16 +527,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GiftBalanceDto&&(identical(other.egold, egold) || other.egold == egold)&&(identical(other.flowerStock, flowerStock) || other.flowerStock == flowerStock)&&(identical(other.flowerUnitPrice, flowerUnitPrice) || other.flowerUnitPrice == flowerUnitPrice)&&(identical(other.score, score) || other.score == score));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _GiftBalanceDto&&(identical(other.egold, egold) || other.egold == egold)&&(identical(other.flowerStock, flowerStock) || other.flowerStock == flowerStock)&&(identical(other.flowerUnitPrice, flowerUnitPrice) || other.flowerUnitPrice == flowerUnitPrice)&&(identical(other.score, score) || other.score == score));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,egold,flowerStock,flowerUnitPrice,score);
+int get hashCode {
+    return Object.hash(runtimeType,egold,flowerStock,flowerUnitPrice,score);
+}
 
 @override
 String toString() {
-  return 'GiftBalanceDto(egold: $egold, flowerStock: $flowerStock, flowerUnitPrice: $flowerUnitPrice, score: $score)';
+    return 'GiftBalanceDto(egold: $egold, flowerStock: $flowerStock, flowerUnitPrice: $flowerUnitPrice, score: $score)';
 }
 
 
@@ -581,16 +596,21 @@ $GiftSendDtoCopyWith<GiftSendDto> get copyWith => _$GiftSendDtoCopyWithImpl<Gift
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GiftSendDto&&(identical(other.flowerStock, flowerStock) || other.flowerStock == flowerStock)&&(identical(other.novelAllFlower, novelAllFlower) || other.novelAllFlower == novelAllFlower));
+  final _this = this as GiftSendDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GiftSendDto&&(identical(other.flowerStock, _this.flowerStock) || other.flowerStock == _this.flowerStock)&&(identical(other.novelAllFlower, _this.novelAllFlower) || other.novelAllFlower == _this.novelAllFlower));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,flowerStock,novelAllFlower);
+int get hashCode {
+  final _this = this as GiftSendDto;
+  return Object.hash(runtimeType,_this.flowerStock,_this.novelAllFlower);
+}
 
 @override
 String toString() {
-  return 'GiftSendDto(flowerStock: $flowerStock, novelAllFlower: $novelAllFlower)';
+  final _this = this as GiftSendDto;
+  return 'GiftSendDto(flowerStock: ${_this.flowerStock}, novelAllFlower: ${_this.novelAllFlower})';
 }
 
 
@@ -619,7 +639,7 @@ class _$GiftSendDtoCopyWithImpl<$Res>
 /// Create a copy of GiftSendDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? flowerStock = null,Object? novelAllFlower = null,}) {
-  return _then(_self.copyWith(
+  return _then(GiftSendDto(
 flowerStock: null == flowerStock ? _self.flowerStock : flowerStock // ignore: cast_nullable_to_non_nullable
 as int,novelAllFlower: null == novelAllFlower ? _self.novelAllFlower : novelAllFlower // ignore: cast_nullable_to_non_nullable
 as int,
@@ -782,16 +802,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GiftSendDto&&(identical(other.flowerStock, flowerStock) || other.flowerStock == flowerStock)&&(identical(other.novelAllFlower, novelAllFlower) || other.novelAllFlower == novelAllFlower));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _GiftSendDto&&(identical(other.flowerStock, flowerStock) || other.flowerStock == flowerStock)&&(identical(other.novelAllFlower, novelAllFlower) || other.novelAllFlower == novelAllFlower));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,flowerStock,novelAllFlower);
+int get hashCode {
+    return Object.hash(runtimeType,flowerStock,novelAllFlower);
+}
 
 @override
 String toString() {
-  return 'GiftSendDto(flowerStock: $flowerStock, novelAllFlower: $novelAllFlower)';
+    return 'GiftSendDto(flowerStock: $flowerStock, novelAllFlower: $novelAllFlower)';
 }
 
 
@@ -847,16 +869,21 @@ $GiftExchangeDtoCopyWith<GiftExchangeDto> get copyWith => _$GiftExchangeDtoCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GiftExchangeDto&&(identical(other.egold, egold) || other.egold == egold)&&(identical(other.flowerStock, flowerStock) || other.flowerStock == flowerStock)&&(identical(other.score, score) || other.score == score));
+  final _this = this as GiftExchangeDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GiftExchangeDto&&(identical(other.egold, _this.egold) || other.egold == _this.egold)&&(identical(other.flowerStock, _this.flowerStock) || other.flowerStock == _this.flowerStock)&&(identical(other.score, _this.score) || other.score == _this.score));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,egold,flowerStock,score);
+int get hashCode {
+  final _this = this as GiftExchangeDto;
+  return Object.hash(runtimeType,_this.egold,_this.flowerStock,_this.score);
+}
 
 @override
 String toString() {
-  return 'GiftExchangeDto(egold: $egold, flowerStock: $flowerStock, score: $score)';
+  final _this = this as GiftExchangeDto;
+  return 'GiftExchangeDto(egold: ${_this.egold}, flowerStock: ${_this.flowerStock}, score: ${_this.score})';
 }
 
 
@@ -885,7 +912,7 @@ class _$GiftExchangeDtoCopyWithImpl<$Res>
 /// Create a copy of GiftExchangeDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? egold = null,Object? flowerStock = null,Object? score = null,}) {
-  return _then(_self.copyWith(
+  return _then(GiftExchangeDto(
 egold: null == egold ? _self.egold : egold // ignore: cast_nullable_to_non_nullable
 as int,flowerStock: null == flowerStock ? _self.flowerStock : flowerStock // ignore: cast_nullable_to_non_nullable
 as int,score: null == score ? _self.score : score // ignore: cast_nullable_to_non_nullable
@@ -1050,16 +1077,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GiftExchangeDto&&(identical(other.egold, egold) || other.egold == egold)&&(identical(other.flowerStock, flowerStock) || other.flowerStock == flowerStock)&&(identical(other.score, score) || other.score == score));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _GiftExchangeDto&&(identical(other.egold, egold) || other.egold == egold)&&(identical(other.flowerStock, flowerStock) || other.flowerStock == flowerStock)&&(identical(other.score, score) || other.score == score));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,egold,flowerStock,score);
+int get hashCode {
+    return Object.hash(runtimeType,egold,flowerStock,score);
+}
 
 @override
 String toString() {
-  return 'GiftExchangeDto(egold: $egold, flowerStock: $flowerStock, score: $score)';
+    return 'GiftExchangeDto(egold: $egold, flowerStock: $flowerStock, score: $score)';
 }
 
 
@@ -1116,16 +1145,21 @@ $FlowerStatDtoCopyWith<FlowerStatDto> get copyWith => _$FlowerStatDtoCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is FlowerStatDto&&(identical(other.allflower, allflower) || other.allflower == allflower)&&(identical(other.dayflower, dayflower) || other.dayflower == dayflower)&&(identical(other.weekflower, weekflower) || other.weekflower == weekflower)&&(identical(other.monthflower, monthflower) || other.monthflower == monthflower)&&(identical(other.lastflower, lastflower) || other.lastflower == lastflower));
+  final _this = this as FlowerStatDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is FlowerStatDto&&(identical(other.allflower, _this.allflower) || other.allflower == _this.allflower)&&(identical(other.dayflower, _this.dayflower) || other.dayflower == _this.dayflower)&&(identical(other.weekflower, _this.weekflower) || other.weekflower == _this.weekflower)&&(identical(other.monthflower, _this.monthflower) || other.monthflower == _this.monthflower)&&(identical(other.lastflower, _this.lastflower) || other.lastflower == _this.lastflower));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,allflower,dayflower,weekflower,monthflower,lastflower);
+int get hashCode {
+  final _this = this as FlowerStatDto;
+  return Object.hash(runtimeType,_this.allflower,_this.dayflower,_this.weekflower,_this.monthflower,_this.lastflower);
+}
 
 @override
 String toString() {
-  return 'FlowerStatDto(allflower: $allflower, dayflower: $dayflower, weekflower: $weekflower, monthflower: $monthflower, lastflower: $lastflower)';
+  final _this = this as FlowerStatDto;
+  return 'FlowerStatDto(allflower: ${_this.allflower}, dayflower: ${_this.dayflower}, weekflower: ${_this.weekflower}, monthflower: ${_this.monthflower}, lastflower: ${_this.lastflower})';
 }
 
 
@@ -1154,7 +1188,7 @@ class _$FlowerStatDtoCopyWithImpl<$Res>
 /// Create a copy of FlowerStatDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? allflower = null,Object? dayflower = null,Object? weekflower = null,Object? monthflower = null,Object? lastflower = null,}) {
-  return _then(_self.copyWith(
+  return _then(FlowerStatDto(
 allflower: null == allflower ? _self.allflower : allflower // ignore: cast_nullable_to_non_nullable
 as int,dayflower: null == dayflower ? _self.dayflower : dayflower // ignore: cast_nullable_to_non_nullable
 as int,weekflower: null == weekflower ? _self.weekflower : weekflower // ignore: cast_nullable_to_non_nullable
@@ -1323,16 +1357,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _FlowerStatDto&&(identical(other.allflower, allflower) || other.allflower == allflower)&&(identical(other.dayflower, dayflower) || other.dayflower == dayflower)&&(identical(other.weekflower, weekflower) || other.weekflower == weekflower)&&(identical(other.monthflower, monthflower) || other.monthflower == monthflower)&&(identical(other.lastflower, lastflower) || other.lastflower == lastflower));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _FlowerStatDto&&(identical(other.allflower, allflower) || other.allflower == allflower)&&(identical(other.dayflower, dayflower) || other.dayflower == dayflower)&&(identical(other.weekflower, weekflower) || other.weekflower == weekflower)&&(identical(other.monthflower, monthflower) || other.monthflower == monthflower)&&(identical(other.lastflower, lastflower) || other.lastflower == lastflower));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,allflower,dayflower,weekflower,monthflower,lastflower);
+int get hashCode {
+    return Object.hash(runtimeType,allflower,dayflower,weekflower,monthflower,lastflower);
+}
 
 @override
 String toString() {
-  return 'FlowerStatDto(allflower: $allflower, dayflower: $dayflower, weekflower: $weekflower, monthflower: $monthflower, lastflower: $lastflower)';
+    return 'FlowerStatDto(allflower: $allflower, dayflower: $dayflower, weekflower: $weekflower, monthflower: $monthflower, lastflower: $lastflower)';
 }
 
 

@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'notification_dtos.dart';
@@ -9,6 +9,7 @@ part of 'notification_dtos.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $AppNotificationDtoCopyWith<AppNotificationDto> get copyWith => _$AppNotificatio
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppNotificationDto&&(identical(other.notifyid, notifyid) || other.notifyid == notifyid)&&(identical(other.ntype, ntype) || other.ntype == ntype)&&(identical(other.nstype, nstype) || other.nstype == nstype)&&(identical(other.fuid, fuid) || other.fuid == fuid)&&(identical(other.funame, funame) || other.funame == funame)&&(identical(other.isread, isread) || other.isread == isread)&&(identical(other.addtime, addtime) || other.addtime == addtime)&&(identical(other.eid, eid) || other.eid == eid)&&(identical(other.ename, ename) || other.ename == ename)&&(identical(other.ncontent, ncontent) || other.ncontent == ncontent)&&(identical(other.modname, modname) || other.modname == modname)&&(identical(other.etype, etype) || other.etype == etype)&&(identical(other.upptime, upptime) || other.upptime == upptime));
+  final _this = this as AppNotificationDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppNotificationDto&&(identical(other.notifyid, _this.notifyid) || other.notifyid == _this.notifyid)&&(identical(other.ntype, _this.ntype) || other.ntype == _this.ntype)&&(identical(other.nstype, _this.nstype) || other.nstype == _this.nstype)&&(identical(other.fuid, _this.fuid) || other.fuid == _this.fuid)&&(identical(other.funame, _this.funame) || other.funame == _this.funame)&&(identical(other.isread, _this.isread) || other.isread == _this.isread)&&(identical(other.addtime, _this.addtime) || other.addtime == _this.addtime)&&(identical(other.eid, _this.eid) || other.eid == _this.eid)&&(identical(other.ename, _this.ename) || other.ename == _this.ename)&&(identical(other.ncontent, _this.ncontent) || other.ncontent == _this.ncontent)&&(identical(other.modname, _this.modname) || other.modname == _this.modname)&&(identical(other.etype, _this.etype) || other.etype == _this.etype)&&(identical(other.upptime, _this.upptime) || other.upptime == _this.upptime));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,notifyid,ntype,nstype,fuid,funame,isread,addtime,eid,ename,ncontent,modname,etype,upptime);
+int get hashCode {
+  final _this = this as AppNotificationDto;
+  return Object.hash(runtimeType,_this.notifyid,_this.ntype,_this.nstype,_this.fuid,_this.funame,_this.isread,_this.addtime,_this.eid,_this.ename,_this.ncontent,_this.modname,_this.etype,_this.upptime);
+}
 
 @override
 String toString() {
-  return 'AppNotificationDto(notifyid: $notifyid, ntype: $ntype, nstype: $nstype, fuid: $fuid, funame: $funame, isread: $isread, addtime: $addtime, eid: $eid, ename: $ename, ncontent: $ncontent, modname: $modname, etype: $etype, upptime: $upptime)';
+  final _this = this as AppNotificationDto;
+  return 'AppNotificationDto(notifyid: ${_this.notifyid}, ntype: ${_this.ntype}, nstype: ${_this.nstype}, fuid: ${_this.fuid}, funame: ${_this.funame}, isread: ${_this.isread}, addtime: ${_this.addtime}, eid: ${_this.eid}, ename: ${_this.ename}, ncontent: ${_this.ncontent}, modname: ${_this.modname}, etype: ${_this.etype}, upptime: ${_this.upptime})';
 }
 
 
@@ -66,7 +72,7 @@ class _$AppNotificationDtoCopyWithImpl<$Res>
 /// Create a copy of AppNotificationDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? notifyid = null,Object? ntype = freezed,Object? nstype = freezed,Object? fuid = null,Object? funame = freezed,Object? isread = null,Object? addtime = null,Object? eid = null,Object? ename = freezed,Object? ncontent = freezed,Object? modname = freezed,Object? etype = freezed,Object? upptime = null,}) {
-  return _then(_self.copyWith(
+  return _then(AppNotificationDto(
 notifyid: null == notifyid ? _self.notifyid : notifyid // ignore: cast_nullable_to_non_nullable
 as int,ntype: freezed == ntype ? _self.ntype : ntype // ignore: cast_nullable_to_non_nullable
 as String?,nstype: freezed == nstype ? _self.nstype : nstype // ignore: cast_nullable_to_non_nullable
@@ -251,16 +257,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AppNotificationDto&&(identical(other.notifyid, notifyid) || other.notifyid == notifyid)&&(identical(other.ntype, ntype) || other.ntype == ntype)&&(identical(other.nstype, nstype) || other.nstype == nstype)&&(identical(other.fuid, fuid) || other.fuid == fuid)&&(identical(other.funame, funame) || other.funame == funame)&&(identical(other.isread, isread) || other.isread == isread)&&(identical(other.addtime, addtime) || other.addtime == addtime)&&(identical(other.eid, eid) || other.eid == eid)&&(identical(other.ename, ename) || other.ename == ename)&&(identical(other.ncontent, ncontent) || other.ncontent == ncontent)&&(identical(other.modname, modname) || other.modname == modname)&&(identical(other.etype, etype) || other.etype == etype)&&(identical(other.upptime, upptime) || other.upptime == upptime));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AppNotificationDto&&(identical(other.notifyid, notifyid) || other.notifyid == notifyid)&&(identical(other.ntype, ntype) || other.ntype == ntype)&&(identical(other.nstype, nstype) || other.nstype == nstype)&&(identical(other.fuid, fuid) || other.fuid == fuid)&&(identical(other.funame, funame) || other.funame == funame)&&(identical(other.isread, isread) || other.isread == isread)&&(identical(other.addtime, addtime) || other.addtime == addtime)&&(identical(other.eid, eid) || other.eid == eid)&&(identical(other.ename, ename) || other.ename == ename)&&(identical(other.ncontent, ncontent) || other.ncontent == ncontent)&&(identical(other.modname, modname) || other.modname == modname)&&(identical(other.etype, etype) || other.etype == etype)&&(identical(other.upptime, upptime) || other.upptime == upptime));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,notifyid,ntype,nstype,fuid,funame,isread,addtime,eid,ename,ncontent,modname,etype,upptime);
+int get hashCode {
+    return Object.hash(runtimeType,notifyid,ntype,nstype,fuid,funame,isread,addtime,eid,ename,ncontent,modname,etype,upptime);
+}
 
 @override
 String toString() {
-  return 'AppNotificationDto(notifyid: $notifyid, ntype: $ntype, nstype: $nstype, fuid: $fuid, funame: $funame, isread: $isread, addtime: $addtime, eid: $eid, ename: $ename, ncontent: $ncontent, modname: $modname, etype: $etype, upptime: $upptime)';
+    return 'AppNotificationDto(notifyid: $notifyid, ntype: $ntype, nstype: $nstype, fuid: $fuid, funame: $funame, isread: $isread, addtime: $addtime, eid: $eid, ename: $ename, ncontent: $ncontent, modname: $modname, etype: $etype, upptime: $upptime)';
 }
 
 
@@ -327,16 +335,21 @@ $AppNotificationContentDtoCopyWith<AppNotificationContentDto> get copyWith => _$
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppNotificationContentDto&&(identical(other.action, action) || other.action == action)&&(identical(other.articleId, articleId) || other.articleId == articleId)&&(identical(other.body, body) || other.body == body)&&(identical(other.fromUserId, fromUserId) || other.fromUserId == fromUserId)&&(identical(other.fromUserName, fromUserName) || other.fromUserName == fromUserName)&&(identical(other.postId, postId) || other.postId == postId)&&(identical(other.replyPid, replyPid) || other.replyPid == replyPid)&&(identical(other.subtype, subtype) || other.subtype == subtype)&&(identical(other.title, title) || other.title == title)&&(identical(other.topicId, topicId) || other.topicId == topicId));
+  final _this = this as AppNotificationContentDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppNotificationContentDto&&(identical(other.action, _this.action) || other.action == _this.action)&&(identical(other.articleId, _this.articleId) || other.articleId == _this.articleId)&&(identical(other.body, _this.body) || other.body == _this.body)&&(identical(other.fromUserId, _this.fromUserId) || other.fromUserId == _this.fromUserId)&&(identical(other.fromUserName, _this.fromUserName) || other.fromUserName == _this.fromUserName)&&(identical(other.postId, _this.postId) || other.postId == _this.postId)&&(identical(other.replyPid, _this.replyPid) || other.replyPid == _this.replyPid)&&(identical(other.subtype, _this.subtype) || other.subtype == _this.subtype)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.topicId, _this.topicId) || other.topicId == _this.topicId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,action,articleId,body,fromUserId,fromUserName,postId,replyPid,subtype,title,topicId);
+int get hashCode {
+  final _this = this as AppNotificationContentDto;
+  return Object.hash(runtimeType,_this.action,_this.articleId,_this.body,_this.fromUserId,_this.fromUserName,_this.postId,_this.replyPid,_this.subtype,_this.title,_this.topicId);
+}
 
 @override
 String toString() {
-  return 'AppNotificationContentDto(action: $action, articleId: $articleId, body: $body, fromUserId: $fromUserId, fromUserName: $fromUserName, postId: $postId, replyPid: $replyPid, subtype: $subtype, title: $title, topicId: $topicId)';
+  final _this = this as AppNotificationContentDto;
+  return 'AppNotificationContentDto(action: ${_this.action}, articleId: ${_this.articleId}, body: ${_this.body}, fromUserId: ${_this.fromUserId}, fromUserName: ${_this.fromUserName}, postId: ${_this.postId}, replyPid: ${_this.replyPid}, subtype: ${_this.subtype}, title: ${_this.title}, topicId: ${_this.topicId})';
 }
 
 
@@ -365,7 +378,7 @@ class _$AppNotificationContentDtoCopyWithImpl<$Res>
 /// Create a copy of AppNotificationContentDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? action = freezed,Object? articleId = freezed,Object? body = freezed,Object? fromUserId = freezed,Object? fromUserName = freezed,Object? postId = freezed,Object? replyPid = freezed,Object? subtype = freezed,Object? title = freezed,Object? topicId = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(AppNotificationContentDto(
 action: freezed == action ? _self.action : action // ignore: cast_nullable_to_non_nullable
 as String?,articleId: freezed == articleId ? _self.articleId : articleId // ignore: cast_nullable_to_non_nullable
 as int?,body: freezed == body ? _self.body : body // ignore: cast_nullable_to_non_nullable
@@ -544,16 +557,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AppNotificationContentDto&&(identical(other.action, action) || other.action == action)&&(identical(other.articleId, articleId) || other.articleId == articleId)&&(identical(other.body, body) || other.body == body)&&(identical(other.fromUserId, fromUserId) || other.fromUserId == fromUserId)&&(identical(other.fromUserName, fromUserName) || other.fromUserName == fromUserName)&&(identical(other.postId, postId) || other.postId == postId)&&(identical(other.replyPid, replyPid) || other.replyPid == replyPid)&&(identical(other.subtype, subtype) || other.subtype == subtype)&&(identical(other.title, title) || other.title == title)&&(identical(other.topicId, topicId) || other.topicId == topicId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AppNotificationContentDto&&(identical(other.action, action) || other.action == action)&&(identical(other.articleId, articleId) || other.articleId == articleId)&&(identical(other.body, body) || other.body == body)&&(identical(other.fromUserId, fromUserId) || other.fromUserId == fromUserId)&&(identical(other.fromUserName, fromUserName) || other.fromUserName == fromUserName)&&(identical(other.postId, postId) || other.postId == postId)&&(identical(other.replyPid, replyPid) || other.replyPid == replyPid)&&(identical(other.subtype, subtype) || other.subtype == subtype)&&(identical(other.title, title) || other.title == title)&&(identical(other.topicId, topicId) || other.topicId == topicId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,action,articleId,body,fromUserId,fromUserName,postId,replyPid,subtype,title,topicId);
+int get hashCode {
+    return Object.hash(runtimeType,action,articleId,body,fromUserId,fromUserName,postId,replyPid,subtype,title,topicId);
+}
 
 @override
 String toString() {
-  return 'AppNotificationContentDto(action: $action, articleId: $articleId, body: $body, fromUserId: $fromUserId, fromUserName: $fromUserName, postId: $postId, replyPid: $replyPid, subtype: $subtype, title: $title, topicId: $topicId)';
+    return 'AppNotificationContentDto(action: $action, articleId: $articleId, body: $body, fromUserId: $fromUserId, fromUserName: $fromUserName, postId: $postId, replyPid: $replyPid, subtype: $subtype, title: $title, topicId: $topicId)';
 }
 
 
@@ -617,16 +632,21 @@ $NotificationListDataDtoCopyWith<NotificationListDataDto> get copyWith => _$Noti
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is NotificationListDataDto&&const DeepCollectionEquality().equals(other.list, list)&&(identical(other.pageNum, pageNum) || other.pageNum == pageNum)&&(identical(other.pageSize, pageSize) || other.pageSize == pageSize)&&(identical(other.unread, unread) || other.unread == unread));
+  final _this = this as NotificationListDataDto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is NotificationListDataDto&&const DeepCollectionEquality().equals(other.list, _this.list)&&(identical(other.pageNum, _this.pageNum) || other.pageNum == _this.pageNum)&&(identical(other.pageSize, _this.pageSize) || other.pageSize == _this.pageSize)&&(identical(other.unread, _this.unread) || other.unread == _this.unread));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(list),pageNum,pageSize,unread);
+int get hashCode {
+  final _this = this as NotificationListDataDto;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.list),_this.pageNum,_this.pageSize,_this.unread);
+}
 
 @override
 String toString() {
-  return 'NotificationListDataDto(list: $list, pageNum: $pageNum, pageSize: $pageSize, unread: $unread)';
+  final _this = this as NotificationListDataDto;
+  return 'NotificationListDataDto(list: ${_this.list}, pageNum: ${_this.pageNum}, pageSize: ${_this.pageSize}, unread: ${_this.unread})';
 }
 
 
@@ -655,7 +675,7 @@ class _$NotificationListDataDtoCopyWithImpl<$Res>
 /// Create a copy of NotificationListDataDto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? list = null,Object? pageNum = null,Object? pageSize = null,Object? unread = null,}) {
-  return _then(_self.copyWith(
+  return _then(NotificationListDataDto(
 list: null == list ? _self.list : list // ignore: cast_nullable_to_non_nullable
 as List<AppNotificationDto>,pageNum: null == pageNum ? _self.pageNum : pageNum // ignore: cast_nullable_to_non_nullable
 as int,pageSize: null == pageSize ? _self.pageSize : pageSize // ignore: cast_nullable_to_non_nullable
@@ -801,7 +821,7 @@ return $default(_that.list,_that.pageNum,_that.pageSize,_that.unread);case _:
 @JsonSerializable()
 
 class _NotificationListDataDto implements NotificationListDataDto {
-  const _NotificationListDataDto({final  List<AppNotificationDto> list = const <AppNotificationDto>[], this.pageNum = 1, this.pageSize = 20, this.unread = 0}): _list = list;
+  const _NotificationListDataDto({ List<AppNotificationDto> list = const <AppNotificationDto>[], this.pageNum = 1, this.pageSize = 20, this.unread = 0}): _list = list;
   factory _NotificationListDataDto.fromJson(Map<String, dynamic> json) => _$NotificationListDataDtoFromJson(json);
 
  final  List<AppNotificationDto> _list;
@@ -828,16 +848,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _NotificationListDataDto&&const DeepCollectionEquality().equals(other._list, _list)&&(identical(other.pageNum, pageNum) || other.pageNum == pageNum)&&(identical(other.pageSize, pageSize) || other.pageSize == pageSize)&&(identical(other.unread, unread) || other.unread == unread));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _NotificationListDataDto&&const DeepCollectionEquality().equals(other.list, _list)&&(identical(other.pageNum, pageNum) || other.pageNum == pageNum)&&(identical(other.pageSize, pageSize) || other.pageSize == pageSize)&&(identical(other.unread, unread) || other.unread == unread));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_list),pageNum,pageSize,unread);
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_list),pageNum,pageSize,unread);
+}
 
 @override
 String toString() {
-  return 'NotificationListDataDto(list: $list, pageNum: $pageNum, pageSize: $pageSize, unread: $unread)';
+    return 'NotificationListDataDto(list: $list, pageNum: $pageNum, pageSize: $pageSize, unread: $unread)';
 }
 
 

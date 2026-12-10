@@ -46,4 +46,3 @@ AuthSessionManager authSessionManager(Ref ref) => AuthSessionManager(
     ref.invalidate(chatSocketProvider);
   },
 );
-
