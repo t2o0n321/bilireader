@@ -32,8 +32,9 @@ class _BizCodeAdapter implements HttpClientAdapter {
     Future<void>? cancelFuture,
   ) async {
     requests.add(options);
+    // 不帶 message 欄位：ErrorMapper 回退內建可理解訊息（error_mapper.dart:12）。
     return ResponseBody.fromString(
-      '{"code":$bizCode,"message":"token 已失效"}',
+      '{"code":$bizCode}',
       200,
       headers: <String, List<String>>{
         Headers.contentTypeHeader: <String>[Headers.jsonContentType],
@@ -49,7 +50,7 @@ void main() {
   test(
     '風暴重現：詳情頁業務 401 → 清除一次完成、狀態歸零、零重發、清除鏈無例外外漏',
     () async {
-      // 測台植登態：僅植入假 token、不植 uid。
+      // 測臺植登態：僅植入假 token、不植 uid。
       final FakeTokenStore ts = FakeTokenStore()..token = 'invalid-token';
       final FakeSessionStore ss = FakeSessionStore();
       final _BizCodeAdapter adapter = _BizCodeAdapter(bizCode: 401);
