@@ -3,7 +3,7 @@ import 'package:flutter/foundation.dart';
 
 import '../auth/auth_session_manager.dart';
 import '../constants/api_constants.dart';
-import '../version/application/version_refresher.dart';
+import '../version/domain/app_version_refresher.dart';
 import '../version/domain/app_version_store.dart';
 import 'interceptors/adaptive_version_interceptor.dart';
 import 'interceptors/auth_failure_interceptor.dart';
@@ -24,7 +24,7 @@ Dio buildDioClient({
   required AuthSessionManager session,
   required AppVersionStore versionStore,
   required void Function(int code) onAuthFailure,
-  VersionRefresher? versionRefresher,
+  AppVersionRefresher? versionRefresher,
   String? Function()? acceptLanguageResolver,
 }) {
   final Dio dio = Dio(
@@ -45,7 +45,7 @@ Dio buildDioClient({
       acceptLanguageResolver: acceptLanguageResolver,
     ),
   );
-  final VersionRefresher? refresher = versionRefresher;
+  final AppVersionRefresher? refresher = versionRefresher;
   if (refresher != null) {
     dio.interceptors.add(
       AdaptiveVersionInterceptor(

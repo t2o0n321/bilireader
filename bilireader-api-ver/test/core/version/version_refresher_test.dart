@@ -45,6 +45,36 @@ void main() {
       await r.applyAnnouncementVersion(versionName: '1.9.7', versionCode: 0);
       expect(store.current, const AppVersion(code: 79, name: '1.9.6'));
     });
+
+    test('公告碼低於現值 → 以碼防降級，不覆寫', () async {
+      final (VersionRefresher r, InMemoryAppVersionStore store) = build(
+        FakeVersionSource(),
+        initial: const AppVersion(code: 79, name: '1.9.6'),
+      );
+      await r.applyAnnouncementVersion(versionName: '1.9.5', versionCode: 75);
+      await r.applyAnnouncementVersion(versionName: '1.9.6', versionCode: 70);
+      expect(store.current, const AppVersion(code: 79, name: '1.9.6'));
+    });
+
+    test('同名稱但碼更高 → 以碼為準採用', () async {
+      final (VersionRefresher r, InMemoryAppVersionStore store) = build(
+        FakeVersionSource(),
+        initial: const AppVersion(code: 79, name: '1.9.6'),
+      );
+      await r.applyAnnouncementVersion(versionName: '1.9.6', versionCode: 80);
+      expect(store.current, const AppVersion(code: 80, name: '1.9.6'));
+    });
+
+    test('store.apply 丟例外 → 回寫失敗不外拋（不中斷公告流程）', () async {
+      final ThrowingApplyAppVersionStore store = ThrowingApplyAppVersionStore();
+      final VersionRefresher r = VersionRefresher(
+        source: FakeVersionSource(),
+        store: store,
+      );
+      await r.applyAnnouncementVersion(versionName: '1.9.7', versionCode: 80);
+      // 到這裡沒丟例外即通過（比照 PrefsAppVersionStore：記憶體現值先改、
+      // 持久化失敗由呼叫端決定補償，公告流程不受影響）。
+    });
   });
 
   group('來源②③：501 觸發刷新', () {
@@ -130,6 +160,35 @@ void main() {
       expect(await a, const AppVersion(code: 79, name: '1.9.6'));
       expect(await b, await a);
       expect(source.fetchEntered, 1); // 兩次刷新只打一次 CDN。
+    });
+
+    test('新映射組：CDN 名稱查表套碼（1.9.4→76）', () async {
+      final (VersionRefresher r, InMemoryAppVersionStore store) = build(
+        FakeVersionSource(name: '1.9.4'),
+      );
+      expect(
+        await r.refreshFromCdnOrFallback(),
+        const AppVersion(code: 76, name: '1.9.4'),
+      );
+      expect(store.current, const AppVersion(code: 76, name: '1.9.4'));
+    });
+
+    test('現值已 79/1.9.6、CDN 回映射內舊名 1.9.4 → 擋降級（不再被退路碼 79 誤採用）', () async {
+      final (VersionRefresher r, InMemoryAppVersionStore store) = build(
+        FakeVersionSource(name: '1.9.4'),
+        initial: const AppVersion(code: 79, name: '1.9.6'),
+      );
+      expect(await r.refreshFromCdnOrFallback(), isNull);
+      expect(store.current, const AppVersion(code: 79, name: '1.9.6'));
+    });
+
+    test('store.apply 丟例外 → refreshFromCdnOrFallback 回 null 不外拋', () async {
+      final ThrowingApplyAppVersionStore store = ThrowingApplyAppVersionStore();
+      final VersionRefresher r = VersionRefresher(
+        source: FakeVersionSource(name: '1.9.6'),
+        store: store,
+      );
+      expect(await r.refreshFromCdnOrFallback(), isNull);
     });
   });
 }

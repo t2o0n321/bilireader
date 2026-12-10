@@ -15,11 +15,21 @@ abstract final class ApiConstants {
   static const String fallbackVersionName = '1.9.6';
 
   /// 版本名稱 → 版本碼映射（CDN 只公開名稱；查證紀錄另存，
-  /// 本地 APK 實測＋APKPure 發布頁）。
+  /// 本地 APK 實測＋APKPure 發布頁，共 12 組）。versionCode 為官方
+  /// 隨每次發布嚴格 +1 遞增的建置計數器（含未上架的中間建置），與版本名稱
+  /// 無算式關係（例：1.75.41 名稱第三段 41、實際碼 50），只能查表、不可推算。
   static const Map<String, int> versionCodeByName = <String, int>{
     '1.74.1': 39,
+    '1.75.41': 50,
+    '1.75.51': 51,
+    '1.75.52': 52,
+    '1.76.1': 54,
+    '1.77.2': 58,
     '1.77.5': 61,
     '1.8.1': 65,
+    '1.8.5': 69,
+    '1.9.2': 74,
+    '1.9.4': 76,
     '1.9.6': 79,
   };
 

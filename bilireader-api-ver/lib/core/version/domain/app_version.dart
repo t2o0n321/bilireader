@@ -30,6 +30,19 @@ class AppVersion {
     ApiConstants.headerVersionName: name,
   };
 
+  /// 自請求實際送出的 header 解析版本（攔截器據此
+  /// 比對 store 現值，判斷該請求是否帶著舊版頭送出）。缺欄位或值不合理 →
+  /// null，代表無法判定，呼叫方應走刷新路徑。
+  static AppVersion? fromSentHeaders(Map<String, dynamic> headers) {
+    final Object? code = headers[ApiConstants.headerVersionCode];
+    final Object? name = headers[ApiConstants.headerVersionName];
+    final int? parsedCode = code is int ? code : int.tryParse('${code ?? ''}');
+    if (parsedCode == null || name is! String || name.isEmpty) {
+      return null;
+    }
+    return AppVersion(code: parsedCode, name: name);
+  }
+
   /// 比兩個點分數字版本名稱（數值逐段比較：1.9.10 > 1.9.6；段數不同以 0 補齊）。
   /// 注意：官方換過命名制度（1.74.x → 1.9.x，碼仍遞增），**跨制度的名稱大小無意義**，
   /// 此比較僅適用於同格式名稱；有映射表可查時應改用映射碼（見 version_refresher）。

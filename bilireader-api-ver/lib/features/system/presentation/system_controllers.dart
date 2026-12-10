@@ -61,12 +61,17 @@ class SystemStartup extends _$SystemStartup {
         ? res.data
         : null;
     if (ann != null) {
-      await ref
-          .read(versionRefresherProvider)
-          .applyAnnouncementVersion(
-            versionName: ann.latestVersionName,
-            versionCode: ann.latestVersionCode,
-          );
+      // 來源①回寫失敗（如 prefs 寫入例外）不得中斷公告流程。
+      try {
+        await ref
+            .read(versionRefresherProvider)
+            .applyAnnouncementVersion(
+              versionName: ann.latestVersionName,
+              versionCode: ann.latestVersionCode,
+            );
+      } on Object catch (e) {
+        debugPrint('[system] 公告版本情報回寫失敗，忽略並續走公告：$e');
+      }
     }
     if (ann == null || !ann.hasContent) {
       return null;

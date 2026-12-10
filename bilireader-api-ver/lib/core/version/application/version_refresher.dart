@@ -1,5 +1,8 @@
+import 'package:flutter/foundation.dart';
+
 import '../../constants/api_constants.dart';
 import '../domain/app_version.dart';
+import '../domain/app_version_refresher.dart';
 import '../domain/app_version_store.dart';
 import '../domain/version_source.dart';
 
@@ -12,7 +15,7 @@ import '../domain/version_source.dart';
 /// 自我保護：單一飛躍（併發 501 只打一次 CDN）、[ApiConstants.versionRefreshDebounce]
 /// 節流、CDN 失敗後本 session 不再打 CDN（避免卡死與轟炸）。只在成功取得時更新
 /// 現值、失敗不清快取（快取規則）。
-class VersionRefresher {
+class VersionRefresher implements AppVersionRefresher {
   VersionRefresher({
     required VersionSource source,
     required AppVersionStore store,
@@ -25,11 +28,17 @@ class VersionRefresher {
   final AppVersionStore _store;
   final DateTime Function() _now;
 
+  /// 現值（供攔截器比對請求送出的版本頭）。
+  @override
+  AppVersion get current => _store.current;
+
   DateTime? _lastCdnAttempt;
   Future<AppVersion?>? _inFlight;
   bool _cdnAbandoned = false;
 
   /// 來源①：啟動公告回應回寫（非空就原樣套用；缺任一欄位不覆寫，成功才更新）。
+  /// 與 _adopt 一致的「以碼防降級」：較低碼的公告不得把已
+  /// 刷新的現值壓回去。回寫失敗不丟出（不得中斷公告顯示）。
   Future<void> applyAnnouncementVersion({
     String? versionName,
     int? versionCode,
@@ -39,14 +48,20 @@ class VersionRefresher {
       return;
     }
     final AppVersion next = AppVersion(code: versionCode, name: name);
-    if (next == _store.current) {
+    final AppVersion current = _store.current;
+    if (next == current || next.code < current.code) {
       return;
     }
-    await _store.apply(next);
+    try {
+      await _store.apply(next);
+    } on Object catch (e) {
+      debugPrint('[version] 公告版本回寫失敗，維持現值繼續顯示公告：$e');
+    }
   }
 
   /// 來源②③：501 觸發的刷新。回傳可用於重試的新版本；回 null 代表不重試
   ///（同名稱／已是內建最新／節流窗內／CDN 本 session 已放棄）。
+  @override
   Future<AppVersion?> refreshFromCdnOrFallback() async {
     if (_cdnAbandoned) {
       return null;
@@ -97,14 +112,21 @@ class VersionRefresher {
 
   /// 採用判斷：名稱等於現值 → 擋下原因不是版本號，不重試。
   /// 其餘以「碼」防降級：versionCode 是官方單調遞增的建置計數器（查證紀錄：
-  /// 10:30 查證），名稱跨命名制度（1.74.1→1.9.6）不可比新舊，碼可比；
-  /// 未知名稱以映射退路碼 79 計。通過才寫入現值並回傳供重試。
+  /// 復查 12 組資料點確認嚴格遞增、與名稱無算式關係），
+  /// 名稱跨命名制度（1.74.1→1.9.6）不可比新舊，碼可比；
+  /// 未知名稱以映射退路碼 79 計。通過才寫入現值並回傳供重試；寫入失敗
+  ///（prefs 例外）視同本次刷新失敗，回 null 不外拋。
   Future<AppVersion?> _adopt(AppVersion next) async {
     final AppVersion current = _store.current;
     if (next.name == current.name || next.code < current.code) {
       return null;
     }
-    await _store.apply(next);
+    try {
+      await _store.apply(next);
+    } on Object catch (e) {
+      debugPrint('[version] 刷新後寫入版本失敗，本次刷新視同失敗：$e');
+      return null;
+    }
     return next;
   }
 }

@@ -2,6 +2,7 @@ import 'package:bilireader/core/di/infra_providers.dart';
 import 'package:bilireader/core/network/api_result.dart';
 import 'package:bilireader/core/version/data/in_memory_app_version_store.dart';
 import 'package:bilireader/core/version/domain/app_version.dart';
+import 'package:bilireader/core/version/domain/app_version_store.dart';
 import 'package:bilireader/core/version/version_providers.dart';
 import 'package:bilireader/features/system/data/system_providers.dart';
 import 'package:bilireader/features/system/domain/system_entities.dart';
@@ -10,6 +11,8 @@ import 'package:bilireader/features/system/presentation/system_controllers.dart'
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../support/fake_stores.dart';
 
 /// 版本情報來源①（定案）：啟動公告回應的 latestVersionCode /
 /// latestVersionName 非空就回寫版本 store（既有請求鏈、零新增請求）。
@@ -41,7 +44,7 @@ class _FakeSystemRepo implements SystemRepository {
 
 Future<ProviderContainer> _boot(
   SystemRepository repo,
-  InMemoryAppVersionStore store,
+  AppVersionStore store,
 ) async {
   SharedPreferences.setMockInitialValues(<String, Object>{});
   final SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -110,5 +113,31 @@ void main() {
     );
     await container.read(systemStartupProvider.notifier).announcementIfNew();
     expect(store.current, const AppVersion(code: 79, name: '1.9.6'));
+  });
+
+  test('版本 store 回寫丟例外 → 公告流程不斷（照常回傳公告）', () async {
+    final ThrowingApplyAppVersionStore store = ThrowingApplyAppVersionStore(
+      const AppVersion(code: 79, name: '1.9.6'),
+    );
+    final ProviderContainer container = await _boot(
+      _FakeSystemRepo(
+        const ApiSuccess<StartupAnnouncement?>(
+          StartupAnnouncement(
+            bid: 1,
+            title: '公告',
+            content: '內容',
+            latestVersionName: '1.9.7',
+            latestVersionCode: 80,
+          ),
+        ),
+      ),
+      store,
+    );
+    final StartupAnnouncement? shown = await container
+        .read(systemStartupProvider.notifier)
+        .announcementIfNew()
+        .timeout(const Duration(seconds: 1));
+    expect(shown, isNotNull); // 回寫失敗被吞掉，公告照常顯示。
+    expect(shown!.latestVersionCode, 80);
   });
 }
