@@ -35,7 +35,8 @@ class UnreadCenter extends _$UnreadCenter {
   @override
   UnreadState build() {
     // 未登入：歸零、確保 socket 斷開（doc 09 §1.2）。登入態變動時本 provider 會重建
-    //（watch authController）。infra_providers 於登出 clear 時已 invalidate 兩 socket；
+    //（watch authController）。起 WS 斷線改 ws_providers watch 登入態宣告式
+    // 重建（登出即 dispose 舊連線，不再由 infra_providers invalidate 兩 socket）；
     // 此處再 disconnect 一次作防禦——避免任何排程時序下殘留 `_active` 的重連計時器。
     if (!ref.watch(authControllerProvider).isLoggedIn) {
       ref.read(noticeSocketProvider).disconnect();
