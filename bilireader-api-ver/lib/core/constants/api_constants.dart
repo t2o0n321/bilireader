@@ -47,6 +47,30 @@ abstract final class ApiConstants {
   static const String headerAcceptLanguage = 'Accept-Language';
   static const String headerAuthorization = 'Authorization';
 
+  // 裝名頭：比照官方 1.9.6 Retrofit AppPackageInterceptor
+  // 補送 X-App-Package-Name。站方實測：getchapter 閘在此頭，補送即出
+  // 正文、無需簽章。
+  static const String headerAppPackageName = 'X-App-Package-Name';
+
+  /// 送值＝寫死的官方包名（AppPackageInterceptor.java:22 OFFICIAL_PACKAGE、
+  /// :92 送頭值 'com.linovelib.bilinovel'）。本 App 偽裝官方裝，不讀系統包裝名。
+  static const String officialPackageName = 'com.linovelib.bilinovel';
+
+  /// normalizePath 錨點：自 URL path 第一個 '/client/' 起截至結尾，找不到原樣
+  ///（AppPackageInterceptor.java:38-46 Companion.normalizePath）。
+  static const String packageNamePathAnchor = '/client/';
+
+  /// 需裝名頭的路徑白名單，逐條照抄官方（檔同上 :29 READING_PATHS ＋ :28
+  /// REWARD_PATHS；:48-52 requiresPackageName＝兩集合之聯集，皆送裝名頭）。
+  /// REWARD 兩路徑官方另加 X-App-Install-Id（93-95），本輪不做、不改送值
+  ///（範圍控制，理由見 docs/架構.md §三）。**日後新增路徑只改這裡。**
+  static const Set<String> packageNamePaths = <String>{
+    '/client/bilinovel/novel/getchapter',
+    '/client/bilinovel/novel/getNovelText',
+    '/client/bilinovel/ads/reward/session',
+    '/client/bilinovel/ads/reward/entitlement',
+  };
+
   /// `Accept-Language` 僅在 zh-CN locale 送出；本 App 預設繁中，預設不送。
   static const String acceptLanguageZhCn = 'zh-CN';
 
